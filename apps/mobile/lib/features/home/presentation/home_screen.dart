@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/app_settings.dart';
 import '../../../design_system/app_theme.dart';
+import '../../location/presentation/location_search_sheet.dart';
 import '../application/home_controller.dart';
 import '../domain/observatory_models.dart';
 
@@ -55,11 +56,43 @@ class _HomeContent extends ConsumerWidget {
     return CustomScrollView(
       key: const Key('home-scroll'),
       slivers: [
-        SliverToBoxAdapter(child: _Header(location: data.location.label)),
+        SliverToBoxAdapter(
+          child: _Header(
+            location: data.location.label,
+            localDateTime: state.localDateTimeLabel,
+            onLocationTap: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              builder: (_) => const LocationSearchSheet(),
+            ),
+          ),
+        ),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
           sliver: SliverToBoxAdapter(
-            child: _DemoBanner(redMode: settings.redMode),
+            child: _DemoBanner(
+              redMode: settings.redMode,
+              hasCalculatedAstronomy: data.dailyAstronomy != null,
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+          sliver: SliverToBoxAdapter(
+            child: _WeatherStatusBanner(
+              snapshot: data,
+              refreshing: state.refreshingWeather,
+              onRefresh: ref
+                  .read(homeControllerProvider.notifier)
+                  .refreshWeather,
+              onSelectLocation: () => showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                useSafeArea: true,
+                builder: (_) => const LocationSearchSheet(),
+              ),
+            ),
           ),
         ),
         SliverPadding(
@@ -74,18 +107,50 @@ class _HomeContent extends ConsumerWidget {
         ),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-          sliver: SliverToBoxAdapter(child: _Conditions(hour: hour)),
+          sliver: SliverToBoxAdapter(
+            child: _Conditions(
+              hour: hour,
+              hasWeather: data.weatherProvenance != null,
+              weatherSource: data.weatherProvenance?.sourceName,
+            ),
+          ),
         ),
+        if (data.dailyAstronomy != null)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+            sliver: SliverToBoxAdapter(
+              child: _DailyAstronomy(
+                summary: data.dailyAstronomy!,
+                timeZone: data.location.ianaTimeZone,
+              ),
+            ),
+          ),
+        if (hour.planetPositions.isNotEmpty)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+            sliver: SliverToBoxAdapter(child: _PlanetaryPositions(hour: hour)),
+          ),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
           sliver: SliverToBoxAdapter(
             child: _VisibilitySection(
               hours: data.hours,
               selectedIndex: state.selectedHourIndex,
+              hasWeather: data.weatherProvenance != null,
               onSelected: ref.read(homeControllerProvider.notifier).selectHour,
             ),
           ),
         ),
+        if (data.observationWindows.isNotEmpty)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+            sliver: SliverToBoxAdapter(
+              child: _ObservationWindows(
+                windows: data.observationWindows,
+                timeZone: data.location.ianaTimeZone,
+              ),
+            ),
+          ),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
           sliver: SliverToBoxAdapter(
@@ -129,8 +194,14 @@ class _HomeContent extends ConsumerWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.location});
+  const _Header({
+    required this.location,
+    required this.localDateTime,
+    required this.onLocationTap,
+  });
   final String location;
+  final String? localDateTime;
+  final VoidCallback onLocationTap;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 10, 8, 4),
@@ -151,37 +222,56 @@ class _Header extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'ASTRAVELA',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 2,
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Row(
+          child: InkWell(
+            key: const Key('location-selector'),
+            borderRadius: BorderRadius.circular(12),
+            onTap: onLocationTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
-                    Icons.location_on_outlined,
-                    size: 15,
-                    color: AstroColors.textSecondary,
-                  ),
-                  const SizedBox(width: 4),
-                  Flexible(
-                    child: Text(
-                      location,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall,
+                  Text(
+                    'ASTRAVELA',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 2,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 15,
+                        color: AstroColors.textSecondary,
+                      ),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          location,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                      const Icon(Icons.expand_more, size: 16),
+                    ],
+                  ),
+                  if (localDateTime != null)
+                    Text(
+                      localDateTime!,
+                      key: const Key('location-local-time'),
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AstroColors.textSecondary,
+                      ),
+                    ),
                 ],
               ),
-            ],
+            ),
           ),
         ),
         IconButton(
@@ -195,8 +285,12 @@ class _Header extends StatelessWidget {
 }
 
 class _DemoBanner extends StatelessWidget {
-  const _DemoBanner({required this.redMode});
+  const _DemoBanner({
+    required this.redMode,
+    required this.hasCalculatedAstronomy,
+  });
   final bool redMode;
+  final bool hasCalculatedAstronomy;
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
@@ -209,14 +303,16 @@ class _DemoBanner extends StatelessWidget {
             .withValues(alpha: .32),
       ),
     ),
-    child: const Row(
+    child: Row(
       children: [
         Icon(Icons.science_outlined, size: 18),
         SizedBox(width: 8),
         Expanded(
           child: Text(
-            'DATOS DE DEMOSTRACIÓN · No son condiciones actuales',
-            style: TextStyle(
+            hasCalculatedAstronomy
+                ? 'MIXTO · Astronomía calculada; evento, objetos y AstroScore DEMO'
+                : 'DATOS DE DEMOSTRACIÓN · Evento, Luna, oscuridad y AstroScore',
+            style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w800,
               letterSpacing: .5,
@@ -226,6 +322,100 @@ class _DemoBanner extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _WeatherStatusBanner extends ConsumerWidget {
+  const _WeatherStatusBanner({
+    required this.snapshot,
+    required this.refreshing,
+    required this.onRefresh,
+    required this.onSelectLocation,
+  });
+
+  final HomeSnapshot snapshot;
+  final bool refreshing;
+  final VoidCallback onRefresh;
+  final VoidCallback onSelectLocation;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provenance = snapshot.weatherProvenance;
+    final hasSelection = snapshot.hasSelectedLocation;
+    final stale = snapshot.weatherIsStale;
+    final color = stale || (hasSelection && provenance == null)
+        ? AstroColors.warning
+        : AstroColors.favorable;
+    final text = !hasSelection
+        ? 'SELECCIONA UNA LOCALIDAD · Activa el pronóstico real'
+        : provenance == null
+        ? 'PRONÓSTICO NO DISPONIBLE · Se conservan datos DEMO'
+        : stale
+        ? 'SIN CONEXIÓN · Pronóstico guardado y desactualizado'
+        : snapshot.weatherIsCached
+        ? 'PRONÓSTICO GUARDADO · Open-Meteo'
+        : 'PRONÓSTICO ACTUALIZADO · Open-Meteo';
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: .08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: .35)),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            !hasSelection
+                ? Icons.add_location_alt_outlined
+                : stale
+                ? Icons.cloud_off_outlined
+                : Icons.cloud_queue,
+            size: 18,
+            color: color,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  text,
+                  key: const Key('weather-status'),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: .35,
+                  ),
+                ),
+                if (provenance != null)
+                  Text(
+                    'Consultado ${ref.read(localTimeServiceProvider).formatHour(provenance.retrievedAt, snapshot.location.ianaTimeZone)}'
+                    ' · fuente ${provenance.sourceName}',
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: AstroColors.textSecondary,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (refreshing)
+            const Padding(
+              padding: EdgeInsets.all(10),
+              child: SizedBox.square(
+                dimension: 18,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            )
+          else
+            IconButton(
+              tooltip: hasSelection ? 'Actualizar pronóstico' : 'Elegir lugar',
+              onPressed: hasSelection ? onRefresh : onSelectLocation,
+              icon: Icon(hasSelection ? Icons.refresh : Icons.chevron_right),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Hero extends StatelessWidget {
@@ -347,8 +537,14 @@ class _Hero extends StatelessWidget {
 }
 
 class _Conditions extends StatelessWidget {
-  const _Conditions({required this.hour});
+  const _Conditions({
+    required this.hour,
+    required this.hasWeather,
+    required this.weatherSource,
+  });
   final ObservationHour hour;
+  final bool hasWeather;
+  final String? weatherSource;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -409,23 +605,101 @@ class _Conditions extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${hour.localTimeLabel} · índice orientativo DEMO',
+                      '${hour.localTimeLabel} · AstroScore orientativo DEMO',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
+                    if (hasWeather) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        'Métricas meteorológicas: PRONÓSTICO · $weatherSource',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: AstroColors.favorable,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 14),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        _Metric(label: 'Nubes', value: '${hour.cloudPercent}%'),
                         _Metric(
-                          label: 'Luna',
+                          label: hasWeather ? 'Nubes · prev.' : 'Nubes · DEMO',
+                          value: '${hour.cloudPercent}%',
+                        ),
+                        _Metric(
+                          label: hour.moonElevationDegrees == null
+                              ? 'Luna · DEMO'
+                              : 'Luna · calculada',
                           value: '${hour.moonIlluminationPercent}%',
                         ),
                         _Metric(
-                          label: 'Oscuridad',
-                          value: '${hour.darknessPercent}%',
+                          label: hour.isAstronomicallyDark == null
+                              ? 'Oscuridad · DEMO'
+                              : 'Oscuridad astronómica',
+                          value: hour.isAstronomicallyDark == null
+                              ? '${hour.darknessPercent}%'
+                              : hour.isAstronomicallyDark!
+                              ? 'Sí'
+                              : 'No',
                         ),
+                        if (hour.sunElevationDegrees != null)
+                          _Metric(
+                            label: 'Sol · calculado',
+                            value:
+                                '${hour.sunElevationDegrees!.toStringAsFixed(1)}° el. · ${hour.sunAzimuthDegrees!.toStringAsFixed(0)}° az.',
+                          ),
+                        if (hour.moonElevationDegrees != null)
+                          _Metric(
+                            label: 'Luna · posición',
+                            value:
+                                '${hour.moonElevationDegrees!.toStringAsFixed(1)}° el. · ${hour.moonAzimuthDegrees!.toStringAsFixed(0)}° az.',
+                          ),
+                        if (hour.temperatureCelsius != null)
+                          _Metric(
+                            label: 'Temperatura',
+                            value:
+                                '${hour.temperatureCelsius!.toStringAsFixed(1)} °C',
+                          ),
+                        if (hour.relativeHumidityPercent != null)
+                          _Metric(
+                            label: 'Humedad',
+                            value: '${hour.relativeHumidityPercent!.round()}%',
+                          ),
+                        if (hour.windSpeedKph != null)
+                          _Metric(
+                            label: 'Viento',
+                            value:
+                                '${hour.windSpeedKph!.toStringAsFixed(1)} km/h'
+                                '${hour.windDirectionDegrees == null ? '' : ' · ${hour.windDirectionDegrees!.round()}°'}',
+                          ),
+                        if (hour.precipitationMillimeters != null)
+                          _Metric(
+                            label: 'Precipitación',
+                            value:
+                                '${hour.precipitationMillimeters!.toStringAsFixed(1)} mm',
+                          ),
+                        if (hour.visibilityMeters != null)
+                          _Metric(
+                            label: 'Visibilidad met.',
+                            value:
+                                '${(hour.visibilityMeters! / 1000).toStringAsFixed(1)} km',
+                          ),
+                        if (hour.dewPointCelsius != null)
+                          _Metric(
+                            label: 'Punto de rocío',
+                            value:
+                                '${hour.dewPointCelsius!.toStringAsFixed(1)} °C',
+                          ),
+                        if (hour.cloudCoverLowPercent != null)
+                          _Metric(
+                            label: 'Nube baja/media/alta',
+                            value:
+                                '${hour.cloudCoverLowPercent!.round()}/'
+                                '${hour.cloudCoverMidPercent?.round() ?? '—'}/'
+                                '${hour.cloudCoverHighPercent?.round() ?? '—'}%',
+                          ),
                       ],
                     ),
                   ],
@@ -467,14 +741,196 @@ class _Metric extends StatelessWidget {
   );
 }
 
+class _DailyAstronomy extends ConsumerWidget {
+  const _DailyAstronomy({required this.summary, required this.timeZone});
+
+  final DailyAstronomySummary summary;
+  final String timeZone;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final time = ref.read(localTimeServiceProvider);
+    String display(DateTime? value, String missing) =>
+        value == null ? missing : time.formatHour(value, timeZone);
+    final sunriseMissing = summary.sunriseState == 'alwaysAbove'
+        ? 'Sol sobre el horizonte todo el día'
+        : 'Sin amanecer (noche polar)';
+    final darknessMissing = summary.astronomicalTwilightState == 'alwaysAbove'
+        ? 'Sin oscuridad astronómica'
+        : 'Oscuridad durante todo el día';
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                Icon(Icons.wb_twilight_outlined, size: 20),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Sol y oscuridad · CALCULADO',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _Metric(
+                  label: 'Amanecer',
+                  value: display(summary.sunriseUtc, sunriseMissing),
+                ),
+                _Metric(
+                  label: 'Atardecer',
+                  value: display(summary.sunsetUtc, sunriseMissing),
+                ),
+                _Metric(
+                  label: 'Fin oscuridad astronómica',
+                  value: display(summary.astronomicalDawnUtc, darknessMissing),
+                ),
+                _Metric(
+                  label: 'Inicio oscuridad astronómica',
+                  value: display(summary.astronomicalDuskUtc, darknessMissing),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Meeus/VSOP87B local · ${summary.methodVersion} · sin red',
+              style: const TextStyle(
+                fontSize: 10,
+                color: AstroColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PlanetaryPositions extends StatelessWidget {
+  const _PlanetaryPositions({required this.hour});
+
+  final ObservationHour hour;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Planetas · CALCULADO · ${hour.localTimeLabel}',
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Posición geométrica; estar sobre el horizonte no garantiza visibilidad.',
+            style: TextStyle(fontSize: 11, color: AstroColors.textSecondary),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final planet in hour.planetPositions)
+                _Metric(
+                  label: planet.name,
+                  value:
+                      '${planet.elevationDegrees.toStringAsFixed(1)}° el. · '
+                      '${planet.azimuthDegrees.toStringAsFixed(0)}° az. · '
+                      '${planet.isAboveHorizon ? 'sobre horizonte' : 'bajo horizonte'}',
+                ),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _ObservationWindows extends ConsumerWidget {
+  const _ObservationWindows({required this.windows, required this.timeZone});
+
+  final List<ObservationWindowSummary> windows;
+  final String timeZone;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final time = ref.read(localTimeServiceProvider);
+    String interval(DateTime? start, DateTime? end) {
+      if (start == null || end == null) return 'Sin ventana en este intervalo';
+      return '${time.formatHour(start, timeZone)}–${time.formatHour(end, timeZone)}';
+    }
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Ventanas de observación · CALCULADO',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Geométrica = altura + oscuridad. Estimada = además Luna y pronóstico disponible.',
+              style: TextStyle(fontSize: 11, color: AstroColors.textSecondary),
+            ),
+            const SizedBox(height: 12),
+            for (final window in windows) ...[
+              Text(
+                window.bodyName,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              Text(
+                'Geométrica: ${interval(window.geometricStartUtc, window.geometricEndUtc)}',
+                style: const TextStyle(fontSize: 12),
+              ),
+              Text(
+                'Estimada con clima: ${interval(window.weatherEstimatedStartUtc, window.weatherEstimatedEndUtc)}',
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AstroColors.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+            Text(
+              'Limitado al pronóstico cargado: '
+              '${time.formatHour(windows.first.forecastStartUtc, timeZone)}–'
+              '${time.formatHour(windows.first.forecastEndUtc, timeZone)}. '
+              'No es garantía de observación.',
+              style: const TextStyle(
+                fontSize: 10,
+                color: AstroColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _VisibilitySection extends StatelessWidget {
   const _VisibilitySection({
     required this.hours,
     required this.selectedIndex,
+    required this.hasWeather,
     required this.onSelected,
   });
   final List<ObservationHour> hours;
   final int selectedIndex;
+  final bool hasWeather;
   final ValueChanged<int> onSelected;
   @override
   Widget build(BuildContext context) => Column(
@@ -482,9 +938,11 @@ class _VisibilitySection extends StatelessWidget {
     children: [
       const _SectionHeading(title: 'Visibilidad por hora'),
       const SizedBox(height: 6),
-      const Text(
-        'Hora local ficticia · calidad prevista DEMO',
-        style: TextStyle(fontSize: 12, color: AstroColors.textSecondary),
+      Text(
+        hasWeather
+            ? 'Hora local · AstroScore DEMO; clima PRONOSTICADO por Open-Meteo'
+            : 'Hora local ficticia · calidad prevista DEMO',
+        style: const TextStyle(fontSize: 12, color: AstroColors.textSecondary),
       ),
       const SizedBox(height: 12),
       Card(

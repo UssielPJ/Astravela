@@ -1,5 +1,12 @@
 import 'package:astravela/app/app_router.dart';
 import 'package:astravela/app/astravela_app.dart';
+import 'package:astravela/core/storage/key_value_store.dart';
+import 'package:astravela/core/domain/data_provenance.dart';
+import 'package:astravela/features/home/application/home_controller.dart';
+import 'package:astravela/features/location/data/location_repository.dart';
+import 'package:astravela/features/location/domain/observer_location.dart';
+import 'package:astravela/features/weather/data/weather_repository.dart';
+import 'package:astravela/features/weather/domain/weather_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,7 +15,18 @@ void main() {
   setUp(() => appRouter.go('/inicio'));
 
   Future<void> pumpApp(WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: AstravelaApp()));
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+        ],
+        child: const AstravelaApp(),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -25,19 +43,24 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    expect(find.text('84'), findsOneWidget);
-    await tester.drag(
-      find.byKey(const Key('home-scroll')),
-      const Offset(0, -700),
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('score-value')),
+      300,
+      scrollable: find.byType(Scrollable).first,
     );
-    await tester.pumpAndSettle();
+    expect(find.text('84'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('hour-0')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.byKey(const Key('hour-0')));
     await tester.pumpAndSettle();
-    await tester.drag(
-      find.byKey(const Key('home-scroll')),
-      const Offset(0, 700),
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('score-value')),
+      -300,
+      scrollable: find.byType(Scrollable).first,
     );
-    await tester.pumpAndSettle();
     expect(find.text('58'), findsOneWidget);
     expect(find.text('36%'), findsOneWidget);
     expect(find.text('Parcial'), findsOneWidget);
@@ -77,4 +100,136 @@ void main() {
     expect(red.value, isTrue);
     expect(reduced.value, isTrue);
   });
+
+  testWidgets('forecast hour selection synchronizes real weather metrics', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    const location = ObserverLocation(
+      id: 'selected-location',
+      label: 'Localidad seleccionada',
+      latitudeDegrees: 25,
+      longitudeDegrees: -100,
+      ianaTimeZone: 'America/Monterrey',
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+          locationRepositoryProvider.overrideWithValue(
+            _SelectedLocationRepository(location),
+          ),
+          weatherRepositoryProvider.overrideWithValue(
+            _FixtureWeatherRepository(location.id),
+          ),
+        ],
+        child: const AstravelaApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('PRONÓSTICO ACTUALIZADO'), findsOneWidget);
+    expect(find.textContaining('Astronomía calculada'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('score-value')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('13.0 °C'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('hour-0')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('hour-0')));
+    await tester.pumpAndSettle();
+    for (var attempt = 0; attempt < 8; attempt++) {
+      if (find.text('10.0 °C').evaluate().isNotEmpty) break;
+      await tester.drag(
+        find.byKey(const Key('home-scroll')),
+        const Offset(0, 400),
+      );
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('10.0 °C'), findsOneWidget);
+    expect(find.text('10%'), findsWidgets);
+    expect(find.text('Sol y oscuridad · CALCULADO'), findsOneWidget);
+    await tester.ensureVisible(find.text('Detalles'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Detalles'));
+    await tester.pumpAndSettle();
+    expect(find.text('PRONÓSTICO Y ASTRONOMÍA'), findsOneWidget);
+    expect(
+      find.textContaining('Clima PRONOSTICADO por Open-Meteo'),
+      findsOneWidget,
+    );
+  });
+}
+
+class _SelectedLocationRepository implements LocationRepository {
+  _SelectedLocationRepository(this.location);
+
+  final ObserverLocation location;
+
+  @override
+  Future<void> clear() async {}
+
+  @override
+  Future<ObserverLocation?> currentLocation() async => location;
+
+  @override
+  Future<List<ObserverLocation>> search(String query) async => [location];
+
+  @override
+  Future<void> select(ObserverLocation location) async {}
+}
+
+class _FixtureWeatherRepository implements WeatherRepository {
+  _FixtureWeatherRepository(this.locationId);
+
+  final String locationId;
+
+  @override
+  Future<WeatherLoadResult> load(
+    ObserverLocation location, {
+    bool forceRefresh = false,
+  }) async {
+    final start = DateTime.now().toUtc();
+    final retrieved = DateTime.now().toUtc();
+    return WeatherLoadResult(
+      freshness: WeatherFreshness.live,
+      forecast: WeatherForecast(
+        locationId: locationId,
+        hours: List.generate(
+          6,
+          (index) => WeatherHour(
+            atUtc: start.add(Duration(hours: index)),
+            temperatureCelsius: 10 + index.toDouble(),
+            relativeHumidityPercent: 60 + index.toDouble(),
+            cloudCoverPercent: 10 + index.toDouble(),
+            cloudCoverLowPercent: 4,
+            cloudCoverMidPercent: 3,
+            cloudCoverHighPercent: 3,
+            windSpeedKph: 8,
+            windDirectionDegrees: 120,
+            precipitationMillimeters: 0,
+            visibilityMeters: 20000,
+            dewPointCelsius: 5,
+          ),
+        ),
+        provenance: DataProvenance(
+          sourceName: 'Open-Meteo',
+          sourceUrl: Uri.parse('https://open-meteo.com/'),
+          retrievedAt: retrieved,
+          validUntil: retrieved.add(const Duration(minutes: 90)),
+          kind: DataKind.forecast,
+          quality: DataQuality.estimated,
+        ),
+      ),
+    );
+  }
 }

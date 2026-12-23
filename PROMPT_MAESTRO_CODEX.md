@@ -1,12 +1,12 @@
 # Prompt maestro para Codex — aplicación móvil de astronomía
 
-> Antes de ejecutar este prompt, reemplaza `NOMBRE_APP` por el nombre elegido. Conserva `IDENTIDAD_VISUAL.md` en la raíz de la carpeta de trabajo. Opcionalmente coloca la maqueta visual de inicio en `references/home-concept.png`.
+> Antes de ejecutar este prompt, reemplaza `ASTRAVELA` por el nombre elegido. Conserva `IDENTIDAD_VISUAL.md` en la raíz de la carpeta de trabajo. Opcionalmente coloca la maqueta visual de inicio en `references/home-concept.png`.
 
 Actúa como ingeniero de software principal, arquitecto mobile/backend/cloud, diseñador UI/UX especializado en aplicaciones inmersivas, desarrollador Android y responsable de calidad. Trabaja directamente sobre mi carpeta de proyecto. Tu objetivo no es solo explicarme cómo desarrollar la aplicación: debes construir y verificar su FASE 0 (fundación del proyecto) y FASE 1 (primera vertical funcional de interfaz). Deja una arquitectura que permita incorporar el resto de las funcionalidades sin reescribir los cimientos.
 
 ## 1. Identidad y objetivo del producto
 
-Nombre comercial: **NOMBRE_APP**. Nombre del repositorio: el slug del nombre elegido en minúsculas; utiliza guiones si es necesario. El identificador Android y el propietario del GitHub no se inventan como definitivos: solicita confirmación si son ambiguos; un identificador de desarrollo provisional documentado es aceptable si aún no está elegido.
+Nombre comercial: **ASTRAVELA**. Nombre del repositorio: el slug del nombre elegido en minúsculas; utiliza guiones si es necesario. El identificador Android y el propietario del GitHub no se inventan como definitivos: solicita confirmación si son ambiguos; un identificador de desarrollo provisional documentado es aceptable si aún no está elegido.
 
 Quiero construir un observatorio astronómico de bolsillo para Android primero, extensible a iOS y web. Combina astronomía científica, tiempo meteorológico, personalización por ubicación, herramientas de orientación, alertas y un planetario digital. La interfaz debe sentirse premium, cinematográfica, rica en información y original; NO debe ser minimalista, ni un dashboard genérico con tarjetas sin identidad.
 

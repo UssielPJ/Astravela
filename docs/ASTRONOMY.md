@@ -1,21 +1,61 @@
 # Astronomy and validation
 
-## Coordinate contract
+## Runtime contract
 
-Never mix equatorial RA/Dec with topocentric azimuth/elevation. Azimuth is degrees clockwise from true north in `[0, 360)`; elevation is degrees relative to the local horizon. Document epoch/frame, atmospheric refraction choice, geodetic observer, UTC instant and units. Device rotation and magnetic heading are separate inputs; true north needs declination correction and sensor-quality handling.
+`AstronomyEngine` is independent of Flutter, HTTP, Firebase and widgets. Inputs are a UTC instant, WGS84 geodetic latitude/longitude, optional ellipsoidal observer elevation, IANA timezone for civil-day boundaries, and a body identifier. The local implementation is `meeus-vsop87b-local-2`, built on `astronomia` 1.1.1 (MIT). It performs no runtime network request.
 
-## Strategy
+Supported bodies are the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune. Supported outputs are topocentric apparent right ascension/declination of date, airless topocentric azimuth clockwise from true north, geometric elevation, observer distance in AU, geometric above/below-horizon state, rise/set/transit, maximum elevation, lunar disk illumination and solar twilight.
 
-1. Evaluate a maintained Dart/native astronomy engine for offline Sun, Moon and planet calculations.
-2. Generate independent reference fixtures through the official JPL Horizons API for representative dates, timezones, latitudes and edge cases.
-3. Define tolerances per body/calculation; never call illustrative painter output a sky map.
-4. Use SGP4 only with a validated implementation and fresh OMM/GP elements; pass visibility also depends on illumination and observer geometry.
+Coordinates are apparent equator/equinox of date, not ICRF/J2000 astrometric coordinates. VSOP87B supplies planetary heliocentric positions; Meeus transformations add light-time, aberration, FK5 and nutation through the package. UTC is converted to Julian UT; an explicitly approximate Delta-T polynomial converts dynamics to ephemeris time. Topocentric parallax uses the WGS84 observer and Earth ellipsoid. Standard Saemundsson refraction (1010 mb, 10 °C) is optional and labelled; validation and UI position values use `AIRLESS` geometry.
 
-## AstroScore
+## Events and official conventions
 
-The current number is a deterministic DEMO fixture. A future `astro-score-v0` must publish factors, weights, missing-data treatment, locality, validity window and categories. It is an orientation index (0–100), never probability or official measurement.
+Daily searches operate over the selected locality's IANA civil day, including 23/25-hour DST days. Five-minute bracketing plus binary crossing refinement and a local maximum search produce events; a missing crossing is represented as `alwaysAbove` or `alwaysBelow`, never `00:00`.
 
-## Required edge cases
+Following the US Naval Observatory definitions reviewed 2026-12-23:
 
-UTC/local date boundaries, DST changes, polar day/night, objects below horizon, azimuth wrap-around shortest path, degrees/radians, missing forecast factors, stale orbital elements and unavailable atmospheric refraction.
+- Sunrise/sunset use solar-center geometric elevation `-0.8333°` (50 arcminutes), combining conventional mean refraction and solar semidiameter.
+- Civil, nautical and astronomical twilight use geometric solar-center elevations `-6°`, `-12°` and `-18°` respectively.
+- Planet rise/set uses `-0.5667°`, the conventional mean refraction threshold; lunar rise/set uses the Meeus low-accuracy center threshold `+0.125°` and is labelled calculated rather than an observed horizon prediction.
+- Astronomical-darkness intervals are the portions of the local civil day with solar center below `-18°`. Polar day/night and no-darkness days remain explicit states.
 
+Actual horizon obstruction, pressure, temperature, terrain and anomalous refraction are unknown, so displayed event times are planning values rather than guaranteed observations.
+
+## JPL Horizons validation matrix
+
+Official JPL Horizons API v1.3/DE441 responses were retrieved on 2026-12-23 and frozen in automated tests. Requests use `CENTER=coord@399`, `COORD_TYPE=GEODETIC`, exact WGS84 longitude/latitude/elevation, `QUANTITIES=2,4,20`, `ANG_FORMAT=DEG`, `APPARENT=AIRLESS` and extra precision. The 45-case matrix covers all nine bodies at five representative sites/instants:
+
+| Site | Latitude | Instant | Seasonal/edge coverage |
+|---|---:|---|---|
+| Montemorelos, Mexico | +25.1892° | 2025-01-15 06:00 UTC | northern winter, high Moon/near-zenith geometry |
+| Quito, Ecuador | -0.1807° | 2025-03-20 12:00 UTC | equatorial/equinox, horizon-near planets |
+| Sydney, Australia | -33.8688° | 2025-06-21 06:00 UTC | southern hemisphere/June solstice |
+| New York, USA | +40.7128° | 2025-09-22 22:00 UTC | mid-north/equinox and RA wrap near 0° |
+| Tromsø, Norway | +69.6492° | 2025-12-21 12:00 UTC | Arctic-circle/December solstice/polar night |
+
+Angular errors use great-circle separation, so `359° → 0°` is correct and azimuth instability near zenith does not dominate. Gates are `<0.12°` for equatorial and horizontal spherical separation, `<0.10°` elevation and `<0.2%` observer distance. These are tighter than the Phase 2 provisional `0.35°` gate and are intended for observational planning, not occultation/eclipses or telescope pointing.
+
+Measured matrix results:
+
+| Metric | Mean | Maximum |
+|---|---:|---:|
+| Equatorial spherical separation | 0.00070° | 0.00812° |
+| Horizontal spherical separation | 0.00088° | 0.00825° |
+| Elevation absolute error | not separately aggregated | 0.00752° |
+| Observer-distance relative error | not separately aggregated | 0.00931% |
+
+Five lunar illuminated-fraction fixtures span 1.09%–98.16% illumination. The accepted maximum discrepancy is 0.8 percentage points because the runtime value is Meeus geocentric disk illumination while the Horizons reference is topocentric. Phase angle (Sun–Moon–observer, 0° full) is distinct from phase-cycle elongation (0° new, 180° full) and waxing/waning state.
+
+For Montemorelos on 2025-01-15, one-minute Horizons AIRLESS elevations independently yielded sunrise, sunset, all three twilight pairs, solar transit, moonrise, moonset and lunar transit fixtures. Automated gates require event times within 90 seconds and maximum elevation within `0.03°`. The USNO one-day result endpoint returned HTTP 500 during this run; no USNO numerical values were invented. Its official definitions remain the convention source.
+
+## Observation windows and AstroScore
+
+`ObservationWindowCalculator` separately emits geometric windows (target elevation plus astronomical darkness) and weather-estimated windows (geometry plus available cloud/precipitation and lunar-separation constraints). Missing weather never becomes favorable. It consumes only supplied forecast samples, so it cannot extend Open-Meteo beyond 48 hours. Above-horizon geometry alone is never called visibility.
+
+`astro-score-v0.1-experimental` remains an orientation index, not probability. Provisional weights remain clouds 45%, darkness 20%, lunar interference 15%, target geometry 10% and other validated weather 10%. Unknown factors are excluded and coverage remains separate; 70% is only an availability gate. The UI keeps AstroScore DEMO because object-specific evidence, method calibration and light-pollution data are still insufficient.
+
+## Performance and limitations
+
+Hourly astronomy is calculated once in the controller for at most the 48 forecast hours, not during widget rebuild. The first eight remain the compact home chart; observation windows may use the full loaded horizon. Positions are memoized by engine version, locality, elevation, UTC instant and body with a bounded 512-entry in-memory cache. No isolate was added because the batch did not stall the tested AVD; profiling on lower-end physical Android hardware remains pending.
+
+The library has a small maintainer/adoption base and its bundled validation is not a JPL accuracy claim. Delta-T is approximate; Earth orientation/polar motion is not ingested; terrain and live atmosphere are absent. Rise/set at high latitude is especially sensitive to refraction. Major lunar phases, eclipse circumstances, occultations, satellite propagation and a scientific planetarium remain unimplemented or experimental.

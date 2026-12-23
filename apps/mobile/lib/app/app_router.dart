@@ -5,6 +5,7 @@ import '../features/event_detail/presentation/event_detail_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/shared/presentation/preview_screen.dart';
+import '../features/weather/presentation/forecast_screen.dart';
 import 'app_shell.dart';
 
 final appRouter = GoRouter(
@@ -63,11 +64,7 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/pronostico',
-      builder: (context, state) => const PreviewScreen(
-        title: 'Pronóstico',
-        icon: Icons.query_stats,
-        description: 'Factores de observación basados en fixtures DEMO; sin consulta meteorológica externa.',
-      ),
+      builder: (context, state) => const ForecastScreen(),
     ),
     GoRoute(
       path: '/brujula',

@@ -1,6 +1,6 @@
 # Astravela
 
-Astravela is a provisional name for an Android-first pocket astronomical observatory. This repository currently contains Phase 0 foundations and a Phase 1 local demo vertical. Every value shown in the app is a deterministic fixture labelled **DEMO**; it is not current astronomical or weather information.
+Astravela is a provisional name for an Android-first pocket astronomical observatory. This repository contains the Phase 0/1 foundation and a Phase 2 validated data slice. After an explicit manual locality selection, hourly weather is forecast data from Open-Meteo with source/cache status; events, lunar/darkness factors, objects and AstroScore remain clearly labelled **DEMO**. Experimental astronomy calculations are test-only and not displayed.
 
 ## Run the demo
 
@@ -21,7 +21,7 @@ flutter test
 flutter build apk --debug
 ```
 
-The app starts without an account, Firebase configuration, GPS permission or network traffic. Firebase files are an optional local deny-by-default scaffold only; see `docs/BUILD_DEPLOY.md`.
+The app starts without an account, Firebase configuration, GPS permission or provider traffic. Searching/selecting a locality enables Open-Meteo geocoding and forecast calls; the selection and one forecast are cached locally. Firebase files are an optional local deny-by-default scaffold only; see `docs/BUILD_DEPLOY.md`.
 
 ## Repository guide
 
@@ -32,4 +32,3 @@ The app starts without an account, Firebase configuration, GPS permission or net
 - `.agent`: living plans for future Codex sessions.
 
 Start with `AGENTS.md`, then `docs/PROJECT_STATUS.md`. The final product name, Android namespace, GitHub repository and code license are intentionally not approved yet. Third-party data and media retain their own terms.
-

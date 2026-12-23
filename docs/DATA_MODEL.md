@@ -1,16 +1,26 @@
 # Data model
 
-Implemented pure-Dart contracts: `AstronomicalEvent`, `CelestialObject`, `ObserverLocation`, `Ephemeris`, `ObservationWindow`, `WeatherForecast`, `VisibilityAssessment`, `DataProvenance`, `AlertPreference` and `NotificationJob`.
+Implemented pure-Dart contracts include `ObserverLocation`, `WeatherForecast`, `WeatherHour`, `WeatherLoadResult`, `AstronomicalEvent`, `CelestialObject`, `Ephemeris`, `ObservationWindow`, `VisibilityAssessment`, `DataProvenance`, `BodyPosition`, equatorial/horizontal coordinates, `AstroScoreAssessment`, `AlertPreference` and `NotificationJob`.
 
 ## Shared rules
 
 - Stable provider-qualified ID; timestamps stored as UTC; IANA timezone used at presentation.
 - Measurement values require units in the field or type name. Nullable/explicit unknown replaces sentinel zero.
 - Provenance carries source name/URL, retrieval and validity timestamps, data kind (`observed`, `forecast`, `calculated`, `editorial`, `demo`), quality and calculation version.
-- Observer location includes accuracy when known. Precise coordinates must not enter logs/analytics.
+- Observer location includes provider ID, locality label, WGS84 latitude/longitude, optional elevation, IANA timezone and optional accuracy. It is stored only after explicit manual selection. Precise coordinates must not enter logs/analytics.
 - Forecast series do not interpolate absent source values silently.
+- Weather measurements are nullable and unit-bearing by field name: Celsius, percent, km/h, degrees, millimetres and metres. Provider arrays must align exactly with UTC timestamps.
+- Cache freshness (`live`, `cached`, `stale`) is separate from forecast provenance (`forecast`). Cached does not mean observed; stale does not become zero.
+- Astronomy coordinates state frame/epoch/refraction. Azimuth is degrees clockwise from true north in `[0, 360)` and elevation is degrees from the geometric horizon.
 
 ## Future persistence split
 
 `publicEvents`, `publicEphemerides`, `publicForecastSummaries` contain normalized reusable data only. `users/{uid}/preferences` and saved locations are private with owner-only rules. Notification jobs are server-only and idempotent. No collection exists yet; checked-in rules deny every request.
 
+## Phase 3 astronomy
+
+`BodyPosition` records UTC instant, body, topocentric apparent-of-date equatorial coordinates, airless/refraction-labelled true-north horizontal coordinates, observer distance in AU and calculated provenance. `RiseSetTransit` carries nullable events plus an explicit `normal`, `alwaysAbove` or `alwaysBelow` state; absence is never serialized as midnight. `TwilightTimes` stores local-day UTC bounds, solar events, civil/nautical/astronomical crossings and zero or more darkness intervals.
+
+`LunarIllumination` keeps disk fraction, phase angle, phase-cycle elongation and waxing state as separate values. `ObservationSample` joins a target position, Moon position, darkness state and an optional existing `WeatherHour`; `ObservationWindowResult` contains separate geometric and weather-estimated windows plus weather coverage.
+
+Home `ObservationHour` may contain calculated Sun/Moon azimuth/elevation, lunar fraction, darkness state and seven planetary summaries. Null means unavailable; it is not converted to zero. `DailyAstronomySummary` presents validated civil-day solar events and the engine method version without exposing package types.

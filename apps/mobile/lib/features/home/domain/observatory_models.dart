@@ -1,42 +1,5 @@
-enum DataKind { observed, forecast, calculated, editorial, demo }
-
-enum DataQuality { verified, estimated, unknown }
-
-class DataProvenance {
-  const DataProvenance({
-    required this.sourceName,
-    required this.sourceUrl,
-    required this.retrievedAt,
-    required this.kind,
-    required this.quality,
-    this.validUntil,
-    this.methodVersion,
-  });
-  final String sourceName;
-  final Uri sourceUrl;
-  final DateTime retrievedAt;
-  final DateTime? validUntil;
-  final DataKind kind;
-  final DataQuality quality;
-  final String? methodVersion;
-}
-
-class ObserverLocation {
-  const ObserverLocation({
-    required this.id,
-    required this.label,
-    required this.latitudeDegrees,
-    required this.longitudeDegrees,
-    required this.ianaTimeZone,
-    this.accuracyMeters,
-  });
-  final String id;
-  final String label;
-  final double latitudeDegrees;
-  final double longitudeDegrees;
-  final String ianaTimeZone;
-  final double? accuracyMeters;
-}
+import '../../../core/domain/data_provenance.dart';
+import '../../location/domain/observer_location.dart';
 
 class AstronomicalEvent {
   const AstronomicalEvent({
@@ -69,6 +32,23 @@ class ObservationHour {
     required this.moonIlluminationPercent,
     required this.darknessPercent,
     required this.summary,
+    this.atUtc,
+    this.temperatureCelsius,
+    this.relativeHumidityPercent,
+    this.cloudCoverLowPercent,
+    this.cloudCoverMidPercent,
+    this.cloudCoverHighPercent,
+    this.windSpeedKph,
+    this.windDirectionDegrees,
+    this.precipitationMillimeters,
+    this.visibilityMeters,
+    this.dewPointCelsius,
+    this.sunAzimuthDegrees,
+    this.sunElevationDegrees,
+    this.moonAzimuthDegrees,
+    this.moonElevationDegrees,
+    this.isAstronomicallyDark,
+    this.planetPositions = const [],
   });
   final String localTimeLabel;
   final int score;
@@ -76,6 +56,85 @@ class ObservationHour {
   final int moonIlluminationPercent;
   final int darknessPercent;
   final String summary;
+  final DateTime? atUtc;
+  final double? temperatureCelsius;
+  final double? relativeHumidityPercent;
+  final double? cloudCoverLowPercent;
+  final double? cloudCoverMidPercent;
+  final double? cloudCoverHighPercent;
+  final double? windSpeedKph;
+  final double? windDirectionDegrees;
+  final double? precipitationMillimeters;
+  final double? visibilityMeters;
+  final double? dewPointCelsius;
+  final double? sunAzimuthDegrees;
+  final double? sunElevationDegrees;
+  final double? moonAzimuthDegrees;
+  final double? moonElevationDegrees;
+  final bool? isAstronomicallyDark;
+  final List<CalculatedPlanetPosition> planetPositions;
+}
+
+class CalculatedPlanetPosition {
+  const CalculatedPlanetPosition({
+    required this.name,
+    required this.azimuthDegrees,
+    required this.elevationDegrees,
+    required this.distanceAstronomicalUnits,
+  });
+
+  final String name;
+  final double azimuthDegrees;
+  final double elevationDegrees;
+  final double distanceAstronomicalUnits;
+
+  bool get isAboveHorizon => elevationDegrees >= 0;
+}
+
+class DailyAstronomySummary {
+  const DailyAstronomySummary({
+    required this.methodVersion,
+    required this.localDayStartUtc,
+    required this.localDayEndUtc,
+    required this.sunriseState,
+    required this.astronomicalTwilightState,
+    this.sunriseUtc,
+    this.sunsetUtc,
+    this.astronomicalDawnUtc,
+    this.astronomicalDuskUtc,
+  });
+
+  final String methodVersion;
+  final DateTime localDayStartUtc;
+  final DateTime localDayEndUtc;
+  final DateTime? sunriseUtc;
+  final DateTime? sunsetUtc;
+  final DateTime? astronomicalDawnUtc;
+  final DateTime? astronomicalDuskUtc;
+  final String sunriseState;
+  final String astronomicalTwilightState;
+}
+
+class ObservationWindowSummary {
+  const ObservationWindowSummary({
+    required this.bodyName,
+    required this.weatherCoverageFraction,
+    required this.forecastStartUtc,
+    required this.forecastEndUtc,
+    this.geometricStartUtc,
+    this.geometricEndUtc,
+    this.weatherEstimatedStartUtc,
+    this.weatherEstimatedEndUtc,
+  });
+
+  final String bodyName;
+  final DateTime forecastStartUtc;
+  final DateTime forecastEndUtc;
+  final DateTime? geometricStartUtc;
+  final DateTime? geometricEndUtc;
+  final DateTime? weatherEstimatedStartUtc;
+  final DateTime? weatherEstimatedEndUtc;
+  final double weatherCoverageFraction;
 }
 
 class CelestialObject {
@@ -121,12 +180,6 @@ class ObservationWindow {
   final String confidenceLabel;
 }
 
-class WeatherForecast {
-  const WeatherForecast({required this.hours, required this.provenance});
-  final List<ObservationHour> hours;
-  final DataProvenance provenance;
-}
-
 class VisibilityAssessment {
   const VisibilityAssessment({
     required this.score,
@@ -163,9 +216,23 @@ class HomeSnapshot {
     required this.event,
     required this.hours,
     required this.objects,
+    this.weatherProvenance,
+    this.weatherIsCached = false,
+    this.weatherIsStale = false,
+    this.weatherMessage,
+    this.hasSelectedLocation = false,
+    this.dailyAstronomy,
+    this.observationWindows = const [],
   });
   final ObserverLocation location;
   final AstronomicalEvent event;
   final List<ObservationHour> hours;
   final List<CelestialObject> objects;
+  final DataProvenance? weatherProvenance;
+  final bool weatherIsCached;
+  final bool weatherIsStale;
+  final String? weatherMessage;
+  final bool hasSelectedLocation;
+  final DailyAstronomySummary? dailyAstronomy;
+  final List<ObservationWindowSummary> observationWindows;
 }

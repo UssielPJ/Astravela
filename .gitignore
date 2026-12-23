@@ -6,7 +6,10 @@
 **/GoogleService-Info.plist
 **/*.jks
 **/*.keystore
+**/*.p12
+**/*.pfx
 **/service-account*.json
+**/key.properties
 
 # Flutter / Dart
 **/.dart_tool/
@@ -14,6 +17,8 @@
 **/.packages
 **/build/
 **/coverage/
+**/*.apk
+**/*.aab
 **/android/local.properties
 
 # Node / Firebase

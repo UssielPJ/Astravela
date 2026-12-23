@@ -1,4 +1,6 @@
 import '../domain/observatory_models.dart';
+import '../../../core/domain/data_provenance.dart';
+import '../../location/domain/observer_location.dart';
 
 abstract interface class ObservatoryRepository {
   Future<HomeSnapshot> loadHome();

@@ -9,6 +9,8 @@ flutter run
 flutter build apk --debug
 ```
 
+The main Android manifest declares only Internet access for the Phase 2 provider call; it does not request coarse, fine or background location. On first launch no provider call occurs until the user chooses a locality. The selected locality and normalized forecast cache are stored with `shared_preferences` and can be cleared with application data.
+
 The generated development namespace is `com.astravela.astravela`; rename it only after owner approval. Google Play requires new apps/updates to target Android 16/API 36 from 2026-08-31. Production signing, `flutter build appbundle`, Play listing and release tracks require separate secure credentials and explicit authorization. A debug APK is never a release artifact.
 
 On the founding Windows machine, Flutter was pointed explicitly to the installed JDK with `flutter config --jdk-dir "C:\Program Files\Android\Android Studio1\jbr"`. A stale global Gradle cache referenced the former `Android Studio` path; the verified build used a temporary `GRADLE_USER_HOME` and `-Dorg.gradle.workers.max=8`. These paths are machine-specific and are not committed.

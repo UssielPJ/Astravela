@@ -6,14 +6,22 @@
 flowchart TD
   UI[Flutter screens and design system] --> C[Riverpod controllers]
   C --> R[ObservatoryRepository interface]
-  R --> F[Deterministic fake repository]
+  R --> F[Deterministic editorial/demo repository]
+  C --> L[LocationRepository]
+  C --> W[WeatherRepository]
+  L --> G[Open-Meteo geocoding]
+  W --> O[Open-Meteo forecast]
+  L --> P[Local preferences]
+  W --> P
   UI --> G[go_router]
   F --> D[Immutable domain models + provenance]
   X[Future real adapters] -. replace .-> F
   X -. cached normalized data .-> D
 ```
 
-The mobile app is feature-first. Domain models have no Flutter, Firebase or transport dependency. Screens observe controllers, which consume repository interfaces. The Phase 1 fake is the only active implementation and makes no network call.
+The mobile app is feature-first. Domain models have no Flutter, Firebase or transport dependency. Screens observe controllers, which consume repository interfaces. The editorial event/object repository remains deterministic and DEMO. Phase 2 adds independent manual-location and weather repositories; selecting a locality is the only action that activates provider traffic.
+
+The selected locality and one normalized forecast are non-critical local preferences. The cache has a 90-minute validity window. A fresh cache avoids a request; an expired cache triggers one bounded refresh and remains available as explicitly stale data if the network fails. Rebuilding widgets never performs HTTP calls.
 
 ## Future information flow
 
@@ -31,11 +39,14 @@ sequenceDiagram
   C-->>A: Normalized response / stale status
 ```
 
-UTC is stored; IANA timezone is presentation context. Provider DTOs terminate at adapters. High-frequency orientation and rendering stay on-device. Firebase, if approved, separates public normalized data from private preferences.
+UTC is stored; IANA timezone is presentation context. Forecasts request Unix instants and use the bundled timezone database so date boundaries and DST transitions are evaluated on-device. Provider DTOs terminate at adapters. High-frequency orientation and rendering stay on-device. Firebase, if approved, separates public normalized data from private preferences.
+
+The `AstronomyEngine` domain contract is independent of packages and covers positions, equatorial/horizontal coordinates, observer distance, rise/set/transit, twilight and lunar illumination. `MeeusAstronomyEngine` now implements the Sun, Moon and Mercury through Neptune locally. Its adapter owns Julian time/Delta-T, topocentric parallax, true-north horizontal conversion, optional labelled refraction and civil-day event searches; package records never reach the UI.
+
+After a forecast load, the controller calculates at most 48 matching hourly solar/lunar/planetary snapshots once and memoizes body positions by engine version, locality, UTC instant and body. The home chart renders the first eight; windows can consume the complete loaded forecast. Widgets only render immutable values. The cache is bounded to 512 entries and is invalidated naturally by a version/location/time key change. Observation-window calculation is a pure domain service: geometric eligibility and weather-estimated eligibility are separate outputs.
 
 ## Error model
 
 The implemented controller exposes loading, ready, empty, offline and recoverable error states. Future adapters must map timeout, rate limit, invalid payload, stale cache and authorization failures to typed failures instead of exceptions leaking into UI.
 
 See ADRs for platform, state/router, cloud and scientific strategy.
-
