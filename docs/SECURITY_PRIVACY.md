@@ -1,0 +1,21 @@
+# Security and privacy
+
+## Data minimization
+
+The demo uses a fictional manual location, requests no permission, creates no account and sends no telemetry. Future precise GPS is contextual, revocable and processed locally where possible. Display locality names rather than addresses; round/group coordinates when full precision is unnecessary.
+
+## Boundaries
+
+- Mobile Firebase configuration is public configuration, not authorization. Server secrets use Secret Manager/environment variables.
+- Firestore/Storage start deny-by-default. Public normalized data, private preferences and server notification jobs are separate trust zones.
+- FCM send credentials never reach the client. Do not log coordinates, notification tokens, account identifiers or raw provider keys.
+- App Check complements authentication/rules; it does not replace either.
+
+## Retention and rights
+
+Define export/deletion before accounts. Saved locations remain local until sync is explicitly enabled. Server jobs should retain only the locality precision and duration needed. No analytics by default; consent and event-field review are prerequisites.
+
+## Threats to test
+
+Unauthorized preference access, public writes, enumeration, replay/duplicate notification jobs, malicious provider payloads, stale scientific data, secret leakage in builds/logs and location exposure through crash reports.
+

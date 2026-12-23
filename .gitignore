@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+**/*.jks
+**/*.keystore
+**/service-account*.json
+
+# Flutter / Dart
+**/.dart_tool/
+**/.flutter-plugins*
+**/.packages
+**/build/
+**/coverage/
+**/android/local.properties
+
+# Node / Firebase
+**/node_modules/
+backend/functions/lib/
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
