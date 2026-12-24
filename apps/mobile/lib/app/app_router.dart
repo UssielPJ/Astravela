@@ -5,6 +5,7 @@ import '../features/event_detail/presentation/event_detail_screen.dart';
 import '../features/events/presentation/events_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
+import '../features/sky_map/presentation/sky_map_screen.dart';
 import '../features/shared/presentation/preview_screen.dart';
 import '../features/weather/presentation/forecast_screen.dart';
 import 'app_shell.dart';
@@ -26,10 +27,11 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: '/cielo',
-          builder: (context, state) => const PreviewScreen(
-            title: 'Cielo',
-            icon: Icons.blur_circular,
-            description: 'Planetario y orientación con sensores. No se muestran posiciones calculadas hasta integrar y validar un motor astronómico.',
+          builder: (context, state) => SkyMapScreen(
+            initialObjectId: state.uri.queryParameters['object'],
+            initialUtc: DateTime.tryParse(
+              state.uri.queryParameters['at'] ?? '',
+            ),
           ),
         ),
         GoRoute(

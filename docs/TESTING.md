@@ -31,3 +31,13 @@ Manual visual QA matrix: 360×800, 390×844 and tablet widths; 1.0/1.3/2.0 text 
 # Phase 4 evidence
 
 The suite now contains 42 passing tests. New coverage includes 49 USNO-referenced 2027 lunar phases, four seasonal instants, southern/equatorial/polar one-day cases, stable serialization and identifiers, interval cache/offline fallback, deduplication/cancellation, persistent favorites, combined filters and list/calendar/detail navigation. Final format, static analysis and debug APK build also pass. Manual AVD evidence covers Home, Events list and detail; the monthly/offline/logcat rerun remains explicit pending work after the AVD stopped.
+
+# Phase 5 evidence
+
+- Catalog gate: exactly 518 unique, in-range BSC5P entries with `V <= 4.0`; 243 IAU common-name joins; Sirius and HR 7001 search checks.
+- Science gate: the independent Meeus Theta Persei proper-motion/precession example within `0.001°`; perspective project/unproject across north; finite near-zenith behavior and field-of-view culling.
+- Provider gate: five-event IMO 2027 extract, edition/source attribution, Perseid radiant/ZHR and JSON round trip. ZHR semantics remain explicit.
+- Widget gate: an injected manual locality and local catalog exercise typed Jupiter/time deep link, offline render surface, Sirius search/selection, constellation shortcuts and scientific layer controls without HTTP.
+- Existing event, astronomy, weather, storage, Home, Events, red-mode and reduced-motion suites remain regression gates.
+- Closing run: 48 tests passed, format found 53 unchanged files and static analysis found no issue. The final copy-only correction was followed by all 7 widget-flow tests and a fresh debug APK build.
+- Manual AVD evidence at 1080×2400 covers overview, Sirius search/detail, Jupiter, layers, time, red mode and below-horizon Orion. Process logcat was clean. `gfxinfo` exposed no Flutter frames on this emulator/toolchain, so FPS/jank is not asserted; profile-mode physical-device profiling remains pending.

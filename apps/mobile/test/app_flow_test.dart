@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:astravela/app/app_router.dart';
 import 'package:astravela/app/astravela_app.dart';
 import 'package:astravela/core/storage/key_value_store.dart';
@@ -5,6 +7,9 @@ import 'package:astravela/core/domain/data_provenance.dart';
 import 'package:astravela/features/home/application/home_controller.dart';
 import 'package:astravela/features/location/data/location_repository.dart';
 import 'package:astravela/features/location/domain/observer_location.dart';
+import 'package:astravela/features/sky_map/application/sky_map_controller.dart';
+import 'package:astravela/features/sky_map/data/star_catalog_repository.dart';
+import 'package:astravela/features/sky_map/domain/star_catalog.dart';
 import 'package:astravela/features/weather/data/weather_repository.dart';
 import 'package:astravela/features/weather/domain/weather_models.dart';
 import 'package:flutter/material.dart';
@@ -103,6 +108,75 @@ void main() {
     expect(reduced.value, isTrue);
   });
 
+  testWidgets('offline sky map supports deep links, search and layers', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    const location = ObserverLocation(
+      id: 'monterrey-test',
+      label: 'Monterrey, Nuevo León',
+      latitudeDegrees: 25.6866,
+      longitudeDegrees: -100.3161,
+      elevationMeters: 540,
+      ianaTimeZone: 'America/Monterrey',
+    );
+    final catalog = StarCatalog.decode(
+      File('assets/catalogs/bright_stars_v1.json').readAsStringSync(),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+          locationRepositoryProvider.overrideWithValue(
+            _SelectedLocationRepository(location),
+          ),
+          starCatalogRepositoryProvider.overrideWithValue(
+            _FixtureStarCatalogRepository(catalog),
+          ),
+        ],
+        child: const AstravelaApp(),
+      ),
+    );
+    appRouter.go('/cielo?object=body:jupiter&at=2027-01-15T03%3A00%3A00.000Z');
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      if (find.byKey(const Key('sky-map-gesture-area')).evaluate().isNotEmpty) {
+        break;
+      }
+    }
+    await tester.pump(const Duration(milliseconds: 300));
+
+    if (find.byKey(const Key('sky-map-gesture-area')).evaluate().isEmpty) {
+      final visibleText = tester
+          .widgetList<Text>(find.byType(Text))
+          .map((value) => value.data)
+          .whereType<String>()
+          .join(' | ');
+      fail('Sky map did not become ready. Visible text: $visibleText');
+    }
+    expect(find.byKey(const Key('sky-map-gesture-area')), findsOneWidget);
+    expect(find.text('Júpiter'), findsOneWidget);
+    expect(find.textContaining('2027-01-15 03:00 UTC'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Buscar objeto'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Orión'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('sky-search-field')), 'Sirius');
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Sirius'), findsWidgets);
+    await tester.tap(find.text('Sirius').last);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('HR 2491'), findsWidgets);
+
+    await tester.tap(find.byTooltip('Capas'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Capas astronómicas'), findsOneWidget);
+    expect(find.text('Límites oficiales IAU'), findsOneWidget);
+  });
+
   testWidgets('forecast hour selection synchronizes real weather metrics', (
     tester,
   ) async {
@@ -191,6 +265,14 @@ class _SelectedLocationRepository implements LocationRepository {
 
   @override
   Future<void> select(ObserverLocation location) async {}
+}
+
+class _FixtureStarCatalogRepository implements StarCatalogRepository {
+  const _FixtureStarCatalogRepository(this.catalog);
+  final StarCatalog catalog;
+
+  @override
+  Future<StarCatalog> load() async => catalog;
 }
 
 class _FixtureWeatherRepository implements WeatherRepository {

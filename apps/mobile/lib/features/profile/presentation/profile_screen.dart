@@ -46,10 +46,10 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: 16),
           const Card(
             child: ListTile(
-              leading: Icon(Icons.location_off_outlined),
-              title: Text('Ubicación manual · DEMO'),
+              leading: Icon(Icons.location_on_outlined),
+              title: Text('Localidad manual'),
               subtitle: Text(
-                'No se solicita GPS ni se almacenan coordenadas en esta fase.',
+                'No se solicita GPS. La localidad elegida y sus coordenadas se guardan solo en este dispositivo.',
               ),
             ),
           ),
@@ -58,7 +58,7 @@ class ProfileScreen extends ConsumerWidget {
               leading: Icon(Icons.cloud_off_outlined),
               title: Text('Modo local sin cuenta'),
               subtitle: Text(
-                'La demo no contacta Firebase ni proveedores externos al abrir.',
+                'No usa cuenta ni Firebase. Solo una búsqueda o actualización explícita contacta Open-Meteo.',
               ),
             ),
           ),
@@ -86,7 +86,7 @@ class _DemoNotice extends StatelessWidget {
         SizedBox(width: 12),
         Expanded(
           child: Text(
-            'Astravela es un nombre e identificador provisionales. Todos los datos visibles son fixtures deterministas.',
+            'Astravela es un nombre e identificador provisionales. Pronóstico, cálculos, catálogo y datos DEMO se identifican por separado.',
           ),
         ),
       ],

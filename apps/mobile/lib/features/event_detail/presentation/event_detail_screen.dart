@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/time/local_time_service.dart';
 import '../../events/data/event_repository.dart';
@@ -181,9 +182,24 @@ class _EventDetailsState extends ConsumerState<_EventDetails> {
           label: Text(_favorite ? 'Guardado en favoritos' : 'Guardar favorito'),
         ),
         const SizedBox(height: 10),
-        const OutlinedButton(
-          onPressed: null,
-          child: Text('Localizar en el cielo · próxima fase'),
+        OutlinedButton.icon(
+          onPressed: _skyObjectId(event) == null
+              ? null
+              : () => context.push(
+                  Uri(
+                    path: '/cielo',
+                    queryParameters: {
+                      'object': _skyObjectId(event),
+                      'at': event.maximumUtc.toUtc().toIso8601String(),
+                    },
+                  ).toString(),
+                ),
+          icon: const Icon(Icons.blur_circular),
+          label: Text(
+            _skyObjectId(event) == null
+                ? 'Posición celeste no disponible para este tipo'
+                : 'Localizar en el cielo al máximo',
+          ),
         ),
         const SizedBox(height: 8),
         const OutlinedButton(
@@ -192,6 +208,26 @@ class _EventDetailsState extends ConsumerState<_EventDetails> {
         ),
       ],
     );
+  }
+
+  String? _skyObjectId(AstronomicalEvent event) {
+    if (event.type == AstronomicalEventType.lunarPhase) return 'body:moon';
+    if (event.type == AstronomicalEventType.season) return 'body:sun';
+    const bodies = {
+      'Mercury': 'body:mercury',
+      'Venus': 'body:venus',
+      'Mars': 'body:mars',
+      'Jupiter': 'body:jupiter',
+      'Saturn': 'body:saturn',
+      'Uranus': 'body:uranus',
+      'Neptune': 'body:neptune',
+      'Moon': 'body:moon',
+      'Sun': 'body:sun',
+    };
+    for (final body in event.celestialBodies) {
+      if (bodies[body] case final id?) return id;
+    }
+    return null;
   }
 }
 

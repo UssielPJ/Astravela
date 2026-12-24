@@ -27,3 +27,11 @@ Home `ObservationHour` may contain calculated Sun/Moon azimuth/elevation, lunar 
 # Phase 4 event model
 
 `AstronomicalEvent` records stable ID, type, title/description, start/peak/end UTC, temporal precision, global/local scope, status, importance, provenance, source update time, uncertainty, local assessment and typed details. Principal phases and seasons have dedicated details. Cache serialization is version-tolerant and favorites persist only event IDs. `NotificationJob` now carries timezone, advance, category, event status, favorite state and source revision, but no scheduler is active.
+
+# Phase 5 catalog and sky model
+
+`StarCatalog` contains a schema/version/source manifest and immutable `StarCatalogEntry` values keyed by stable `HR n` identity. Catalog right ascension/declination, epoch, Johnson V, proper motion, parallax, spectral type, B−V, designation and common name remain separately typed and nullable where the source is unknown.
+
+`StellarPosition` preserves both source catalog coordinates and calculated mean-of-date coordinates plus airless true-north horizontal coordinates. `SkyObjectSnapshot` normalizes stars and solar-system bodies for rendering while retaining object kind, source/frame, magnitude/distance when known and the underlying typed record. `SkyCamera`, `SkyLayers`, `SkyCurve` and `SkyMapState` own projection/state without becoming domain-source records. Unknown magnitude or distance never becomes zero.
+
+`MeteorShowerEventDetails` records IAU shower code, reference radiant, ideal reference ZHR/qualifier and catalog edition. It does not contain a predicted personal count or invented local visibility.

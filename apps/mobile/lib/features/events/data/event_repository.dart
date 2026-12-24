@@ -178,6 +178,166 @@ class LocalCalculatedEventProvider implements AstronomicalEventProvider {
   }
 }
 
+class ImoMeteorShowerProvider implements AstronomicalEventProvider {
+  const ImoMeteorShowerProvider();
+
+  static final _source = Uri.parse(
+    'https://www.imo.net/files/data/calendar/cal2027.pdf',
+  );
+
+  @override
+  String get providerId => 'imo-meteor-calendar-2027-extract-v1';
+
+  @override
+  Future<EventProviderResult> eventsBetween(
+    DateTime startUtc,
+    DateTime endUtc,
+  ) async {
+    final retrievedAt = DateTime.utc(2026, 12, 23);
+    final events = _entries
+        .map((entry) => _event(entry, retrievedAt))
+        .where(
+          (event) =>
+              event.endUtc!.isAfter(startUtc.toUtc()) &&
+              event.startUtc!.isBefore(endUtc.toUtc()),
+        )
+        .toList(growable: false);
+    return EventProviderResult(
+      events: events,
+      providerId: providerId,
+      retrievedAt: retrievedAt,
+    );
+  }
+
+  AstronomicalEvent _event(_MeteorShowerEntry value, DateTime retrievedAt) {
+    return AstronomicalEvent(
+      id: 'imo:2027:${value.code.toLowerCase()}',
+      type: AstronomicalEventType.meteorShower,
+      subtype: value.code,
+      title: value.name,
+      description: 'Lluvia incluida como extracto breve del calendario IMO 2027. La ZHR es una tasa cenital ideal de referencia, no la cantidad que verá una persona.',
+      celestialBodies: const ['Meteoroid stream', 'Earth'],
+      startUtc: value.startUtc,
+      maximumUtc: value.maximumUtc,
+      endUtc: value.endUtc,
+      presentationTimeZone: 'Etc/UTC',
+      temporalPrecision: value.hasTimedMaximum
+          ? EventTemporalPrecision.hour
+          : EventTemporalPrecision.day,
+      geographicScope: EventGeographicScope.global,
+      localVisibility: EventLocalVisibility.unknown,
+      importance: EventImportance.major,
+      status: value.endUtc.isBefore(DateTime.now().toUtc())
+          ? AstronomicalEventStatus.completed
+          : AstronomicalEventStatus.scheduled,
+      provenance: DataProvenance(
+        sourceName: 'International Meteor Organization (IMO)',
+        sourceUrl: _source,
+        retrievedAt: retrievedAt,
+        validUntil: DateTime.utc(2028, 2),
+        kind: DataKind.forecast,
+        quality: DataQuality.verified,
+        methodVersion: providerId,
+      ),
+      sourceUpdatedAt: DateTime.utc(2026, 7, 6),
+      validUntil: DateTime.utc(2028, 2),
+      catalogVersion: 'IMO Meteor Shower Calendar 2027, 37th edition',
+      uncertainty: EventUncertainty.medium,
+      details: MeteorShowerEventDetails(
+        iauCode: value.code,
+        radiantRightAscensionDegrees: value.raDegrees,
+        radiantDeclinationDegrees: value.decDegrees,
+        referenceZhr: value.zhr,
+        zhrQualifier: value.zhrQualifier,
+        catalogEdition: 'IMO Meteor Shower Calendar 2027',
+      ),
+      localAssessmentNote: 'Radiante y geometría local aún no validados para esta integración; consulta la ficha sin interpretar ZHR como tasa personal.',
+    );
+  }
+
+  static final _entries = <_MeteorShowerEntry>[
+    _MeteorShowerEntry(
+      code: '010 QUA',
+      name: 'Cuadrántidas',
+      startUtc: DateTime.utc(2026, 12, 28),
+      endUtc: DateTime.utc(2027, 1, 13),
+      maximumUtc: DateTime.utc(2027, 1, 4, 12),
+      raDegrees: 230,
+      decDegrees: 49,
+      zhr: 80,
+      zhrQualifier: '+',
+    ),
+    _MeteorShowerEntry(
+      code: '006 LYR',
+      name: 'Líridas de abril',
+      startUtc: DateTime.utc(2027, 4, 14),
+      endUtc: DateTime.utc(2027, 5, 1),
+      maximumUtc: DateTime.utc(2027, 4, 23, 12),
+      raDegrees: 271,
+      decDegrees: 34,
+      zhr: 18,
+    ),
+    _MeteorShowerEntry(
+      code: '031 ETA',
+      name: 'Eta Acuáridas',
+      startUtc: DateTime.utc(2027, 4, 19),
+      endUtc: DateTime.utc(2027, 5, 29),
+      maximumUtc: DateTime.utc(2027, 5, 6, 12),
+      raDegrees: 338,
+      decDegrees: -1,
+      zhr: 50,
+    ),
+    _MeteorShowerEntry(
+      code: '007 PER',
+      name: 'Perseidas',
+      startUtc: DateTime.utc(2027, 7, 17),
+      endUtc: DateTime.utc(2027, 8, 25),
+      maximumUtc: DateTime.utc(2027, 8, 13, 9),
+      raDegrees: 48,
+      decDegrees: 58,
+      zhr: 110,
+      zhrQualifier: '+',
+      hasTimedMaximum: true,
+    ),
+    _MeteorShowerEntry(
+      code: '004 GEM',
+      name: 'Gemínidas',
+      startUtc: DateTime.utc(2027, 12, 4),
+      endUtc: DateTime.utc(2027, 12, 21),
+      maximumUtc: DateTime.utc(2027, 12, 14, 12),
+      raDegrees: 112,
+      decDegrees: 33,
+      zhr: 150,
+    ),
+  ];
+}
+
+class _MeteorShowerEntry {
+  const _MeteorShowerEntry({
+    required this.code,
+    required this.name,
+    required this.startUtc,
+    required this.endUtc,
+    required this.maximumUtc,
+    required this.raDegrees,
+    required this.decDegrees,
+    required this.zhr,
+    this.zhrQualifier,
+    this.hasTimedMaximum = false,
+  });
+
+  final String code;
+  final String name;
+  final DateTime startUtc;
+  final DateTime endUtc;
+  final DateTime maximumUtc;
+  final double raDegrees;
+  final double decDegrees;
+  final int zhr;
+  final String? zhrQualifier;
+  final bool hasTimedMaximum;
+}
+
 class EventQueryResult {
   const EventQueryResult({
     required this.events,

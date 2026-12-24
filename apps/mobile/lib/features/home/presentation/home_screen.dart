@@ -1055,11 +1055,17 @@ class _SectionHeading extends StatelessWidget {
 class _ObjectCard extends StatelessWidget {
   const _ObjectCard({required this.object});
   final CelestialObject object;
+  String? get _skyObjectId => switch (object.id) {
+    'jupiter-demo' => 'body:jupiter',
+    _ => null,
+  };
   @override
   Widget build(BuildContext context) => Card(
     child: InkWell(
       borderRadius: BorderRadius.circular(18),
-      onTap: () => context.push('/brujula'),
+      onTap: () => context.push(
+        _skyObjectId == null ? '/cielo' : '/cielo?object=$_skyObjectId',
+      ),
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Row(

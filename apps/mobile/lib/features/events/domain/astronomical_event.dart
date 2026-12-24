@@ -63,6 +63,35 @@ class SeasonEventDetails extends AstronomicalEventDetails {
   Map<String, Object?> toJson() => {'kind': 'season', 'season': season.name};
 }
 
+class MeteorShowerEventDetails extends AstronomicalEventDetails {
+  const MeteorShowerEventDetails({
+    required this.iauCode,
+    required this.radiantRightAscensionDegrees,
+    required this.radiantDeclinationDegrees,
+    required this.referenceZhr,
+    required this.zhrQualifier,
+    required this.catalogEdition,
+  });
+
+  final String iauCode;
+  final double radiantRightAscensionDegrees;
+  final double radiantDeclinationDegrees;
+  final int referenceZhr;
+  final String? zhrQualifier;
+  final String catalogEdition;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'kind': 'meteorShower',
+    'iauCode': iauCode,
+    'radiantRaDegrees': radiantRightAscensionDegrees,
+    'radiantDecDegrees': radiantDeclinationDegrees,
+    'referenceZhr': referenceZhr,
+    'zhrQualifier': zhrQualifier,
+    'catalogEdition': catalogEdition,
+  };
+}
+
 class AstronomicalEvent {
   const AstronomicalEvent({
     required this.id,
@@ -200,6 +229,17 @@ class AstronomicalEvent {
     } else if (detailsJson?['kind'] == 'season') {
       details = SeasonEventDetails(
         EarthSeason.values.byName(detailsJson!['season']! as String),
+      );
+    } else if (detailsJson?['kind'] == 'meteorShower') {
+      details = MeteorShowerEventDetails(
+        iauCode: detailsJson!['iauCode']! as String,
+        radiantRightAscensionDegrees: (detailsJson['radiantRaDegrees']! as num)
+            .toDouble(),
+        radiantDeclinationDegrees: (detailsJson['radiantDecDegrees']! as num)
+            .toDouble(),
+        referenceZhr: detailsJson['referenceZhr']! as int,
+        zhrQualifier: detailsJson['zhrQualifier'] as String?,
+        catalogEdition: detailsJson['catalogEdition']! as String,
       );
     }
     return AstronomicalEvent(

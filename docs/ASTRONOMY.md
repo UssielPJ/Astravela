@@ -64,3 +64,13 @@ The library has a small maintainer/adoption base and its bundled validation is n
 Principal lunar phases use the Meeus Chapter 49 phase solver and convert JDE/TT to UTC with the engine's approximate Delta-T model. Frozen USNO API v4.0.1 references for all 49 phases in 2027 show a maximum sampled error of 34.1 seconds. This supports minute-level calendar display only; it does not support eclipse contacts or occultations.
 
 Equinoxes and solstices are generated locally and checked against the four 2027 USNO seasonal instants with a two-minute gate. Frozen USNO one-day references add Sydney, Quito and Tromsø cases for southern seasons, date-boundary behavior and polar absence. Solar-event tolerance is three minutes and lunar-event tolerance six minutes because horizon/refraction conventions differ.
+
+# Phase 5 stellar coordinates and sky projection
+
+The bundled BSC5P subset stores J2000 catalog right ascension/declination, Johnson V magnitude and nullable proper motion, parallax, spectral type and B−V. `bsc5p-pm-precession-iau1976-v1` first applies catalog proper motion and then the Meeus/IAU 1976 precession rotation to the mean equator and equinox of the requested date. Mean sidereal time converts those coordinates to airless true-north azimuth/elevation. The accepted runtime range is 1900–2100.
+
+This is a mean-place planning model, not an apparent stellar place: annual aberration, nutation, radial velocity, perspective acceleration and observer parallax are not applied. Nullable parallax is used only to show an indicative distance when positive. The published Meeus Theta Persei example independently gates proper-motion and precession output to `0.001°`; north-wrap, near-zenith and projection inverse tests cover camera singularities. This validation is narrower than the existing JPL matrix for solar-system bodies.
+
+The renderer uses a tangent-plane perspective camera over east/north/up unit vectors. It rejects objects behind the camera and outside the field of view; inverse projection is tested across azimuth `359°→0°`. The geometric horizon is elevation `0°`, horizontal and equatorial grids are computed off-paint, and the ecliptic uses the IAU 1976 mean obliquity polynomial for the selected date. No terrain, extinction or refraction is implied.
+
+Star radius is a visual hierarchy from Johnson V, not angular diameter. B−V supplies an approximate, non-photometric color cue. Astravela's Osa Mayor, Orión and Cruz del Sur lines are original educational asterisms and are not official IAU figures or boundaries.

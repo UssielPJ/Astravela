@@ -102,6 +102,7 @@ final astronomyEngineProvider = Provider<AstronomyEngine>(
 final eventRepositoryProvider = Provider<EventRepository>(
   (ref) => CachedEventRepository(const [
     LocalCalculatedEventProvider(),
+    ImoMeteorShowerProvider(),
   ], ref.watch(keyValueStoreProvider)),
 );
 
@@ -390,9 +391,11 @@ class HomeController extends Notifier<HomeState> {
     final result = await ref
         .read(eventRepositoryProvider)
         .query(now, now.add(const Duration(days: 183)));
-    final candidates = result.events
-        .where((event) => event.status != AstronomicalEventStatus.cancelled)
-        .toList(growable: false);
+    final candidates =
+        result.events
+            .where((event) => event.status != AstronomicalEventStatus.cancelled)
+            .toList(growable: false)
+          ..sort((a, b) => a.maximumUtc.compareTo(b.maximumUtc));
     if (candidates.isEmpty) return null;
     final event = candidates.first;
     if (location == null) return event;

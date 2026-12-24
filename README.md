@@ -1,10 +1,12 @@
 # Astravela
 
-Astravela is a provisional name for an Android-first pocket astronomical observatory. It combines explicit manual locality selection, cached Open-Meteo forecast data, validated offline Sun/Moon/planet calculations, and a local-first event calendar for principal lunar phases and seasons. Editorial objects and AstroScore remain clearly labelled **DEMO**; unsupported event families are not fabricated.
+Astravela is a provisional Android-first pocket astronomical observatory. It combines explicit manual locality selection, cached Open-Meteo forecast data, validated offline Sun/Moon/planet calculations, a local-first event calendar and an offline bright-star planetarium. Editorial recommendations and AstroScore remain clearly labelled **DEMO**; unsupported data is not fabricated.
 
-## Run the demo
+The Cielo tab renders a reproducible 518-star BSC5P subset plus Sun, Moon and Mercury through Neptune. It supports manual camera/time controls, scientific layers, search, object details, typed deep links and an accessible list without GPS, sensors or runtime catalog traffic.
 
-Requirements verified on the founding environment: Flutter 3.47.6, Dart 3.13.5, Android SDK 36/build-tools 36.0.0 and the JDK 25 bundled with Android Studio.
+## Run
+
+Verified founding environment: Flutter 3.47.6, Dart 3.13.5, Android SDK 36/build-tools 36.0.0 and Android Studio JDK 25.
 
 ```powershell
 cd apps/mobile
@@ -21,17 +23,14 @@ flutter test
 flutter build apk --debug
 ```
 
-The app starts without an account, Firebase configuration, GPS permission or provider traffic. Searching/selecting a locality enables Open-Meteo geocoding and forecast calls; the selection and one forecast are cached locally. Firebase files are an optional local deny-by-default scaffold only; see `docs/BUILD_DEPLOY.md`.
+The app starts without an account, Firebase configuration, GPS permission or provider traffic. Only explicit locality search/forecast uses Open-Meteo. See `docs/PROJECT_STATUS.md` for evidence, sources and limitations.
 
 ## Repository guide
 
-- `apps/mobile`: Flutter app, feature-first code and tests.
-- `backend/functions`: optional Cloud Functions v2 local health endpoint.
-- `firebase`: Firestore/Storage rules and indexes.
-- `docs`: product, architecture, data, science, design, privacy, testing and delivery.
-- `.agent`: living plans for future Codex sessions.
+- `apps/mobile`: Flutter app, catalog importer/assets and tests.
+- `backend/functions`: optional local Cloud Functions health scaffold.
+- `firebase`: deny-by-default emulator rules and indexes.
+- `docs`: product, architecture, data, science, privacy, testing and delivery.
+- `.agent`: living execution plans.
 
-Start with `AGENTS.md`, then `docs/PROJECT_STATUS.md`. The final product name, Android namespace, GitHub repository and code license are intentionally not approved yet. Third-party data and media retain their own terms.
-# Astravela
-
-Phase 4 adds a local-first astronomical calendar for validated principal lunar phases and seasons, with search, filters, month/list views, event detail, favorites and location-aware lunar geometry. Unsupported event families remain explicitly unavailable rather than simulated. See `docs/PROJECT_STATUS.md` for validation evidence and current limitations.
+Start with `AGENTS.md`, then `docs/PROJECT_STATUS.md`. Product name, Android namespace and code license remain provisional; third-party data retain their own terms.

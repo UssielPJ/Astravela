@@ -53,3 +53,11 @@ See ADRs for platform, state/router, cloud and scientific strategy.
 # Phase 4 event flow
 
 `EventsController` consumes `AstronomicalEventRepository`, selected locality and favorite storage. `CachedEventRepository` orchestrates independent providers, normalizes interval results, merges stable semantic identities and persists bounded JSON. `LocalCalculatedEventProvider` currently emits lunar phases and seasons. Presentation reads controller state only; it never calls a source or astronomy package directly. Home uses the same repository and localization path, avoiding a second event-fetch lifecycle.
+
+# Phase 5 planetarium flow
+
+`AssetStarCatalogRepository` decodes the versioned local asset once. `StellarPositionEngine` is pure Dart and owns epoch propagation, mean-of-date precession and horizontal conversion. `SkyMapController` joins star snapshots with the existing nine-body `AstronomyEngine`, calculates grids/ecliptic outside rendering, and owns camera, layers, selection and simulation time. `SkyMapPainter` only projects/culls/draws immutable state inside a `RepaintBoundary`.
+
+The camera is a perspective tangent projection with stable inverse mapping and a 20°–120° field of view. Manual orientation is the only implementation. `ExternalOrientationSource` is an unimplemented boundary whose reading must state magnetic, true-north or unknown reference plus accuracy; this prevents a future sensor stream from silently masquerading as true north.
+
+Typed links use `/cielo?object=<stable-id>&at=<ISO-8601 UTC>`. Home's Jupiter fixture and supported event bodies link into the same screen; unsupported meteor radiants do not pretend to be selectable bodies.
