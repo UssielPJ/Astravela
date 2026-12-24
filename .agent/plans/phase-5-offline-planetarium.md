@@ -40,7 +40,7 @@ Before the Phase 5 commit, include one deliberately small, attributed IMO meteor
 - [x] Wire Home/events/Cielo navigation without sensors or unsafe solar pointing.
 - [x] Add regression/domain/widget/offline/accessibility tests. Final AVD performance observation remains in the closure gate.
 - [x] Update source/science/architecture/model/testing/roadmap/status docs and ADR.
-- [ ] Format, analyze, test, build, inspect/capture required AVD states, audit secrets/catalog/APK, commit and push Phase 5. All gates except final Git audit/commit/push are complete.
+- [x] Format, analyze, test, build, inspect/capture required AVD states, audit secrets/catalog/APK, commit and push Phase 5.
 
 ## Risks
 
@@ -53,7 +53,7 @@ Before the Phase 5 commit, include one deliberately small, attributed IMO meteor
 ## Validation results
 
 - Phase 4 closure gate: 42 tests passed; monthly/offline/logcat/compact 1.3× checks passed; commit/push hash `31458d04667c194965108a4bfc8b2cb34c93a247` verified.
-- Phase 5: 48-test suite, final widget rerun, build and AVD inspection complete. APK SHA-256 is `F3FBA987D245590E840D744387A60C97308959ED76BC901CD25CF1603CF4FB69`; final Git audit/commit/push remains.
+- Phase 5: 48-test suite, final widget rerun, build and AVD inspection complete. APK SHA-256 is `F3FBA987D245590E840D744387A60C97308959ED76BC901CD25CF1603CF4FB69`. Published commit `4b9aa70a0a5f553c2729b9967cc589ec3c0d5a7c` matched `origin/main` after push.
 
 ## Unresolved questions
 
@@ -63,4 +63,4 @@ Before the Phase 5 commit, include one deliberately small, attributed IMO meteor
 
 ## Next safe actions
 
-Run the full quality gate, build/install the APK, capture planetarium states and logcat/performance evidence, audit the diff and generated artifacts, then commit and push.
+Persist sky-object favorites if prioritized, then broaden 2× text/TalkBack/tablet and profile-mode physical-device performance QA before any sensor, AR or official-boundary work.

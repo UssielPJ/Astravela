@@ -43,4 +43,4 @@ Last updated: 2026-12-24 (America/Mexico_City)
 ## Delivery state
 
 - Remote: `https://github.com/UssielPJ/Astravela.git`.
-- Phase 5 passed its implementation, test, build, AVD and artifact gates. Final Git/secret audit, commit and push are the remaining delivery actions.
+- Phase 5 passed its implementation, test, build, AVD, secret and artifact gates and was published as `4b9aa70a0a5f553c2729b9967cc589ec3c0d5a7c`; local `HEAD` and `origin/main` matched after push.
