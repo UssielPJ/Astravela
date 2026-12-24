@@ -1,6 +1,6 @@
 # Astravela
 
-Astravela is a provisional name for an Android-first pocket astronomical observatory. This repository contains the Phase 0/1 foundation and a Phase 2 validated data slice. After an explicit manual locality selection, hourly weather is forecast data from Open-Meteo with source/cache status; events, lunar/darkness factors, objects and AstroScore remain clearly labelled **DEMO**. Experimental astronomy calculations are test-only and not displayed.
+Astravela is a provisional name for an Android-first pocket astronomical observatory. It combines explicit manual locality selection, cached Open-Meteo forecast data, validated offline Sun/Moon/planet calculations, and a local-first event calendar for principal lunar phases and seasons. Editorial objects and AstroScore remain clearly labelled **DEMO**; unsupported event families are not fabricated.
 
 ## Run the demo
 
@@ -32,3 +32,6 @@ The app starts without an account, Firebase configuration, GPS permission or pro
 - `.agent`: living plans for future Codex sessions.
 
 Start with `AGENTS.md`, then `docs/PROJECT_STATUS.md`. The final product name, Android namespace, GitHub repository and code license are intentionally not approved yet. Third-party data and media retain their own terms.
+# Astravela
+
+Phase 4 adds a local-first astronomical calendar for validated principal lunar phases and seasons, with search, filters, month/list views, event detail, favorites and location-aware lunar geometry. Unsupported event families remain explicitly unavailable rather than simulated. See `docs/PROJECT_STATUS.md` for validation evidence and current limitations.

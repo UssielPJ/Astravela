@@ -9,6 +9,8 @@ import '../../../core/time/local_time_service.dart';
 import '../../astronomy/data/meeus_astronomy_engine.dart';
 import '../../astronomy/domain/astronomy_engine.dart';
 import '../../astronomy/domain/observation_window_calculator.dart';
+import '../../events/data/event_repository.dart';
+import '../../events/domain/astronomical_event.dart';
 import '../../location/data/location_repository.dart';
 import '../../location/domain/observer_location.dart';
 import '../../weather/data/open_meteo_weather_client.dart';
@@ -97,6 +99,16 @@ final astronomyEngineProvider = Provider<AstronomyEngine>(
   (ref) => MeeusAstronomyEngine(),
 );
 
+final eventRepositoryProvider = Provider<EventRepository>(
+  (ref) => CachedEventRepository(const [
+    LocalCalculatedEventProvider(),
+  ], ref.watch(keyValueStoreProvider)),
+);
+
+final favoriteEventStoreProvider = Provider<FavoriteEventStore>(
+  (ref) => FavoriteEventStore(ref.watch(keyValueStoreProvider)),
+);
+
 final observationWindowCalculatorProvider =
     Provider<ObservationWindowCalculator>(
       (ref) => const ObservationWindowCalculator(),
@@ -132,13 +144,22 @@ class HomeController extends Notifier<HomeState> {
       final location = await ref
           .read(locationRepositoryProvider)
           .currentLocation();
+      final featured = await _featuredEvent(location);
+      final currentBase = featured == null
+          ? base
+          : _replaceEvent(base, featured);
       if (location == null) {
         state = HomeState(
-          status: base.hours.isEmpty ? HomeStatus.empty : HomeStatus.ready,
-          snapshot: base,
+          status: currentBase.hours.isEmpty
+              ? HomeStatus.empty
+              : HomeStatus.ready,
+          snapshot: currentBase,
           localDateTimeLabel: ref
               .read(localTimeServiceProvider)
-              .formatDateTime(DateTime.now(), base.location.ianaTimeZone),
+              .formatDateTime(
+                DateTime.now(),
+                currentBase.location.ianaTimeZone,
+              ),
         );
         return;
       }
@@ -147,7 +168,7 @@ class HomeController extends Notifier<HomeState> {
         final result = await ref
             .read(weatherRepositoryProvider)
             .load(location, forceRefresh: forceWeather);
-        final snapshot = await _withWeather(base, location, result);
+        final snapshot = await _withWeather(currentBase, location, result);
         state = HomeState(
           status: snapshot.hours.isEmpty ? HomeStatus.empty : HomeStatus.ready,
           snapshot: snapshot,
@@ -157,7 +178,7 @@ class HomeController extends Notifier<HomeState> {
               .formatDateTime(DateTime.now(), location.ianaTimeZone),
         );
       } on Exception catch (error) {
-        final snapshot = _withWeatherUnavailable(base, location, error);
+        final snapshot = _withWeatherUnavailable(currentBase, location, error);
         state = HomeState(
           status: HomeStatus.ready,
           snapshot: snapshot,
@@ -363,6 +384,36 @@ class HomeController extends Notifier<HomeState> {
     weatherMessage: 'Pronóstico no disponible: $error',
     hasSelectedLocation: true,
   );
+
+  Future<AstronomicalEvent?> _featuredEvent(ObserverLocation? location) async {
+    final now = DateTime.now().toUtc();
+    final result = await ref
+        .read(eventRepositoryProvider)
+        .query(now, now.add(const Duration(days: 183)));
+    final candidates = result.events
+        .where((event) => event.status != AstronomicalEventStatus.cancelled)
+        .toList(growable: false);
+    if (candidates.isEmpty) return null;
+    final event = candidates.first;
+    if (location == null) return event;
+    return EventLocalizer(ref.read(astronomyEngineProvider))
+        .assess(event, location);
+  }
+
+  HomeSnapshot _replaceEvent(HomeSnapshot snapshot, AstronomicalEvent event) =>
+      HomeSnapshot(
+        location: snapshot.location,
+        event: event,
+        hours: snapshot.hours,
+        objects: snapshot.objects,
+        weatherProvenance: snapshot.weatherProvenance,
+        weatherIsCached: snapshot.weatherIsCached,
+        weatherIsStale: snapshot.weatherIsStale,
+        weatherMessage: snapshot.weatherMessage,
+        hasSelectedLocation: snapshot.hasSelectedLocation,
+        dailyAstronomy: snapshot.dailyAstronomy,
+        observationWindows: snapshot.observationWindows,
+      );
 
   String _bodyLabel(SolarSystemBody body) => switch (body) {
     SolarSystemBody.mercury => 'Mercurio',

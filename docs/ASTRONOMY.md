@@ -59,3 +59,8 @@ For Montemorelos on 2025-01-15, one-minute Horizons AIRLESS elevations independe
 Hourly astronomy is calculated once in the controller for at most the 48 forecast hours, not during widget rebuild. The first eight remain the compact home chart; observation windows may use the full loaded horizon. Positions are memoized by engine version, locality, elevation, UTC instant and body with a bounded 512-entry in-memory cache. No isolate was added because the batch did not stall the tested AVD; profiling on lower-end physical Android hardware remains pending.
 
 The library has a small maintainer/adoption base and its bundled validation is not a JPL accuracy claim. Delta-T is approximate; Earth orientation/polar motion is not ingested; terrain and live atmosphere are absent. Rise/set at high latitude is especially sensitive to refraction. Major lunar phases, eclipse circumstances, occultations, satellite propagation and a scientific planetarium remain unimplemented or experimental.
+# Phase 4 event-time validation
+
+Principal lunar phases use the Meeus Chapter 49 phase solver and convert JDE/TT to UTC with the engine's approximate Delta-T model. Frozen USNO API v4.0.1 references for all 49 phases in 2027 show a maximum sampled error of 34.1 seconds. This supports minute-level calendar display only; it does not support eclipse contacts or occultations.
+
+Equinoxes and solstices are generated locally and checked against the four 2027 USNO seasonal instants with a two-minute gate. Frozen USNO one-day references add Sydney, Quito and Tromsø cases for southern seasons, date-boundary behavior and polar absence. Solar-event tolerance is three minutes and lunar-event tolerance six minutes because horizon/refraction conventions differ.

@@ -50,3 +50,6 @@ After a forecast load, the controller calculates at most 48 matching hourly sola
 The implemented controller exposes loading, ready, empty, offline and recoverable error states. Future adapters must map timeout, rate limit, invalid payload, stale cache and authorization failures to typed failures instead of exceptions leaking into UI.
 
 See ADRs for platform, state/router, cloud and scientific strategy.
+# Phase 4 event flow
+
+`EventsController` consumes `AstronomicalEventRepository`, selected locality and favorite storage. `CachedEventRepository` orchestrates independent providers, normalizes interval results, merges stable semantic identities and persists bounded JSON. `LocalCalculatedEventProvider` currently emits lunar phases and seasons. Presentation reads controller state only; it never calls a source or astronomy package directly. Home uses the same repository and localization path, avoiding a second event-fetch lifecycle.

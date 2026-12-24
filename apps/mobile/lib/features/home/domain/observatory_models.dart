@@ -1,28 +1,6 @@
 import '../../../core/domain/data_provenance.dart';
+import '../../events/domain/astronomical_event.dart';
 import '../../location/domain/observer_location.dart';
-
-class AstronomicalEvent {
-  const AstronomicalEvent({
-    required this.id,
-    required this.title,
-    required this.category,
-    required this.summary,
-    required this.startUtc,
-    required this.endUtc,
-    required this.bestWindowLabel,
-    required this.visibilityLabel,
-    required this.provenance,
-  });
-  final String id;
-  final String title;
-  final String category;
-  final String summary;
-  final DateTime startUtc;
-  final DateTime endUtc;
-  final String bestWindowLabel;
-  final String visibilityLabel;
-  final DataProvenance provenance;
-}
 
 class ObservationHour {
   const ObservationHour({
@@ -204,10 +182,22 @@ class NotificationJob {
     required this.id,
     required this.eventId,
     required this.scheduledUtc,
+    required this.ianaTimeZone,
+    required this.advanceMinutes,
+    required this.category,
+    required this.eventStatus,
+    required this.isFavorite,
+    required this.revision,
   });
   final String id;
   final String eventId;
   final DateTime scheduledUtc;
+  final String ianaTimeZone;
+  final int advanceMinutes;
+  final String category;
+  final String eventStatus;
+  final bool isFavorite;
+  final int revision;
 }
 
 class HomeSnapshot {

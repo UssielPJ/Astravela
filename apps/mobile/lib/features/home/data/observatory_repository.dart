@@ -1,5 +1,6 @@
 import '../domain/observatory_models.dart';
 import '../../../core/domain/data_provenance.dart';
+import '../../events/domain/astronomical_event.dart';
 import '../../location/domain/observer_location.dart';
 
 abstract interface class ObservatoryRepository {
@@ -22,14 +23,26 @@ class FakeObservatoryRepository implements ObservatoryRepository {
   );
   static final AstronomicalEvent demoEvent = AstronomicalEvent(
     id: 'geminidas-demo',
+    type: AstronomicalEventType.meteorShower,
+    subtype: 'geminids-demo',
     title: 'Géminidas sobre el horizonte',
-    category: 'LLUVIA DE METEOROS · DEMO',
-    summary: 'Una escena editorial de demostración para validar la experiencia. No es una predicción ni una tasa observable para esta localidad.',
+    description: 'Una escena editorial de demostración para validar la experiencia. No es una predicción ni una tasa observable para esta localidad.',
+    celestialBodies: const [],
     startUtc: DateTime.utc(2026, 12, 22, 3),
+    maximumUtc: DateTime.utc(2026, 12, 22, 6),
     endUtc: DateTime.utc(2026, 12, 22, 9),
-    bestWindowLabel: '22:00–02:00 · hora local ficticia',
-    visibilityLabel: 'Condiciones favorables · estimación DEMO',
+    presentationTimeZone: 'Etc/UTC',
+    temporalPrecision: EventTemporalPrecision.interval,
+    geographicScope: EventGeographicScope.global,
+    localVisibility: EventLocalVisibility.unknown,
+    importance: EventImportance.notable,
+    status: AstronomicalEventStatus.completed,
     provenance: demoProvenance,
+    sourceUpdatedAt: DateTime.utc(2026, 12, 22, 3),
+    validUntil: DateTime.utc(2026, 12, 23, 3),
+    catalogVersion: 'demo-v1',
+    uncertainty: EventUncertainty.unknown,
+    localAssessmentNote: 'Condiciones favorables · estimación DEMO',
   );
   static final HomeSnapshot snapshot = HomeSnapshot(
     location: const ObserverLocation(

@@ -30,14 +30,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('home exposes demo provenance and five destinations', (
-    tester,
-  ) async {
-    await pumpApp(tester);
-    expect(find.textContaining('DATOS DE DEMOSTRACIÓN'), findsWidgets);
-    expect(find.byType(NavigationDestination), findsNWidgets(5));
-    expect(find.text('Géminidas sobre el horizonte'), findsOneWidget);
-  });
+  testWidgets(
+    'home exposes verified event, demo separation and five destinations',
+    (tester) async {
+      await pumpApp(tester);
+      expect(find.textContaining('DATOS DE DEMOSTRACIÓN'), findsWidgets);
+      expect(find.byType(NavigationDestination), findsNWidgets(5));
+      expect(find.textContaining('CALCULADA'), findsOneWidget);
+    },
+  );
 
   testWidgets('hour selector updates score and metrics coherently', (
     tester,
@@ -73,15 +74,16 @@ void main() {
     await tester.tap(find.byKey(const Key('explore-event')));
     await tester.pumpAndSettle();
     expect(find.text('Detalle del fenómeno'), findsOneWidget);
-    expect(find.text('Fixture local Astravela'), findsOneWidget);
-    expect(find.textContaining('motor pendiente'), findsOneWidget);
+    expect(find.textContaining('Cálculo local Meeus'), findsOneWidget);
+    expect(find.textContaining('próxima fase'), findsWidgets);
   });
 
-  testWidgets('tabs navigate to explicit preliminary state', (tester) async {
+  testWidgets('events tab opens functional calendar', (tester) async {
     await pumpApp(tester);
     await tester.tap(find.text('Eventos').last);
     await tester.pumpAndSettle();
-    expect(find.text('VISTA PRELIMINAR · DEMO'), findsOneWidget);
+    expect(find.text('Calendario astronómico'), findsOneWidget);
+    expect(find.text('Fases lunares'), findsOneWidget);
   });
 
   testWidgets('profile controls red and reduced-motion modes', (tester) async {
@@ -132,7 +134,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('PRONÓSTICO ACTUALIZADO'), findsOneWidget);
-    expect(find.textContaining('Astronomía calculada'), findsOneWidget);
+    expect(
+      find.textContaining('Astronomía y evento calculados'),
+      findsOneWidget,
+    );
     await tester.scrollUntilVisible(
       find.byKey(const Key('score-value')),
       300,

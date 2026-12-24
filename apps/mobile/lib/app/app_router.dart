@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/event_detail/presentation/event_detail_screen.dart';
+import '../features/events/presentation/events_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/shared/presentation/preview_screen.dart';
@@ -21,11 +22,7 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: '/eventos',
-          builder: (context, state) => const PreviewScreen(
-            title: 'Eventos',
-            icon: Icons.calendar_month_outlined,
-            description: 'Calendario científico, filtros y visibilidad local. Esta vertical todavía usa contenido de demostración.',
-          ),
+          builder: (context, state) => const EventsScreen(),
         ),
         GoRoute(
           path: '/cielo',

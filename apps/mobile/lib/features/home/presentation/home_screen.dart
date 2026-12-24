@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/app_settings.dart';
+import '../../../core/time/local_time_service.dart';
 import '../../../design_system/app_theme.dart';
+import '../../events/domain/astronomical_event.dart';
 import '../../location/presentation/location_search_sheet.dart';
 import '../application/home_controller.dart';
 import '../domain/observatory_models.dart';
@@ -310,7 +312,7 @@ class _DemoBanner extends StatelessWidget {
         Expanded(
           child: Text(
             hasCalculatedAstronomy
-                ? 'MIXTO · Astronomía calculada; evento, objetos y AstroScore DEMO'
+                ? 'MIXTO · Astronomía y evento calculados; objetos y AstroScore DEMO'
                 : 'DATOS DE DEMOSTRACIÓN · Evento, Luna, oscuridad y AstroScore',
             style: const TextStyle(
               fontSize: 11,
@@ -429,7 +431,7 @@ class _Hero extends StatelessWidget {
   final bool redMode;
   @override
   Widget build(BuildContext context) => Semantics(
-    label: '${event.title}. ${event.visibilityLabel}',
+    label: '${event.title}. ${_eventVisibility(event)}',
     child: Container(
       height: 310,
       clipBehavior: Clip.antiAlias,
@@ -473,7 +475,7 @@ class _Hero extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        event.category,
+                        _eventCategory(event),
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
@@ -509,7 +511,10 @@ class _Hero extends StatelessWidget {
                     const SizedBox(width: 7),
                     Expanded(
                       child: Text(
-                        event.bestWindowLabel,
+                        LocalTimeService().formatDateTime(
+                          event.maximumUtc,
+                          event.presentationTimeZone,
+                        ),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
@@ -517,13 +522,14 @@ class _Hero extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  event.visibilityLabel,
+                  _eventVisibility(event),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 16),
                 FilledButton.icon(
                   key: const Key('explore-event'),
-                  onPressed: () => context.push('/evento/${event.id}'),
+                  onPressed: () =>
+                      context.push('/evento/${Uri.encodeComponent(event.id)}'),
                   icon: const Icon(Icons.arrow_outward),
                   label: const Text('Explorar fenómeno'),
                 ),
@@ -535,6 +541,24 @@ class _Hero extends StatelessWidget {
     ),
   );
 }
+
+String _eventCategory(AstronomicalEvent event) => switch (event.type) {
+  AstronomicalEventType.lunarPhase => 'FASE LUNAR · CALCULADA',
+  AstronomicalEventType.season => 'ESTACIÓN ASTRONÓMICA · CALCULADA',
+  _ =>
+    event.isDemo ? '${event.type.name.toUpperCase()} · DEMO' : event.type.name,
+};
+
+String _eventVisibility(AstronomicalEvent event) =>
+    switch (event.localVisibility) {
+      EventLocalVisibility.global => 'Evento global',
+      EventLocalVisibility.potentiallyVisible =>
+        'Potencialmente visible · no garantiza cielo despejado',
+      EventLocalVisibility.notGeometricallyVisible =>
+        'No visible geométricamente desde la ubicación',
+      EventLocalVisibility.unknown =>
+        event.localAssessmentNote ?? 'Visibilidad local desconocida',
+    };
 
 class _Conditions extends StatelessWidget {
   const _Conditions({

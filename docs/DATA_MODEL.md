@@ -24,3 +24,6 @@ Implemented pure-Dart contracts include `ObserverLocation`, `WeatherForecast`, `
 `LunarIllumination` keeps disk fraction, phase angle, phase-cycle elongation and waxing state as separate values. `ObservationSample` joins a target position, Moon position, darkness state and an optional existing `WeatherHour`; `ObservationWindowResult` contains separate geometric and weather-estimated windows plus weather coverage.
 
 Home `ObservationHour` may contain calculated Sun/Moon azimuth/elevation, lunar fraction, darkness state and seven planetary summaries. Null means unavailable; it is not converted to zero. `DailyAstronomySummary` presents validated civil-day solar events and the engine method version without exposing package types.
+# Phase 4 event model
+
+`AstronomicalEvent` records stable ID, type, title/description, start/peak/end UTC, temporal precision, global/local scope, status, importance, provenance, source update time, uncertainty, local assessment and typed details. Principal phases and seasons have dedicated details. Cache serialization is version-tolerant and favorites persist only event IDs. `NotificationJob` now carries timezone, advance, category, event status, favorite state and source revision, but no scheduler is active.

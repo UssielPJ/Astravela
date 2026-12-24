@@ -2,42 +2,51 @@
 
 Last updated: 2026-12-23 (America/Mexico_City)
 
-## Implemented
+## Current implemented capabilities
 
-- Flutter 3.47.6 Android app with provisional `com.astravela.astravela` namespace, Riverpod 3.5.0 and go_router 18.2.1. The Phase 2 manual locality, IANA time, Open-Meteo 48-hour forecast/cache/offline behavior, cinematic UI, navigation, red mode and reduced motion remain intact.
-- Offline `meeus-vsop87b-local-2` engine behind the package-independent `AstronomyEngine` contract. It accepts UTC, WGS84 observer/elevation, IANA civil-day context and Sun/Moon/Mercury/Venus/Mars/Jupiter/Saturn/Uranus/Neptune identifiers.
-- Topocentric apparent-of-date RA/declination, true-north airless azimuth, geometric elevation, observer distance, above/below-horizon state and optional separately labelled standard refraction for all nine bodies.
-- Local rise, set, transit and maximum-elevation searches with explicit normal/always-above/always-below states. Missing polar/circumpolar events remain null, never synthetic midnight values.
-- Sunrise/sunset use the USNO `-0.8333°` convention; civil, nautical and astronomical twilight use geometric `-6°`, `-12°` and `-18°`. Astronomical-darkness intervals handle polar day/night, midnight crossings and 23/25-hour IANA days.
-- Lunar illuminated fraction, phase angle, phase-cycle elongation and waxing/waning state remain distinct. Solar, lunar and seven planetary positions are calculated for up to the loaded 48 forecast hours without runtime astronomy network calls.
-- Reusable observation-window calculator separates geometric eligibility from weather-estimated conditions. It incorporates target height, astronomical darkness, Moon separation/illumination and available Open-Meteo cloud/precipitation samples, never extends beyond the loaded forecast and never treats missing weather as favorable.
-- Home and the functional forecast page now label calculated lunar fraction/position, solar position, sunrise/sunset, astronomical darkness, all seven planetary positions and per-planet geometric/weather-estimated windows. They reuse controller state without duplicate provider requests. The event, editorial object cards and AstroScore remain clearly DEMO; above-horizon status explicitly does not guarantee visibility.
-- Position results are memoized by engine version, locality, elevation, UTC and body in a bounded in-memory cache. Calculations happen in the controller after data loading, not during widget rebuild.
+- Flutter 3.47.6 Android app with provisional `com.astravela.astravela` namespace, Riverpod 3.5.0 and go_router 18.2.1. The cinematic Home, five-tab navigation, red mode, reduced motion and explicit loading/error/empty/offline states remain intact.
+- Explicit manual Open-Meteo locality selection with WGS84 coordinates, optional elevation and IANA timezone. The selection and one typed 48-hour forecast persist locally; no GPS permission, account or telemetry is used.
+- Offline `meeus-vsop87b-local-2` astronomy engine for the Sun, Moon and Mercury through Neptune: topocentric apparent-of-date coordinates, true-north horizontal coordinates, distance, optional labelled refraction, rise/set/transit, twilight, lunar illumination and observation windows.
+- Local-first event calendar for principal lunar phases and equinoxes/solstices. Immutable events carry stable identity, provenance, precision, uncertainty, status, scope and optional local relevance.
+- Persistent bounded event cache, interval queries, provider merge/deduplication/update/cancellation behavior and local favorites.
+- Functional Events search, filters, chronological and monthly views, repository-backed detail and a calculated Home hero. Global occurrence and local geometric visibility are kept separate.
+- Notification-job and category-specific AstroScore profile contracts exist, but no OS notification is scheduled and AstroScore remains explicitly DEMO.
 
-## Validation evidence
+## Reproducible validation evidence
 
-- Baseline before Phase 3: all 22 existing tests passed.
-- `dart format --output=none --set-exit-if-changed .`: passed, 37 files unchanged.
+- `dart format --output=none --set-exit-if-changed .`: passed, 44 files unchanged.
 - `flutter analyze`: passed with no issues.
-- `flutter test`: 32 tests passed. Coverage includes Phase 2 regressions plus circular coordinate separation, nine-body topocentric positions/range, lunar illumination, rise/set/transit, twilight, polar day/night, midnight darkness, DST, observation windows, missing weather, AstroScore unknown factors, synchronized UI and offline local calculation.
-- Frozen JPL Horizons API v1.3/DE441 matrix: 45 position/range fixtures (nine bodies × Montemorelos, Quito, Sydney, New York and Tromsø across winter/equinox/solstice cases). Equatorial spherical error mean/max `0.00070°/0.00812°`; horizontal mean/max `0.00088°/0.00825°`; maximum elevation error `0.00752°`; maximum observer-distance relative error `0.00931%`.
-- Five Horizons lunar-illumination references cover `1.09%–98.16%`; the documented gate is 0.8 percentage points. Montemorelos sunrise/set, astronomical dawn/dusk, solar transit, Moon rise/set/transit and maximum elevations derived from one-minute Horizons AIRLESS elevations pass within 90 seconds and `0.03°`.
-- `flutter build apk --debug`: passed in 36.1 seconds on the final run. APK: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`, 202,737,502 bytes, SHA-256 `2B60413A3F4439B2CB0237DA9ABE929999C2ED2892E5825EFAFD5FD845B56F8E`.
-- Final APK installed and opened on the `Medium_Phone` 1080×2400 Android AVD. Monterrey loaded real forecast plus calculated solar/lunar/planetary data and 48-hour-bounded windows. Visual review found no visible overflow; logcat contained no fatal exception, Flutter error or `RenderFlex overflowed` marker.
-- Visual evidence: `apps/mobile/artifacts/screenshots/phase3-home.png`, `phase3-astronomy.png`, `phase3-planets.png`, `phase3-windows.png` and `phase3-forecast.png`.
-- Final diff check passed. Secret-pattern scan found no API/private-key markers. No commit, remote, push, Firebase deployment, paid service or production publication was performed. The pre-existing user edit in `PROMPT_MAESTRO_CODEX.md` remains untouched.
+- `flutter test`: 42 tests passed on the Phase 4 closure run.
+- Frozen JPL Horizons API v1.3/DE441 matrix: 45 nine-body position/range fixtures across five sites. Equatorial error mean/max `0.00070°/0.00812°`; horizontal mean/max `0.00088°/0.00825°`; maximum distance relative error `0.00931%`.
+- Frozen USNO API v4.0.1 references: all 49 principal lunar phases in 2027 pass with maximum sampled error 34.1 seconds; four seasonal instants pass within two minutes. Sydney, Quito and Tromsø one-day fixtures exercise southern seasons, date boundaries and polar absence; solar events pass within three minutes and lunar events within six minutes.
+- `flutter build apk --debug`: passed. APK: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`, 202,737,502 bytes, SHA-256 `8DC7BAA6283F134686349E1C6E0475ED575D4915853DCAF015E1533B46708593`.
+- The APK was installed on the 1080×2400 `Medium_Phone` AVD. Home, Events list, monthly calendar and detail were inspected without visible overflow. With Wi-Fi and mobile data disabled, cached Home data and locally calculated event lists remained available.
+- A compact 360×800 dp-equivalent configuration with text scale 1.3× was inspected; content wrapped/ellipsized without a Flutter overflow marker. The emulator was restored to its default display settings afterward.
+- App-process logcat contained no fatal exception, Flutter error, `RenderFlex overflowed` or `Another exception was thrown` marker.
+- Evidence: `phase4-home.png`, `phase4-events.png`, `phase4-calendar.png`, `phase4-detail.png`, `phase4-offline-events.png` and `phase4-compact-text.png` under `apps/mobile/artifacts/screenshots/`.
 
-## Known limitations/blockers
+## Source and product boundaries
 
-- Astravela name, Android namespace, GitHub owner/repository and code license still require owner confirmation before publication.
-- Open-Meteo's free endpoint remains non-commercial/no-SLA; production plan, attribution placement and shared-cache topology require product/legal approval.
-- `astronomia` 1.1.1 is MIT and met the current gates, but has a small maintainer/adoption base. Delta-T is approximate; live Earth-orientation/polar-motion data, terrain horizon and actual atmospheric refraction are absent. This engine is not approved for occultations, eclipse circumstances or telescope pointing.
-- The 45-case position matrix is geographically/seasonally broad, but numerical event-time validation currently uses one Montemorelos civil day. Polar and DST cases are behavioral assertions. More sites/dates and horizon-grazing events are required before stronger event-accuracy claims.
-- The USNO one-day numerical service returned HTTP 500 during Phase 3. Official definitions were reviewed, but no USNO numerical fixture was invented; independent USNO solar/lunar event comparison remains blocked on service availability.
-- Lunar illumination differs by up to the accepted 0.8 percentage-point gate because runtime illumination is a Meeus geocentric approximation while Horizons reports a topocentric disk fraction. Validated principal-phase prediction is not implemented.
-- Observation windows are planning estimates with provisional generic thresholds, not visibility guarantees. They do not include terrain, transparency/seeing, target magnitude/size calibration or light pollution. AstroScore remains DEMO; the 70% coverage gate is not evidence of accuracy.
-- Visual QA still covers one 1080×2400 AVD. Compact/tablet, 1.3×/2× text, TalkBack, low-end physical-device profiling and broader offline/manual cases remain pending.
+- Open-Meteo is the only runtime network provider. Its free endpoint is non-commercial/no-SLA; production plan, attribution placement and shared-cache topology still require product/legal approval.
+- USNO and JPL Horizons are independent frozen validation references, not runtime dependencies.
+- IMO permits attributed extracts under its published reuse policy. No IMO catalog has yet been included; a deliberately small, editioned meteor-shower subset is the next provider candidate.
+- Event coverage is intentionally limited to lunar phases and seasons. Eclipse, meteor, satellite, occultation, aurora and planetary-event feeds are not simulated.
+- Product name, Android namespace and code license remain provisional. The GitHub owner/repository are confirmed.
+
+## Git and delivery state
+
+- `origin` is `https://github.com/UssielPJ/Astravela.git`.
+- Phases 0–3 are published at `35af8aa7ad67f4a6416469ea67eb44dd8f95beea`.
+- Phase 4 has passed its closure gate and is ready for its dedicated commit/push.
+- Secret-pattern and tracked-artifact audits found no credentials, private keys, signing material, `.env`, APK or AAB in Git.
+
+## Known limitations
+
+- Approximate Delta T, absent live Earth-orientation/polar-motion data, terrain horizon and real atmospheric state limit the engine to planning use. It is not approved for eclipse contacts, occultations or telescope pointing.
+- Event weather context cannot extend beyond the loaded 48-hour forecast. Geometric visibility is not an observing guarantee.
+- Compact 1.3× text and one 1080×2400 AVD were checked; tablet, 2× text, TalkBack traversal and physical low-end device profiling remain pending.
+- Notification execution, sensor orientation, GPS, terrain, light-pollution maps, a licensed star catalog and a scientific planetarium are not yet implemented.
 
 ## Next recommended slice
 
-First confirm identity/package/license and commercial provider policy. Then broaden independent rise/set/twilight/lunar validation across high-latitude, southern and horizon-grazing cases; add validated principal lunar phases and target-specific observation profiles. Calibrate the weather/lunar/geometry model with documented evidence before replacing the DEMO AstroScore. After those gates, proceed to sensor-quality-aware true-north compass and a scientifically calculated planetarium without adding AR/3D until performance and accessibility pass.
+Publish the validated Phase 4 commit. Then implement Phase 5 behind independent catalog, coordinate, projection, rendering and camera contracts: first approve a reproducible licensed bright-star subset and independent stellar-coordinate fixtures; then build an offline CustomPainter planetarium with manual camera/time controls, accessible object list and no physical sensors.

@@ -29,6 +29,71 @@ class AstroScoreAssessment {
   final bool canReplaceDemo;
 }
 
+enum AstroScoreTargetType {
+  meteorShower,
+  lunar,
+  planet,
+  deepSky,
+  aurora,
+  eclipse,
+}
+
+class AstroScoreProfile {
+  const AstroScoreProfile({
+    required this.targetType,
+    required this.methodVersion,
+    required this.factorWeights,
+  });
+
+  final AstroScoreTargetType targetType;
+  final String methodVersion;
+  final Map<String, double> factorWeights;
+
+  static const profiles = <AstroScoreTargetType, AstroScoreProfile>{
+    AstroScoreTargetType.meteorShower: AstroScoreProfile(
+      targetType: AstroScoreTargetType.meteorShower,
+      methodVersion: 'meteor-profile-v0.1-unvalidated',
+      factorWeights: {'darkness': 0.35, 'moon': 0.30, 'clouds': 0.35},
+    ),
+    AstroScoreTargetType.lunar: AstroScoreProfile(
+      targetType: AstroScoreTargetType.lunar,
+      methodVersion: 'lunar-profile-v0.1-unvalidated',
+      factorWeights: {'elevation': 0.40, 'clouds': 0.45, 'wind': 0.15},
+    ),
+    AstroScoreTargetType.planet: AstroScoreProfile(
+      targetType: AstroScoreTargetType.planet,
+      methodVersion: 'planet-profile-v0.1-unvalidated',
+      factorWeights: {'elevation': 0.40, 'clouds': 0.35, 'seeing': 0.25},
+    ),
+    AstroScoreTargetType.deepSky: AstroScoreProfile(
+      targetType: AstroScoreTargetType.deepSky,
+      methodVersion: 'deep-sky-profile-v0.1-unvalidated',
+      factorWeights: {
+        'darkness': 0.25,
+        'moon': 0.20,
+        'clouds': 0.25,
+        'transparency': 0.20,
+        'lightPollution': 0.10,
+      },
+    ),
+    AstroScoreTargetType.aurora: AstroScoreProfile(
+      targetType: AstroScoreTargetType.aurora,
+      methodVersion: 'aurora-profile-v0.1-unvalidated',
+      factorWeights: {
+        'auroralOval': 0.40,
+        'darkness': 0.25,
+        'clouds': 0.25,
+        'latitude': 0.10,
+      },
+    ),
+    AstroScoreTargetType.eclipse: AstroScoreProfile(
+      targetType: AstroScoreTargetType.eclipse,
+      methodVersion: 'eclipse-profile-v0.1-unvalidated',
+      factorWeights: {'localCircumstances': 0.65, 'clouds': 0.35},
+    ),
+  };
+}
+
 class AstroScoreV0 {
   const AstroScoreV0();
 

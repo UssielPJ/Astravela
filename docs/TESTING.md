@@ -28,3 +28,6 @@ Manual visual QA matrix: 360×800, 390×844 and tablet widths; 1.0/1.3/2.0 text 
 - One-minute Horizons AIRLESS crossings validate Montemorelos sunrise/set, astronomical dawn/dusk, solar/lunar transit and Moon rise/set within 90 seconds; maximum elevation gates are `0.02–0.03°`.
 - Behavioral coverage includes civil/nautical/astronomical twilight, polar day/night, absent events, midnight-spanning darkness, 23-hour DST day, all-body transit, coordinate circularity, observation-window grouping, missing weather, AstroScore unknown factors and offline local calculation.
 - The USNO one-day numerical service returned HTTP 500 on 2026-12-23. This is documented as blocked rather than replaced with invented fixtures.
+# Phase 4 evidence
+
+The suite now contains 42 passing tests. New coverage includes 49 USNO-referenced 2027 lunar phases, four seasonal instants, southern/equatorial/polar one-day cases, stable serialization and identifiers, interval cache/offline fallback, deduplication/cancellation, persistent favorites, combined filters and list/calendar/detail navigation. Final format, static analysis and debug APK build also pass. Manual AVD evidence covers Home, Events list and detail; the monthly/offline/logcat rerun remains explicit pending work after the AVD stopped.

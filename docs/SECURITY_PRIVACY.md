@@ -19,3 +19,6 @@ Define export/deletion before accounts. Saved locations remain local until sync 
 ## Threats to test
 
 Unauthorized preference access, public writes, enumeration, replay/duplicate notification jobs, malicious provider payloads, stale scientific data, secret leakage in builds/logs and location exposure through crash reports.
+# Phase 4 privacy note
+
+The event calendar adds no credentials, telemetry, background service, precise-location upload or permission. Calculated events, cache data and favorite event IDs stay on device. Notification data is a domain contract only; no OS permission is requested and no job is scheduled.
