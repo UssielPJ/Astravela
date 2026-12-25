@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:timezone/timezone.dart' as timezone;
 
+import '../../../core/time/local_time_service.dart';
 import '../../home/application/home_controller.dart';
+import '../domain/automatic_location.dart';
 import '../domain/observer_location.dart';
 
 class LocationSearchSheet extends ConsumerStatefulWidget {
@@ -17,6 +20,8 @@ class _LocationSearchSheetState extends ConsumerState<LocationSearchSheet> {
   List<ObserverLocation> _results = const [];
   bool _loading = false;
   bool _selecting = false;
+  bool _locating = false;
+  AutomaticLocationStatus? _automaticStatus;
   String? _message;
 
   @override
@@ -67,6 +72,108 @@ class _LocationSearchSheetState extends ConsumerState<LocationSearchSheet> {
     }
   }
 
+  Future<void> _useDeviceLocation() async {
+    setState(() {
+      _locating = true;
+      _message = 'Solicitando una lectura solo para esta acción…';
+      _automaticStatus = null;
+    });
+    final result = await ref.read(automaticLocationSourceProvider).acquire();
+    if (!mounted) return;
+    setState(() {
+      _locating = false;
+      _automaticStatus = result.status;
+      _message = result.message;
+    });
+    final fix = result.fix;
+    if (!result.isSuccess || fix == null) return;
+    final previous = await ref
+        .read(locationRepositoryProvider)
+        .currentLocation();
+    if (!mounted) return;
+    final zone = await _confirmTimeZone(previous?.ianaTimeZone ?? 'UTC', fix);
+    if (!mounted || zone == null) return;
+    final precision = switch (fix.precision) {
+      LocationPrecision.approximate => 'aproximada',
+      LocationPrecision.precise => 'precisa',
+      LocationPrecision.unknown => 'sin precisión declarada',
+    };
+    await _select(
+      ObserverLocation(
+        id: 'device-${fix.timestampUtc.millisecondsSinceEpoch}',
+        label: 'Ubicación del dispositivo ($precision)',
+        latitudeDegrees: fix.latitudeDegrees,
+        longitudeDegrees: fix.longitudeDegrees,
+        elevationMeters: fix.elevationMeters,
+        accuracyMeters: fix.horizontalAccuracyMeters,
+        ianaTimeZone: zone,
+      ),
+    );
+  }
+
+  Future<String?> _confirmTimeZone(
+    String initial,
+    AutomaticLocationFix fix,
+  ) async {
+    LocalTimeService.ensureInitialized();
+    final controller = TextEditingController(text: initial);
+    String? error;
+    final value = await showDialog<String>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: const Text('Confirma la zona horaria'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'El GPS no entrega una zona IANA. Confirma la zona física; no usamos automáticamente la del teléfono.',
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Lectura de hace ${fix.ageAt(DateTime.now()).inSeconds.abs()} s'
+                '${fix.horizontalAccuracyMeters == null ? '' : ' · precisión horizontal ±${fix.horizontalAccuracyMeters!.round()} m'}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                key: const Key('automatic-timezone'),
+                controller: controller,
+                autocorrect: false,
+                decoration: InputDecoration(
+                  labelText: 'Zona IANA',
+                  hintText: 'America/Monterrey',
+                  errorText: error,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () {
+                final candidate = controller.text.trim();
+                try {
+                  timezone.getLocation(candidate);
+                  Navigator.pop(context, candidate);
+                } on timezone.LocationNotFoundException {
+                  update(() => error = 'Usa un identificador IANA válido.');
+                }
+              },
+              child: const Text('Confirmar'),
+            ),
+          ],
+        ),
+      ),
+    );
+    controller.dispose();
+    return value;
+  }
+
   @override
   Widget build(BuildContext context) => SafeArea(
     child: Padding(
@@ -95,10 +202,44 @@ class _LocationSearchSheetState extends ConsumerState<LocationSearchSheet> {
               ),
             ],
           ),
-          const Text(
-            'Búsqueda manual · sin permiso GPS. Se guarda solo en este dispositivo.',
+          const Text('La localidad se guarda solo en este dispositivo.'),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.tonalIcon(
+              key: const Key('use-device-location'),
+              onPressed: _locating || _selecting ? null : _useDeviceLocation,
+              icon: _locating
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.my_location),
+              label: const Text('Usar mi ubicación'),
+            ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 6),
+          const Text(
+            'Solo al tocar el botón se solicita ubicación de primer plano. Puedes conceder aproximada o precisa; nunca se usa en segundo plano.',
+            style: TextStyle(fontSize: 12),
+          ),
+          if (_automaticStatus == AutomaticLocationStatus.serviceDisabled)
+            TextButton(
+              onPressed: () => ref
+                  .read(automaticLocationSourceProvider)
+                  .openLocationSettings(),
+              child: const Text('Abrir ajustes de ubicación'),
+            ),
+          if (_automaticStatus ==
+              AutomaticLocationStatus.permissionDeniedForever)
+            TextButton(
+              onPressed: () =>
+                  ref.read(automaticLocationSourceProvider).openAppSettings(),
+              child: const Text('Abrir permisos de la app'),
+            ),
+          const Divider(height: 24),
+          const Text('O busca manualmente, sin permiso GPS:'),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(

@@ -22,16 +22,19 @@ class SkyCamera {
     this.azimuthDegrees = 180,
     this.elevationDegrees = 35,
     this.fieldOfViewDegrees = 90,
+    this.rollDegrees = 0,
   });
 
   final double azimuthDegrees;
   final double elevationDegrees;
   final double fieldOfViewDegrees;
+  final double rollDegrees;
 
   SkyCamera copyWith({
     double? azimuthDegrees,
     double? elevationDegrees,
     double? fieldOfViewDegrees,
+    double? rollDegrees,
   }) => SkyCamera(
     azimuthDegrees: _normalize(azimuthDegrees ?? this.azimuthDegrees),
     elevationDegrees: (elevationDegrees ?? this.elevationDegrees).clamp(
@@ -42,12 +45,15 @@ class SkyCamera {
       20,
       120,
     ),
+    rollDegrees: _normalizeSigned(rollDegrees ?? this.rollDegrees),
   );
 
   static double _normalize(double value) {
     final result = value % 360;
     return result < 0 ? result + 360 : result;
   }
+
+  static double _normalizeSigned(double value) => ((value + 540) % 360) - 180;
 }
 
 class PerspectiveSkyProjection {
@@ -118,7 +124,18 @@ class PerspectiveSkyProjection {
     }
     right = _normalizeVector(right);
     final up = _normalizeVector(_cross(forward, right));
-    return (forward: forward, right: right, up: up);
+    final roll = _rad(camera.rollDegrees);
+    final displayRight = (
+      x: right.x * math.cos(roll) - up.x * math.sin(roll),
+      y: right.y * math.cos(roll) - up.y * math.sin(roll),
+      z: right.z * math.cos(roll) - up.z * math.sin(roll),
+    );
+    final displayUp = (
+      x: up.x * math.cos(roll) + right.x * math.sin(roll),
+      y: up.y * math.cos(roll) + right.y * math.sin(roll),
+      z: up.z * math.cos(roll) + right.z * math.sin(roll),
+    );
+    return (forward: forward, right: displayRight, up: displayUp);
   }
 
   _Vector _vector(SkyDirection direction) {
@@ -147,23 +164,3 @@ class PerspectiveSkyProjection {
 }
 
 typedef _Vector = ({double x, double y, double z});
-
-abstract interface class ExternalOrientationSource {
-  Stream<ExternalOrientationReading> get readings;
-}
-
-class ExternalOrientationReading {
-  const ExternalOrientationReading({
-    required this.azimuthDegrees,
-    required this.elevationDegrees,
-    required this.reference,
-    required this.accuracyDegrees,
-  });
-
-  final double azimuthDegrees;
-  final double elevationDegrees;
-  final OrientationNorthReference reference;
-  final double? accuracyDegrees;
-}
-
-enum OrientationNorthReference { magnetic, trueNorth, unknown }

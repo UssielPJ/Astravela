@@ -19,7 +19,7 @@ flowchart TD
   X -. cached normalized data .-> D
 ```
 
-The mobile app is feature-first. Domain models have no Flutter, Firebase or transport dependency. Screens observe controllers, which consume repository interfaces. The editorial event/object repository remains deterministic and DEMO. Phase 2 adds independent manual-location and weather repositories; selecting a locality is the only action that activates provider traffic.
+The mobile app is feature-first. Domain models have no Flutter, Firebase or transport dependency. Screens observe controllers, which consume repository interfaces. The editorial event/object repository remains deterministic and DEMO. Manual search and one-shot automatic location are independent sources; neither activates on startup.
 
 The selected locality and one normalized forecast are non-critical local preferences. The cache has a 90-minute validity window. A fresh cache avoids a request; an expired cache triggers one bounded refresh and remains available as explicitly stale data if the network fails. Rebuilding widgets never performs HTTP calls.
 
@@ -58,6 +58,14 @@ See ADRs for platform, state/router, cloud and scientific strategy.
 
 `AssetStarCatalogRepository` decodes the versioned local asset once. `StellarPositionEngine` is pure Dart and owns epoch propagation, mean-of-date precession and horizontal conversion. `SkyMapController` joins star snapshots with the existing nine-body `AstronomyEngine`, calculates grids/ecliptic outside rendering, and owns camera, layers, selection and simulation time. `SkyMapPainter` only projects/culls/draws immutable state inside a `RepaintBoundary`.
 
-The camera is a perspective tangent projection with stable inverse mapping and a 20°–120° field of view. Manual orientation is the only implementation. `ExternalOrientationSource` is an unimplemented boundary whose reading must state magnetic, true-north or unknown reference plus accuracy; this prevents a future sensor stream from silently masquerading as true north.
+The camera is a perspective tangent projection with stable inverse mapping and a 20°–120° field of view. Manual gestures remain the permanent fallback. `PhysicalOrientationSource` is implemented by a narrow Kotlin `SensorManager` EventChannel and an injectable simulator. `OrientationController` owns one active subscription, vector slerp, declination correction and lifecycle cancellation; Cielo consumes only resolved horizontal orientation.
 
 Typed links use `/cielo?object=<stable-id>&at=<ISO-8601 UTC>`. Home's Jupiter fixture and supported event bodies link into the same screen; unsupported meteor radiants do not pretend to be selectable bodies.
+
+# Phase 6 location and sensor flow
+
+`AutomaticLocationSource` exposes a one-shot result with WGS84 position, nullable altitude/accuracies, timestamp and approximate/precise/unknown permission precision. `GeolocatorLocationSource` maps Android service, denial, permanent denial and timeout states. A successful fix is not persisted until the user confirms a bundled-database IANA timezone. The GPS fix is not treated as a locality name or timezone source.
+
+Android chooses `TYPE_ROTATION_VECTOR`, falling back to `TYPE_GEOMAGNETIC_ROTATION_VECTOR`, and reports the separate gyro/accelerometer/magnetometer/gravity capabilities. The native 3×3 rotation matrix maps device axes into east, magnetic north and up. Astravela defines the sight line as rear-camera device `−Z`; display rotation remaps the screen-top vector while leaving that physical sight line unchanged. Dart converts both vectors to magnetic azimuth/elevation/roll, applies Android `GeomagneticField` east-positive declination once, and marks Android unreliable/low accuracy and old samples honestly.
+
+The compass compares the true-north sight line to an already calculated `SkyObjectSnapshot`. Circular azimuth delta handles north wrap; three-dimensional separation controls alignment and near-zenith behavior. Directional guidance is suppressed for the Sun and targets within the documented solar exclusion guard. `/brujula?object=<stable-id>&at=<ISO-8601 UTC>` preserves target/time context.

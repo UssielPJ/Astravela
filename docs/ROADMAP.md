@@ -20,7 +20,7 @@ Principal lunar phases and seasons now use normalized local generation, cache, f
 
 ## P3 — Instruments and maps
 
-The manual offline scientific planetarium core is implemented with a real bright-star subset, calculated bodies, UTC time, search/details, layers and accessible fallback. Next: persisted sky-object favorites and broader QA, then true-north compass with sensor quality/manual fallback, authorized MapLibre tiles and dated VIIRS layers. Performance gates precede AR or 3D.
+The offline scientific planetarium, opt-in foreground GPS, true-north compass and physical camera tracking are implemented with manual/unavailable-sensor fallbacks. Next: physical-device calibration/performance evidence, persisted sky-object favorites, broader accessibility QA, then authorized MapLibre tiles and dated VIIRS layers. Performance and safety gates precede AR or 3D.
 
 ## Dependencies
 

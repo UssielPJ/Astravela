@@ -7,7 +7,7 @@ Implemented pure-Dart contracts include `ObserverLocation`, `WeatherForecast`, `
 - Stable provider-qualified ID; timestamps stored as UTC; IANA timezone used at presentation.
 - Measurement values require units in the field or type name. Nullable/explicit unknown replaces sentinel zero.
 - Provenance carries source name/URL, retrieval and validity timestamps, data kind (`observed`, `forecast`, `calculated`, `editorial`, `demo`), quality and calculation version.
-- Observer location includes provider ID, locality label, WGS84 latitude/longitude, optional elevation, IANA timezone and optional accuracy. It is stored only after explicit manual selection. Precise coordinates must not enter logs/analytics.
+- Observer location includes provider ID, locality label, WGS84 latitude/longitude, optional elevation, IANA timezone and optional accuracy. It is stored only after explicit manual selection or explicit one-shot GPS plus IANA confirmation. Precise coordinates must not enter logs/analytics.
 - Forecast series do not interpolate absent source values silently.
 - Weather measurements are nullable and unit-bearing by field name: Celsius, percent, km/h, degrees, millimetres and metres. Provider arrays must align exactly with UTC timestamps.
 - Cache freshness (`live`, `cached`, `stale`) is separate from forecast provenance (`forecast`). Cached does not mean observed; stale does not become zero.
@@ -35,3 +35,9 @@ Home `ObservationHour` may contain calculated Sun/Moon azimuth/elevation, lunar 
 `StellarPosition` preserves both source catalog coordinates and calculated mean-of-date coordinates plus airless true-north horizontal coordinates. `SkyObjectSnapshot` normalizes stars and solar-system bodies for rendering while retaining object kind, source/frame, magnitude/distance when known and the underlying typed record. `SkyCamera`, `SkyLayers`, `SkyCurve` and `SkyMapState` own projection/state without becoming domain-source records. Unknown magnitude or distance never becomes zero.
 
 `MeteorShowerEventDetails` records IAU shower code, reference radiant, ideal reference ZHR/qualifier and catalog edition. It does not contain a predicted personal count or invented local visibility.
+
+# Phase 6 location and orientation model
+
+`AutomaticLocationFix` keeps WGS84 latitude/longitude, nullable elevation, horizontal/vertical accuracy in metres, UTC measurement timestamp and approximate/precise/unknown permission precision. Acquisition status is separate from a fix; denial, permanent denial, disabled service, timeout and unavailable are not encoded as coordinates. Only the resulting `ObserverLocation` is persisted; no movement history exists.
+
+`RawOrientationReading` is an east/magnetic-north/up rear-sight unit vector plus a display-rotation-aware screen-top vector, Android accuracy, UTC sample time and source. `PhysicalOrientation` adds azimuth/elevation/roll, magnetic/true/unknown reference, quality, optional applied declination and provenance. `OrientationCapabilities` records each relevant hardware sensor independently. No field claims degrees of sensor uncertainty because Android does not provide one here.

@@ -2,7 +2,7 @@
 
 Astravela is a provisional Android-first pocket astronomical observatory. It combines explicit manual locality selection, cached Open-Meteo forecast data, validated offline Sun/Moon/planet calculations, a local-first event calendar and an offline bright-star planetarium. Editorial recommendations and AstroScore remain clearly labelled **DEMO**; unsupported data is not fabricated.
 
-The Cielo tab renders a reproducible 518-star BSC5P subset plus Sun, Moon and Mercury through Neptune. It supports manual camera/time controls, scientific layers, search, object details, typed deep links and an accessible list without GPS, sensors or runtime catalog traffic.
+The Cielo tab renders a reproducible 518-star BSC5P subset plus Sun, Moon and Mercury through Neptune. It supports manual camera/time controls, opt-in physical tracking, scientific layers, search, object details, typed deep links and an accessible list. A functional compass and one-shot foreground location are explicit user actions; catalog and astronomy calculations remain offline.
 
 ## Run
 
@@ -23,7 +23,7 @@ flutter test
 flutter build apk --debug
 ```
 
-The app starts without an account, Firebase configuration, GPS permission or provider traffic. Only explicit locality search/forecast uses Open-Meteo. See `docs/PROJECT_STATUS.md` for evidence, sources and limitations.
+The app starts without an account, Firebase configuration, permission prompt or provider traffic. Only explicit locality search/forecast uses Open-Meteo; GPS is requested only after **Usar mi ubicación**. See `docs/PROJECT_STATUS.md` for evidence, sources and limitations.
 
 ## Repository guide
 

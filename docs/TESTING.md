@@ -16,7 +16,7 @@ flutter test
 flutter build apk --debug
 ```
 
-Provider tests use frozen payloads and injected HTTP/storage boundaries; automated tests never depend on live network. Horizons fixtures record query parameters in the test and science document. Goldens are deferred until bundled fonts and stable target dimensions are approved. Before sensor work, test wrap-around, axis remapping, calibration/accuracy and unavailable hardware.
+Provider tests use frozen payloads and injected HTTP/storage/sensor boundaries; automated tests never depend on live network or physical sensor values. Horizons fixtures record query parameters in the test and science document. Goldens are deferred until bundled fonts and stable target dimensions are approved.
 
 Manual visual QA matrix: 360×800, 390×844 and tablet widths; 1.0/1.3/2.0 text scale; red/default; reduced motion on/off; TalkBack semantics; loading/error/empty/offline; portrait and supported rotations.
 
@@ -41,3 +41,21 @@ The suite now contains 42 passing tests. New coverage includes 49 USNO-reference
 - Existing event, astronomy, weather, storage, Home, Events, red-mode and reduced-motion suites remain regression gates.
 - Closing run: 48 tests passed, format found 53 unchanged files and static analysis found no issue. The final copy-only correction was followed by all 7 widget-flow tests and a fresh debug APK build.
 - Manual AVD evidence at 1080×2400 covers overview, Sirius search/detail, Jupiter, layers, time, red mode and below-horizon Orion. Process logcat was clean. `gfxinfo` exposed no Flutter frames on this emulator/toolchain, so FPS/jank is not asserted; profile-mode physical-device profiling remains pending.
+
+# Phase 6 automated and Android evidence
+
+- Pure fixtures cover rear-camera `−Z` extraction from known Android matrices, magnetic/true sign convention, vector slerp, north wrap, three-dimensional separation, stale/unreliable quality, zenith handling, below-horizon state and solar exclusion.
+- Widget/provider tests prove location acquisition is not invoked before the explicit button, denied permission retains manual fallback, the simulated orientation stream receives declination once and cancellation stops the controller.
+- Existing offline planetarium, astronomy, weather, event, navigation and accessibility flows remain regression gates.
+- Emulator checks can validate permission/error UI and synthetic postures only. They cannot establish magnetometer calibration, real-world heading error, motion latency, interference behavior or battery cost.
+
+## Physical Android validation protocol
+
+1. Install the debug APK on a phone with location and a rotation-vector sensor. Clear app data, launch, and verify no permission dialog appears.
+2. Open locality selection, tap **Usar mi ubicación**, first grant approximate permission, and verify the app labels it approximate, asks for an IANA zone and does not display/log raw coordinates. Repeat after granting precise permission. Test denial, **No volver a preguntar**, revoked permission and disabled location service; manual search must always work.
+3. Outside and away from vehicles, magnets, cases or steel structures, compare north/east/south/west against a trusted local reference. Record phone model, Android version, location, UTC time, Android quality message and error; do not commit the exact private location.
+4. With the screen facing the observer, point the rear camera horizontally toward each cardinal, then to elevations near 0°, 45° and 80°. Repeat portrait and landscape. Verify direction is continuous across 359°→0° and near zenith changes to neutral movement guidance.
+5. Select the Moon, a bright planet and a bright star from Cielo, open **Localizar con brújula**, and compare against an independent sky chart. Verify below-horizon messaging. Confirm the Sun control is disabled and a target within 15° of the Sun suppresses guidance; never perform a visual solar alignment.
+6. Enable physical tracking in Cielo, rotate/tilt slowly and rapidly, then touch-drag to return to manual mode. Background/foreground the app and leave both Cielo and Brújula; confirm sensor updates stop and resume only when explicitly active.
+7. Repeat with red mode and reduced motion, 1.3×/2× font, TalkBack, airplane mode and a metal/magnetic interference case. Capture only screens without coordinates and scan process logcat for fatal/Flutter/overflow/disposed-controller markers.
+8. For performance, use a profile build on at least one lower/mid-range device and record frame timing, input-to-display latency and battery drain over a fixed 15-minute tracking session. Until this exists, make no physical accuracy, latency, FPS or battery claim.

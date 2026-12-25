@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/event_detail/presentation/event_detail_screen.dart';
+import '../features/compass/presentation/compass_screen.dart';
 import '../features/events/presentation/events_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
@@ -67,10 +68,9 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/brujula',
-      builder: (context, state) => const PreviewScreen(
-        title: 'Brújula',
-        icon: Icons.explore_outlined,
-        description: 'Instrumento preliminar. Los sensores y el norte verdadero no están activados en esta fase.',
+      builder: (context, state) => CompassScreen(
+        initialObjectId: state.uri.queryParameters['object'],
+        initialUtc: DateTime.tryParse(state.uri.queryParameters['at'] ?? ''),
       ),
     ),
   ],

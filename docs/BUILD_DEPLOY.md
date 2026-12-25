@@ -9,7 +9,7 @@ flutter run
 flutter build apk --debug
 ```
 
-The main Android manifest declares only Internet access for the Phase 2 provider call; it does not request coarse, fine or background location. On first launch no provider call occurs until the user chooses a locality. The selected locality and normalized forecast cache are stored with `shared_preferences` and can be cleared with application data.
+The Android manifest declares Internet plus coarse/fine foreground location. It does not declare background location. No permission dialog or provider call occurs on first launch: location is requested only after **Usar mi ubicación**, while manual locality remains available. The selected locality and normalized forecast cache are stored with `shared_preferences` and can be cleared with application data.
 
 The generated development namespace is `com.astravela.astravela`; rename it only after owner approval. Google Play requires new apps/updates to target Android 16/API 36 from 2026-08-31. Production signing, `flutter build appbundle`, Play listing and release tracks require separate secure credentials and explicit authorization. A debug APK is never a release artifact.
 

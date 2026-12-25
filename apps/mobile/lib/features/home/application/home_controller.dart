@@ -12,6 +12,8 @@ import '../../astronomy/domain/observation_window_calculator.dart';
 import '../../events/data/event_repository.dart';
 import '../../events/domain/astronomical_event.dart';
 import '../../location/data/location_repository.dart';
+import '../../location/data/geolocator_location_source.dart';
+import '../../location/domain/automatic_location.dart';
 import '../../location/domain/observer_location.dart';
 import '../../weather/data/open_meteo_weather_client.dart';
 import '../../weather/data/weather_repository.dart';
@@ -76,6 +78,10 @@ final locationRepositoryProvider = Provider<LocationRepository>(
     ref.watch(keyValueStoreProvider),
     ResilientHttpClient(ref.watch(rawHttpClientProvider)),
   ),
+);
+
+final automaticLocationSourceProvider = Provider<AutomaticLocationSource>(
+  (ref) => const GeolocatorLocationSource(),
 );
 
 final weatherRepositoryProvider = Provider<WeatherRepository>(

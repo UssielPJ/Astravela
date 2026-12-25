@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/app_settings.dart';
 import '../../../design_system/app_theme.dart';
+import '../../orientation/application/orientation_controller.dart';
+import '../../orientation/domain/orientation_models.dart';
 import '../application/sky_map_controller.dart';
 import '../domain/sky_projection.dart';
 
@@ -14,15 +17,58 @@ class SkyMapScreen extends ConsumerStatefulWidget {
   ConsumerState<SkyMapScreen> createState() => _SkyMapScreenState();
 }
 
-class _SkyMapScreenState extends ConsumerState<SkyMapScreen> {
+class _SkyMapScreenState extends ConsumerState<SkyMapScreen>
+    with WidgetsBindingObserver {
+  static const _orientationOwner = 'sky-map';
   Offset? _lastFocal;
   double _lastScale = 1;
   bool _deepLinkApplied = false;
+  bool _physicalTracking = false;
+  late final OrientationController _orientationController;
+
+  @override
+  void initState() {
+    super.initState();
+    _orientationController = ref.read(orientationControllerProvider.notifier);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _orientationController.stop(_orientationOwner);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final sky = ref.read(skyMapControllerProvider);
+    if (_physicalTracking &&
+        state == AppLifecycleState.resumed &&
+        sky.location != null) {
+      _orientationController.start(_orientationOwner, sky.location!);
+    } else if (state != AppLifecycleState.resumed) {
+      _orientationController.stop(_orientationOwner);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(skyMapControllerProvider);
     final controller = ref.read(skyMapControllerProvider.notifier);
+    ref.listen(orientationControllerProvider, (previous, next) {
+      final value = next.orientation;
+      if (!_physicalTracking || value == null) return;
+      if (value.quality == OrientationQuality.stale ||
+          value.quality == OrientationQuality.unavailable) {
+        return;
+      }
+      controller.orientCamera(
+        value.azimuthDegrees,
+        value.elevationDegrees,
+        rollDegrees: value.rollDegrees,
+      );
+    });
     if (!_deepLinkApplied && state.status == SkyMapStatus.ready) {
       _deepLinkApplied = true;
       WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -63,6 +109,7 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen> {
     builder: (context, constraints) {
       final size = Size(constraints.maxWidth, constraints.maxHeight);
       final controller = ref.read(skyMapControllerProvider.notifier);
+      final sensor = ref.watch(orientationControllerProvider);
       return Stack(
         fit: StackFit.expand,
         children: [
@@ -71,6 +118,7 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen> {
               key: const Key('sky-map-gesture-area'),
               behavior: HitTestBehavior.opaque,
               onScaleStart: (details) {
+                if (_physicalTracking) _setPhysicalTracking(false, state);
                 _lastFocal = details.localFocalPoint;
                 _lastScale = 1;
               },
@@ -102,6 +150,13 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen> {
             ),
           ),
           Positioned(left: 12, right: 12, top: 8, child: _header(state)),
+          if (_physicalTracking)
+            Positioned(
+              left: 12,
+              right: 82,
+              top: 82,
+              child: _TrackingStatus(state: sensor),
+            ),
           Positioned(
             right: 12,
             top: 82,
@@ -109,6 +164,13 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen> {
               children: [
                 _tool(Icons.layers_outlined, 'Capas', () => _layers(state)),
                 _tool(Icons.schedule, 'Tiempo', () => _time(state)),
+                _tool(
+                  _physicalTracking ? Icons.sensors : Icons.sensors_off,
+                  _physicalTracking
+                      ? 'Desactivar orientación física'
+                      : 'Orientar con el dispositivo',
+                  () => _setPhysicalTracking(!_physicalTracking, state),
+                ),
                 _tool(
                   Icons.center_focus_strong,
                   'Restablecer',
@@ -193,6 +255,16 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen> {
       child: IconButton(tooltip: tooltip, onPressed: action, icon: Icon(icon)),
     ),
   );
+
+  Future<void> _setPhysicalTracking(bool enabled, SkyMapState state) async {
+    setState(() => _physicalTracking = enabled);
+    final controller = _orientationController;
+    if (enabled && state.location != null) {
+      await controller.start(_orientationOwner, state.location!);
+    } else {
+      await controller.stop(_orientationOwner);
+    }
+  }
 
   void _selectNearest(Offset tap, Size size, SkyMapState state) {
     const projection = PerspectiveSkyProjection();
@@ -325,6 +397,44 @@ Iterable<SkyObjectSnapshot> visibleSkyObjects(SkyMapState state) =>
           (object.visualMagnitude == null ||
               object.visualMagnitude! <= state.magnitudeLimit),
     );
+
+class _TrackingStatus extends StatelessWidget {
+  const _TrackingStatus({required this.state});
+  final OrientationState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final orientation = state.orientation;
+    final text = state.loading
+        ? 'Iniciando sensores…'
+        : state.message ??
+              (orientation == null
+                  ? 'Sin orientación física · usa el modo manual'
+                  : '${orientation.reference == OrientationNorthReference.trueNorth ? 'Norte verdadero' : 'Norte magnético'} · ${_quality(orientation.quality)}');
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface.withValues(alpha: .94),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AstroColors.warning),
+        ),
+        child: Text(text, style: Theme.of(context).textTheme.bodySmall),
+      ),
+    );
+  }
+
+  static String _quality(OrientationQuality quality) => switch (quality) {
+    OrientationQuality.available => 'orientación disponible',
+    OrientationQuality.limited => 'precisión limitada',
+    OrientationQuality.magneticInterference => 'posible interferencia',
+    OrientationQuality.noNorth => 'sin referencia norte',
+    OrientationQuality.insufficientSensors => 'sensores insuficientes',
+    OrientationQuality.stale => 'datos desactualizados',
+    OrientationQuality.unavailable => 'no disponible',
+  };
+}
 
 class SkyMapPainter extends CustomPainter {
   const SkyMapPainter({required this.state, required this.redMode});
@@ -627,11 +737,35 @@ class _ObjectPanel extends ConsumerWidget {
             ],
           ),
         ),
-        IconButton(
-          tooltip: 'Cerrar',
-          onPressed: () =>
-              ref.read(skyMapControllerProvider.notifier).select(null),
-          icon: const Icon(Icons.close),
+        Column(
+          children: [
+            IconButton(
+              tooltip: 'Cerrar',
+              onPressed: () =>
+                  ref.read(skyMapControllerProvider.notifier).select(null),
+              icon: const Icon(Icons.close),
+            ),
+            IconButton(
+              tooltip: object.kind == SkyObjectKind.sun
+                  ? 'Guía solar bloqueada'
+                  : 'Localizar con brújula',
+              onPressed: object.kind == SkyObjectKind.sun
+                  ? null
+                  : () {
+                      final at = ref.read(skyMapControllerProvider).atUtc;
+                      context.push(
+                        Uri(
+                          path: '/brujula',
+                          queryParameters: {
+                            'object': object.id,
+                            'at': at.toIso8601String(),
+                          },
+                        ).toString(),
+                      );
+                    },
+              icon: const Icon(Icons.explore_outlined),
+            ),
+          ],
         ),
       ],
     ),

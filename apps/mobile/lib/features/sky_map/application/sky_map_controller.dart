@@ -406,6 +406,18 @@ class SkyMapController extends Notifier<SkyMapState> {
     camera: state.camera.copyWith(azimuthDegrees: azimuthDegrees),
   );
 
+  void orientCamera(
+    double azimuthDegrees,
+    double elevationDegrees, {
+    double rollDegrees = 0,
+  }) => state = state.copyWith(
+    camera: state.camera.copyWith(
+      azimuthDegrees: azimuthDegrees,
+      elevationDegrees: elevationDegrees,
+      rollDegrees: rollDegrees,
+    ),
+  );
+
   void select(String? id, {bool center = true}) {
     final selected = id == null
         ? null
