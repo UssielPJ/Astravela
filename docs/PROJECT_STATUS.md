@@ -45,4 +45,4 @@ Last updated: 2026-12-24 (America/Mexico_City)
 ## Delivery state
 
 - Remote: `https://github.com/UssielPJ/Astravela.git`.
-- Phase 5 remains published as `4b9aa70a0a5f553c2729b9967cc589ec3c0d5a7c`. Phase 6 has passed local implementation, test, build, AVD, privacy, secret and artifact gates; publication is the next delivery step.
+- Phase 5 remains published as `4b9aa70a0a5f553c2729b9967cc589ec3c0d5a7c`. Phase 6 passed its implementation, test, build, AVD, privacy, secret and artifact gates and its functional delivery was published as `c873cb25b347f0f55a4e20a1c2b843f0b39698c0`.
