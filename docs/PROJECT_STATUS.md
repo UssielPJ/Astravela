@@ -46,4 +46,4 @@ Last updated: 2026-12-27 (America/Mexico_City)
 ## Delivery state
 
 - Remote: `https://github.com/UssielPJ/Astravela.git`.
-- Phase 6 remains published as `c873cb25b347f0f55a4e20a1c2b843f0b39698c0`. Phase 7 implementation and validation are complete locally; publication hash/equality will be recorded immediately after push.
+- Phase 6 remains published as `c873cb25b347f0f55a4e20a1c2b843f0b39698c0`. Phase 7 implementation, validation and evidence were published as `161389b9c884a2f8c92fa7bd39eed98c112e7a60`; local `HEAD` and `origin/main` matched after that push. This final status note is delivered in the immediately following documentation commit.

@@ -35,7 +35,7 @@ Acceptance requires format/analyze/tests/APK, TypeScript build/tests, emulator e
 - [x] Add optional remote contracts/payload validation and no-config startup path.
 - [x] Add backend idempotent job pipeline, restrictive data design and tests.
 - [x] Add deterministic Flutter/backend/rules tests and update documentation.
-- [ ] Validate APK on emulator, capture evidence, audit secrets/artifacts, commit and push. (Validation/audit complete; publication pending.)
+- [x] Validate APK on emulator, capture evidence, audit secrets/artifacts, commit and push.
 
 ## Risks and mitigations
 
@@ -57,7 +57,7 @@ Run Flutter commands from `apps/mobile`, backend commands from `backend/function
 - Firestore rules emulator: 4 tests passed with JDK 25; no deployment.
 - Emulator flows: no startup prompt, explicit permission, test system notification/open, real inexact alarm, preference/history UI and offline persistence passed; process logcat clean.
 - Secret/generated-artifact audit: no tracked APK/config/key/private environment file and no secret marker found.
-- Git publication/equality: pending.
+- Functional publication: `161389b9c884a2f8c92fa7bd39eed98c112e7a60`; local `HEAD` and `origin/main` matched after push. Final status note follows as a documentation-only commit.
 
 ## Unresolved questions
 
