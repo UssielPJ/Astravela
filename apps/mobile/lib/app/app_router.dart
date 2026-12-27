@@ -5,6 +5,7 @@ import '../features/event_detail/presentation/event_detail_screen.dart';
 import '../features/compass/presentation/compass_screen.dart';
 import '../features/events/presentation/events_screen.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/notifications/presentation/notifications_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/sky_map/presentation/sky_map_screen.dart';
 import '../features/shared/presentation/preview_screen.dart';
@@ -56,11 +57,7 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/alertas',
-      builder: (context, state) => const PreviewScreen(
-        title: 'Alertas',
-        icon: Icons.notifications_active_outlined,
-        description: 'Configuración preliminar. No hay notificaciones programadas ni permisos solicitados.',
-      ),
+      builder: (context, state) => const NotificationsScreen(),
     ),
     GoRoute(
       path: '/pronostico',

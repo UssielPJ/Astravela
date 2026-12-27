@@ -1,48 +1,49 @@
 # Project status
 
-Last updated: 2026-12-24 (America/Mexico_City)
+Last updated: 2026-12-27 (America/Mexico_City)
 
 ## Current implemented capabilities
 
-- Flutter 3.47.6 Android app with provisional `com.astravela.astravela` namespace, Riverpod and go_router. Five tabs, red mode, reduced motion and explicit loading/error/offline states remain intact.
-- Existing manual Open-Meteo locality and cached 48-hour forecast remain available. **Usar mi ubicación** now performs one explicit foreground fix through Geolocator, distinguishing approximate/precise permission, denial/permanent denial, disabled service, timeout, stale and unavailable states. No request occurs at startup and no background permission/history exists.
-- A GPS fix carries WGS84 latitude/longitude, nullable elevation, horizontal/vertical accuracy and measurement time. It is persisted only after the user confirms a valid bundled-database IANA timezone; GPS and the phone timezone are not treated as locality/timezone sources.
-- Native Kotlin orientation uses Android's fused rotation vector with geomagnetic fallback, reports individual relevant hardware capabilities and emits the rear-camera `−Z` sight line plus a display-aware screen-top vector. Sensor use stops on toggle-off, background and route/controller disposal.
-- Dart resolves magnetic azimuth, elevation and screen roll, applies dated/elevation-aware Android `GeomagneticField` declination exactly once, smooths unit vectors by spherical interpolation and exposes available/limited/interference/stale/unavailable quality without inventing angular precision.
-- The functional Brújula shows a compass rose, estimated true or magnetic heading, elevation, quality, selected-object geometry, circular left/right delta, vertical delta, three-dimensional alignment and near-zenith/below-horizon states. Direct and near-solar guidance is blocked.
-- Cielo retains manual pan/zoom and adds opt-in physical tracking with status/fallback, lateral roll and automatic return to manual control on gesture. Object/time context deep-links to `/brujula`; compatible star/planet/Moon selections expose **Localizar con brújula**.
-- The offline `meeus-vsop87b-local-2` engine, 518-star BSC5P subset, local events/calendar, meteor reference extract, forecast, five tabs and Phase 5 planetarium remain intact.
+- Flutter 3.47.6 Android app with five tabs, cached Open-Meteo forecast, validated offline astronomy/events, 518-star planetarium, one-shot foreground location, physical sky tracking and compass.
+- Offline local reminders are functional for precise, validated lunar-phase and season events. The event sheet supports 24 h, 12 h, 3 h, 1 h, 30 min and 15 min advances, modification and cancellation.
+- Android notification permission is requested only after an explicit supported reminder or labelled test action. Opening the app or alert centre does not request it. No exact-alarm or background-location permission is declared.
+- Reminder IDs are deterministic across retries/revisions. Reconciliation uses a 180-day horizon, at most 64 pending platform alarms and four per UTC day; expired reminders never create late catch-up notifications.
+- UTC instants, captured IANA presentation zone, quiet hours, category preferences, local schedule/history/read state and typed deep links persist locally. Unsupported/DEMO event classes remain visibly unavailable instead of generating invented alerts.
+- The alert centre has pending, history and preference views, a real unread badge, explicit local test, permission status, remote-disabled state and links back to events. Notification taps route through a strict allowlist.
+- Firebase Core/Messaging adapters compile but are not initialized and request no token at startup. Remote opt-in remains disabled without an authorized configuration.
+- The optional backend contains a dependency-injected, idempotent notification job processor, leases and mock sender. Only the existing health function is exported; no scheduler, sender, project or production deployment exists.
+- Firestore rules separate public read-only datasets, authenticated owner preferences/subscriptions/device registrations and server-only jobs. Device registration schema forbids precise coordinates.
 
 ## Reproducible evidence
 
-- Before changes, `HEAD` and `origin/main` matched `cd78a02579a84d62f49296f5fb578b8db91352a3`; the existing suite passed 48 tests.
-- `geolocator 14.2.0` is compatible with the installed Flutter 3.47.6/Dart 3.13.5. Android declares coarse/fine foreground permissions only; package inspection found no background location permission.
-- `dart format --output=none --set-exit-if-changed .` passed with 62 files unchanged; `flutter analyze` passed with no issues; the complete suite passed 59 tests.
-- New deterministic tests cover explicit permission initiation/denial fallback, simulated stream cancellation, known Android rear-camera matrices, portrait/landscape screen-up roll, declination sign, circular wrap, vector slerp, old/unreliable samples, 3D separation, zenith/below-horizon behavior and solar blocking.
-- Final `flutter build apk --debug` passed in 42.7 seconds. APK: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`, 239,846,737 bytes, SHA-256 `143CEB5AF3FA3211F3969CD8CDB1FD0DBF65C04C2212A649AEE10EAB67BEDF08`.
-- The final APK was installed on the 1080×2400 `Medium_Phone` AVD. Fresh launch showed no permission prompt. The explicit action displayed Android's precise/approximate foreground chooser; approximate one-time permission was confirmed by package state (`COARSE granted`, `FINE denied`). With Google Location Accuracy declined, the app produced its explicit 12-second timeout and retained manual search.
-- Manual Monterrey selection recalculated forecast/astronomy. The AVD's synthetic rotation vector drove Brújula and Cielo true-north tracking; Júpiter correctly showed below-horizon state. Portrait and forced-landscape tracking rendered without a visible overflow. App-process logcat contained no fatal, Flutter, overflow or disposed-controller marker.
-- Evidence under `apps/mobile/artifacts/screenshots/`: `phase6-home.png`, `phase6-location.png`, `phase6-permission.png`, `phase6-location-timeout.png`, `phase6-sky.png`, `phase6-tracking.png`, `phase6-landscape.png` and `phase6-compass.png`. No screenshot contains raw coordinates.
-- Secret-pattern scan found no credential/private-key marker; `git ls-files` found no APK, keystore, `.env` or `google-services.json` tracked.
+- Baseline `HEAD` and `origin/main` matched `899cac0a91d4e631c4f68ed4b1997893973be985`; the pre-change suite passed 59 tests.
+- `dart format --output=none --set-exit-if-changed lib test tool` passed with 73 files unchanged; `flutter analyze` found no issue; the complete suite passed 75 tests.
+- Notification tests cover stable IDs, advances, IANA quiet hours, precision/DEMO rejection, expiry, deep-link/payload validation, persistence/read state, permission-denied drafts, deduplication, cancellation, offline recovery and horizon/day/pending caps.
+- Backend lint/build passed and 5 Node tests passed for identity, subscription/precision gates, lease/idempotency, expiry/revocation and accepted-not-delivered semantics.
+- Firestore Emulator tests passed 4 authorization cases: public read, public-write denial, owner isolation and server-only jobs. JDK 25 was selected explicitly; nothing was deployed.
+- Final `flutter build apk --debug` passed in 79.9 seconds. APK: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`, 215,692,459 bytes, SHA-256 `46554839EECEDA4FCA1E40A66DD24258299BB1FB93299462797DBCDDF7A2E6DD`.
+- The final APK was installed on the 1080×2400 `Medium_Phone` AVD. Fresh launch and opening `/alertas` produced no permission prompt. The explicit test opened Android's permission chooser, posted a clearly non-astronomical system notification and tapping it from the background returned to the alert centre.
+- A real lunar reminder produced an `RTC_WAKEUP` AlarmManager entry using the plugin receiver and an inexact one-hour window. Persistence worked with Wi-Fi/mobile data disabled. The final centre excluded test records from pending items and displayed localized state. Process logcat had no fatal, Flutter, overflow or disposed-controller marker.
+- Evidence under `apps/mobile/artifacts/screenshots/`: `phase7-home.png`, `phase7-center.png`, `phase7-permission.png`, `phase7-test-sent.png`, `phase7-system-notification.png`, `phase7-opened.png`, `phase7-reminder-sheet.png`, `phase7-scheduled.png`, `phase7-preferences.png`, `phase7-offline.png` and `phase7-final-center.png`.
+- Secret-pattern scan found no key/private-key marker. `git ls-files` found no APK/AAB, keystore, `.env`, `google-services.json`, service account or Apple Firebase configuration tracked.
 
-## Sources and scientific boundaries
+## Scientific, delivery and privacy boundaries
 
-- Android permission behavior follows the official location-permission guidance; approximate access must remain useful and may be substantially coarser than precise access.
-- Android `SensorManager` supplies the fused absolute-orientation matrix in an east/magnetic-north/up world frame. Astravela points along rear-camera device `−Z`, not the phone's top edge. Display rotation remaps screen top for roll without changing the sight line.
-- Android `GeomagneticField` returns east-positive magnetic declination for position, altitude and date. Its underlying model/version and freshness depend on the Android release; Astravela labels missing correction as magnetic rather than true north.
-- The 5° alignment threshold and 15° solar exclusion are conservative interface rules, not measured sensor uncertainty or an eye-safety certification. The instrument is recreational/planning guidance, not telescope pointing.
-- The star slice, stellar/planetary precision limitations, Open-Meteo provenance and DEMO AstroScore boundaries from Phase 5 remain unchanged.
+- Only locally calculated, reference-validated lunar phases and seasons generate real reminders. Meteor maxima are reference calendar entries, and eclipses/conjunctions/planets/comets/asteroids/satellites/ISS/aurora/solar/favorable-condition alerts remain unavailable.
+- Android accepting an alarm or FCM accepting a message is not evidence that a human received it. Schedule, app-observed test/display and read states remain separate.
+- Inexact alarms can be delayed by Doze, battery saver or OEM restrictions. The app deliberately requests no exact-alarm permission and makes no timing guarantee.
+- Local records contain timezone/event context but no raw coordinates. There is no account, telemetry, background location, automatic Firebase initialization or token acquisition.
+- Remote FCM delivery is prepared and mock-tested only. It requires an authorized Firebase project/configuration, authentication, App Check, Secret Manager, token lifecycle/deletion, billing/budget review, scheduled-function approval and real-device send/open evidence.
 
 ## Known limitations
 
-- No physical Android phone was connected. Emulator orientation/location are synthetic and do not validate real magnetometer accuracy, calibration, heading error, latency, motion stability, battery use or GPS time-to-fix. The reproducible phone protocol is in `docs/TESTING.md`.
-- Android accuracy callbacks are categorical; the UI deliberately does not quote a heading uncertainty in degrees. Metal, cases, vehicles, buildings and local magnetic anomalies may degrade heading.
-- Android controls the geomagnetic model; devices with old system images may use an aged model. A failed declination calculation falls back to explicitly magnetic north.
-- GPS does not resolve locality or IANA timezone offline. Phase 6 requires manual IANA confirmation and uses a generic privacy-preserving device-location label.
-- No AR/video camera, terrain horizon, atmospheric extinction, official constellation boundaries, deep-sky/satellite layer or catalog-object favorites exist. Meteor radiants are not wired as predictable individual meteor targets.
-- Product name, Android namespace and code license remain provisional. Provider terms, tablet/2× text/full TalkBack and low-end physical-device profiling remain release gates.
+- No physical phone was connected. Emulator evidence cannot validate real OEM delivery delay, Doze/reboot behavior, battery cost, permission UX variants or actual user receipt.
+- Reboot receivers are declared but reboot restoration was not exercised on physical hardware. Android/vendor task killing can delay inexact reminders.
+- There is no production remote sender, scheduled ingestion, device registration, account/sync, provider-driven event revision or notification analytics.
+- Product name, Android namespace and code license remain provisional. Provider terms and cloud pricing must be rechecked before commercial release.
+- Tablet, 2× text, full TalkBack, two-OEM notification testing and low-end physical-device profiling remain release gates.
 
 ## Delivery state
 
 - Remote: `https://github.com/UssielPJ/Astravela.git`.
-- Phase 5 remains published as `4b9aa70a0a5f553c2729b9967cc589ec3c0d5a7c`. Phase 6 passed its implementation, test, build, AVD, privacy, secret and artifact gates and its functional delivery was published as `c873cb25b347f0f55a4e20a1c2b843f0b39698c0`.
+- Phase 6 remains published as `c873cb25b347f0f55a4e20a1c2b843f0b39698c0`. Phase 7 implementation and validation are complete locally; publication hash/equality will be recorded immediately after push.

@@ -23,13 +23,13 @@ flutter test
 flutter build apk --debug
 ```
 
-The app starts without an account, Firebase configuration, permission prompt or provider traffic. Only explicit locality search/forecast uses Open-Meteo; GPS is requested only after **Usar mi ubicación**. See `docs/PROJECT_STATUS.md` for evidence, sources and limitations.
+The app starts without an account, Firebase configuration, permission prompt or provider traffic. Only explicit locality search/forecast uses Open-Meteo; GPS is requested only after **Usar mi ubicación**. Local reminders for validated lunar phases and seasons work offline and request notification permission only after an explicit action. Remote FCM delivery is prepared but disabled and unconfigured. See `docs/PROJECT_STATUS.md` for evidence, sources and limitations.
 
 ## Repository guide
 
 - `apps/mobile`: Flutter app, catalog importer/assets and tests.
-- `backend/functions`: optional local Cloud Functions health scaffold.
-- `firebase`: deny-by-default emulator rules and indexes.
+- `backend/functions`: optional health function plus an undeployed, mock-tested notification job pipeline.
+- `firebase`: restrictive public/owner/server Firestore boundaries and emulator tests; no production deployment.
 - `docs`: product, architecture, data, science, privacy, testing and delivery.
 - `.agent`: living execution plans.
 

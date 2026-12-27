@@ -1,6 +1,45 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /publicEvents/{eventId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /providerStatus/{providerId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /users/{uid}/preferences/{preferenceId} {
+      allow read, create, update, delete: if signedInAs(uid);
+    }
+
+    match /users/{uid}/subscriptions/{subscriptionId} {
+      allow read, create, update, delete: if signedInAs(uid);
+    }
+
+    match /users/{uid}/deviceRegistrations/{registrationId} {
+      allow read, delete: if signedInAs(uid);
+      allow create, update: if signedInAs(uid)
+        && request.resource.data.keys().hasOnly([
+          'installationId',
+          'categories',
+          'regionCode',
+          'createdAtUtc',
+          'expiresAtUtc',
+          'revokedAtUtc'
+        ]);
+    }
+
+    match /notificationJobs/{jobId} {
+      allow read, write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

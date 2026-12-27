@@ -6,6 +6,7 @@ import '../../../core/time/local_time_service.dart';
 import '../../events/data/event_repository.dart';
 import '../../events/domain/astronomical_event.dart';
 import '../../home/application/home_controller.dart';
+import '../../notifications/presentation/reminder_sheet.dart';
 
 class EventDetailScreen extends ConsumerWidget {
   const EventDetailScreen({required this.eventId, super.key});
@@ -202,9 +203,10 @@ class _EventDetailsState extends ConsumerState<_EventDetails> {
           ),
         ),
         const SizedBox(height: 8),
-        const OutlinedButton(
-          onPressed: null,
-          child: Text('Configurar alerta · próxima fase'),
+        OutlinedButton.icon(
+          onPressed: () => showReminderSheet(context, ref, event),
+          icon: const Icon(Icons.add_alert_outlined),
+          label: const Text('Crear o modificar recordatorio'),
         ),
       ],
     );

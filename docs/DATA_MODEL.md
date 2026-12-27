@@ -1,6 +1,6 @@
 # Data model
 
-Implemented pure-Dart contracts include `ObserverLocation`, `WeatherForecast`, `WeatherHour`, `WeatherLoadResult`, `AstronomicalEvent`, `CelestialObject`, `Ephemeris`, `ObservationWindow`, `VisibilityAssessment`, `DataProvenance`, `BodyPosition`, equatorial/horizontal coordinates, `AstroScoreAssessment`, `AlertPreference` and `NotificationJob`.
+Implemented pure-Dart contracts include `ObserverLocation`, `WeatherForecast`, `WeatherHour`, `WeatherLoadResult`, `AstronomicalEvent`, `CelestialObject`, `Ephemeris`, `ObservationWindow`, `VisibilityAssessment`, `DataProvenance`, `BodyPosition`, equatorial/horizontal coordinates, `AstroScoreAssessment`, `AlertPreferences`, `NotificationRecord` and `NotificationJob`.
 
 ## Shared rules
 
@@ -15,7 +15,7 @@ Implemented pure-Dart contracts include `ObserverLocation`, `WeatherForecast`, `
 
 ## Future persistence split
 
-`publicEvents`, `publicEphemerides`, `publicForecastSummaries` contain normalized reusable data only. `users/{uid}/preferences` and saved locations are private with owner-only rules. Notification jobs are server-only and idempotent. No collection exists yet; checked-in rules deny every request.
+`publicEvents`, `publicEphemerides`, `publicForecastSummaries` contain normalized reusable data only. `users/{uid}/preferences`, subscriptions and device registrations are private with owner-only rules. Notification jobs are server-only and idempotent. These are schemas and emulator-tested authorization boundaries only; no production collection/project exists.
 
 ## Phase 3 astronomy
 
@@ -41,3 +41,9 @@ Home `ObservationHour` may contain calculated Sun/Moon azimuth/elevation, lunar 
 `AutomaticLocationFix` keeps WGS84 latitude/longitude, nullable elevation, horizontal/vertical accuracy in metres, UTC measurement timestamp and approximate/precise/unknown permission precision. Acquisition status is separate from a fix; denial, permanent denial, disabled service, timeout and unavailable are not encoded as coordinates. Only the resulting `ObserverLocation` is persisted; no movement history exists.
 
 `RawOrientationReading` is an east/magnetic-north/up rear-sight unit vector plus a display-rotation-aware screen-top vector, Android accuracy, UTC sample time and source. `PhysicalOrientation` adds azimuth/elevation/roll, magnetic/true/unknown reference, quality, optional applied declination and provenance. `OrientationCapabilities` records each relevant hardware sensor independently. No field claims degrees of sensor uncertainty because Android does not provide one here.
+
+# Phase 7 notification model
+
+`NotificationRecord` preserves stable/platform IDs, category, priority, title/body, event/source revision, scheduled/event UTC instants, expiration, captured IANA presentation zone, advance, provenance, schedule/read state, local/remote origin and a typed deep link. The local store is bounded to 200 records. A platform-scheduled record is not evidence of display or human receipt.
+
+`AlertPreferences` stores enabled supported categories, sound/vibration, optional quiet hours and explicit remote opt-in. Quiet hours are evaluated in the record's IANA zone. Unsupported categories are retained as unavailable product choices rather than silently generating DEMO alerts. `RemoteNotificationPayload` validates schema version, known enum values, bounded timestamps/expiry and allowlisted routes before conversion.

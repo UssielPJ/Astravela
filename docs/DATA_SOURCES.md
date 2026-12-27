@@ -30,3 +30,7 @@ The implemented Open-Meteo adapter uses an eight-second timeout, at most two att
 - Gaia DR3 was reviewed and remains a future candidate, but its archive endpoints were not reliably available during this implementation. Astravela did not fabricate or hand-copy a Gaia result; it selected the smaller HEASARC BSC5P source and documented that decision.
 - `tool/import_bright_star_catalog.dart` records endpoints, selection, attribution and schema, validates IDs/ranges and emits the checked-in asset. Runtime never calls HEASARC or IAU.
 - The IMO adapter intentionally contains five major 2027 showers only. Reference radiant and ZHR are edition data; radiant drift and local observability are explicitly unavailable.
+
+# Phase 7 delivery providers
+
+`flutter_local_notifications` is the implemented delivery adapter for local Android reminders; it is transport infrastructure, not a scientific source. Event truth continues to come from the validated local phase/season providers. Firebase Cloud Messaging and Cloud Functions are optional future delivery infrastructure only: no project configuration, device registration, remote send or scheduled function is active. Before activation, re-check current Firebase quotas/pricing, Cloud Scheduler billing, FCM platform requirements, authentication/App Check and data-retention terms.

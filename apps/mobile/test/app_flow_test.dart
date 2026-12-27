@@ -7,6 +7,9 @@ import 'package:astravela/core/domain/data_provenance.dart';
 import 'package:astravela/features/home/application/home_controller.dart';
 import 'package:astravela/features/location/data/location_repository.dart';
 import 'package:astravela/features/location/domain/observer_location.dart';
+import 'package:astravela/features/notifications/application/notification_controller.dart';
+import 'package:astravela/features/notifications/domain/notification_models.dart';
+import 'package:astravela/features/notifications/domain/notification_services.dart';
 import 'package:astravela/features/sky_map/application/sky_map_controller.dart';
 import 'package:astravela/features/sky_map/data/star_catalog_repository.dart';
 import 'package:astravela/features/sky_map/domain/star_catalog.dart';
@@ -28,6 +31,9 @@ void main() {
       ProviderScope(
         overrides: [
           keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+          localNotificationProvider.overrideWithValue(
+            _FakeNotificationProvider(),
+          ),
         ],
         child: const AstravelaApp(),
       ),
@@ -80,7 +86,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Detalle del fenómeno'), findsOneWidget);
     expect(find.textContaining('Cálculo local Meeus'), findsOneWidget);
-    expect(find.textContaining('próxima fase'), findsWidgets);
+    expect(find.text('Crear o modificar recordatorio'), findsOneWidget);
   });
 
   testWidgets('events tab opens functional calendar', (tester) async {
@@ -90,6 +96,40 @@ void main() {
     expect(find.text('Calendario astronómico'), findsOneWidget);
     expect(find.text('Fases lunares'), findsOneWidget);
   });
+
+  testWidgets(
+    'notification centre requests permission only after test action',
+    (tester) async {
+      final provider = _FakeNotificationProvider();
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+            localNotificationProvider.overrideWithValue(provider),
+          ],
+          child: const AstravelaApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(provider.permissionRequests, 0);
+      await tester.tap(find.byTooltip('Alertas'));
+      await tester.pumpAndSettle();
+      expect(find.text('Centro de alertas'), findsOneWidget);
+      expect(provider.permissionRequests, 0);
+      await tester.tap(find.text('Enviar prueba local'));
+      await tester.pumpAndSettle();
+      expect(provider.permissionRequests, 1);
+      expect(provider.testsShown, 1);
+      expect(
+        find.textContaining('no representa un evento real'),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('profile controls red and reduced-motion modes', (tester) async {
     await pumpApp(tester);
@@ -273,6 +313,44 @@ class _FixtureStarCatalogRepository implements StarCatalogRepository {
 
   @override
   Future<StarCatalog> load() async => catalog;
+}
+
+class _FakeNotificationProvider implements LocalNotificationProvider {
+  var permissionRequests = 0;
+  var testsShown = 0;
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<NotificationPermissionStatus> permissionStatus() async =>
+      NotificationPermissionStatus.disabledBySystem;
+
+  @override
+  Future<NotificationPermissionStatus> requestPermission() async {
+    permissionRequests++;
+    return NotificationPermissionStatus.granted;
+  }
+
+  @override
+  Future<void> schedule(
+    NotificationRecord record,
+    AlertPreferences preferences,
+  ) async {}
+
+  @override
+  Future<void> cancel(int platformId) async {}
+
+  @override
+  Future<List<PendingPlatformNotification>> pending() async => const [];
+
+  @override
+  Future<void> showTest(
+    NotificationRecord record,
+    AlertPreferences preferences,
+  ) async {
+    testsShown++;
+  }
 }
 
 class _FixtureWeatherRepository implements WeatherRepository {

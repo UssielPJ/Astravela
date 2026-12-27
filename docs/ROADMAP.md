@@ -14,9 +14,9 @@ Flutter Android scaffold, domain/provider contracts, deterministic repository, d
 - Added separate geometric and weather-estimated observation-window contracts. AstroScore remains DEMO pending calibration and stronger object-specific evidence.
 - Pending: name/namespace/license decisions, production provider terms and broader tablet/2× text/TalkBack/physical-device QA. GitHub ownership is confirmed and USNO numerical fixtures now cover Phase 4 event validation.
 
-## P2 — Events, forecast and alerts (calendar core implemented)
+## P2 — Events, forecast and alerts (local reminder slice implemented)
 
-Principal lunar phases and seasons now use normalized local generation, cache, favorites, calendar/detail and deep links. A small licensed meteor-shower subset is the next external provider. Notification execution/idempotent scheduling remain pending. Firebase remains optional until emulator rules tests pass and privacy/cost review is approved.
+Principal lunar phases and seasons use normalized local generation, cache, favorites, calendar/detail and typed deep links. Their precise validated events now support offline local reminders, explicit Android permission, quiet hours, bounded idempotent reconciliation, history and cancellation. Unsupported/DEMO categories remain visibly unavailable. Firebase/FCM contracts, restrictive rules and a mock sender are prepared but real remote delivery, authentication, App Check, billing and scheduled functions remain pending explicit approval.
 
 ## P3 — Instruments and maps
 

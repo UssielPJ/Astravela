@@ -9,6 +9,7 @@ import '../../../core/time/local_time_service.dart';
 import '../../../design_system/app_theme.dart';
 import '../../events/domain/astronomical_event.dart';
 import '../../location/presentation/location_search_sheet.dart';
+import '../../notifications/application/notification_controller.dart';
 import '../application/home_controller.dart';
 import '../domain/observatory_models.dart';
 
@@ -55,6 +56,9 @@ class _HomeContent extends ConsumerWidget {
     final data = state.snapshot!;
     final hour = state.selectedHour!;
     final settings = ref.watch(appSettingsProvider);
+    final unreadNotifications = ref.watch(
+      notificationControllerProvider.select((value) => value.unreadCount),
+    );
     return CustomScrollView(
       key: const Key('home-scroll'),
       slivers: [
@@ -62,6 +66,7 @@ class _HomeContent extends ConsumerWidget {
           child: _Header(
             location: data.location.label,
             localDateTime: state.localDateTimeLabel,
+            unreadNotifications: unreadNotifications,
             onLocationTap: () => showModalBottomSheet<void>(
               context: context,
               isScrollControlled: true,
@@ -199,10 +204,12 @@ class _Header extends StatelessWidget {
   const _Header({
     required this.location,
     required this.localDateTime,
+    required this.unreadNotifications,
     required this.onLocationTap,
   });
   final String location;
   final String? localDateTime;
+  final int unreadNotifications;
   final VoidCallback onLocationTap;
   @override
   Widget build(BuildContext context) => Padding(
@@ -279,7 +286,11 @@ class _Header extends StatelessWidget {
         IconButton(
           tooltip: 'Alertas',
           onPressed: () => context.push('/alertas'),
-          icon: const Badge(child: Icon(Icons.notifications_none)),
+          icon: Badge(
+            isLabelVisible: unreadNotifications > 0,
+            label: Text('$unreadNotifications'),
+            child: const Icon(Icons.notifications_none),
+          ),
         ),
       ],
     ),
