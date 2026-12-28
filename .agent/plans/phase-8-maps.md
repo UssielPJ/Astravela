@@ -29,7 +29,7 @@ Completion requires deterministic geospatial tests, format/analyze/full Flutter 
 - [x] Implement map/grid/layer/place/comparison contracts and persistent places with deterministic tests.
 - [x] Integrate map gestures, scale, selection, search, layer switch/opacity, legend, attribution and coverage/error states.
 - [x] Add explicit weather/astronomy planning, virtual planetarium context, potential-zone exploration, comparison and principal-observer gate.
-- [ ] Complete documentation, full regressions, APK/emulator evidence, audit, commit and push.
+- [x] Complete documentation, full regressions, APK/emulator evidence, audit, commit and push.
 
 ## Scientific and product limits
 
@@ -42,5 +42,7 @@ Completion requires deterministic geospatial tests, format/analyze/full Flutter 
 ## Validation evidence
 
 - Baseline Flutter/backend/rules gates passed as above.
-- New focused map tests and `flutter analyze` pass during implementation.
-- Final suite, APK, emulator, measurements, audit and publication remain to be recorded before closure.
+- Final format passed with 79 files unchanged, `flutter analyze` reported no issues and all 86 Flutter tests passed.
+- Backend lint/build/5 tests and Firestore Emulator 4 tests passed; the final debug APK built successfully.
+- AVD evidence covers the functional map, layer controls, explicit conditions, saved comparison, virtual sky, offline relaunch and red mode. The audit found no secret or forbidden generated artifact staged.
+- Functional delivery was published as `2bed207d44d44100f02206cc33ae1be6939d73bf`; local `HEAD` and `origin/main` matched immediately after push.

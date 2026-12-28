@@ -52,4 +52,4 @@ Last updated: 2026-12-28 (America/Mexico_City)
 ## Delivery state
 
 - Remote: `https://github.com/UssielPJ/Astravela.git`.
-- Phase 8 implementation is validated locally; commit and push are the remaining delivery steps for this status revision.
+- Phase 8 passed its implementation, science/provenance, test, build, AVD, offline, privacy, secret and artifact gates. The functional delivery was published as `2bed207d44d44100f02206cc33ae1be6939d73bf`; local `HEAD` and `origin/main` matched immediately after push.
