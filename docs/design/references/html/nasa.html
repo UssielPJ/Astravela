@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astraea — Telemetría NASA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4B475',
+        'on-primary': '#07080C',
+        'stellar-brass': '#D4B475',
+        'surface': '#07080C',
+        'surface-band-a': '#0B0D13',
+        'surface-band-b': '#0E1118',
+        'on-surface': '#F2EFE9',
+        'on-surface-muted': '#9A968E',
+        'outline': '#25231F',
+        'status-info': '#7AA2C7',
+        'on-status-info': '#07080C',
+        'status-warn': '#C98A5B',
+        'on-status-warn': '#07080C',
+        'bortle-1': '#0B1021',
+        'bortle-2': '#162038',
+        'bortle-3': '#1F3A52',
+        'bortle-4': '#2E5948',
+        'bortle-5': '#6E6A2C',
+        'bortle-6': '#82561F',
+        'bortle-7': '#9A401D',
+        'bortle-8': '#A63A3A',
+        'bortle-9': '#C9C5BD',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'xl': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '90ms',
+        'band-switch': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'band-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'band-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface border-x border-primary/[0.14] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div>
+      <!-- iPhone 16 Pro Titanium Instrument Status Strip -->
+      <div class="bg-surface px-gutter-lg pt-gutter-sm pb-gutter-xs flex items-center justify-between border-b border-primary/[0.14]">
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">22:52</span>
+        <span class="font-label text-label-sm uppercase text-on-surface-muted tracking-widest" data-design-text-token="label-sm">ASTRAEA · 16 PRO</span>
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">5G · 94%</span>
+      </div>
+
+      <main>
+        <!-- Full-Bleed APOD Header Image + Solid Band Caption -->
+        <section aria-label="Imagen Astronómica del Día (APOD)">
+          <div class="w-full bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAOF9aj8F_KoumbW0otQNbPlWo2xOXg8XiyHzKzztkZRImcuew0e7oTbTu2mZRlX9Q51FWNNRqnKBg14c-85iVJa2joLO6g4rDJqHxf9B-dZbhFb-b8nb-GIy6pAHDyTSqM1w4sDz0tfQcQy4IGfo6fpWd8adSZwtiM10ny6HBvG4mtPaMFu50vSUYM4v2lWksPvnN4m8W-ErcOcexBjm7goKg5oxh0c9PIGnddUHPH-B50oUBRhPmhkfU" alt="Acantilados Cósmicos de la Nebulosa Carina capturados en infrarrojo cercano al estilo JWST NIRCam" class="w-full h-48 object-cover block rounded-none">
+          </div>
+          <div class="bg-surface-band-a px-gutter-lg py-gutter-md border-t border-b border-primary/[0.14]">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">NASA APOD · 27 DIC 2026</span>
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">JWST NIRCam</span>
+            </div>
+            <h1 class="font-headline text-headline-lg-mobile text-on-surface mt-gutter-xs text-balance" data-design-text-token="headline-lg-mobile">
+              Acantilados Cósmicos de Carina
+            </h1>
+            <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs text-pretty" data-design-text-token="body-sm">
+              Región de formación estelar NGC 3324 a 7,600 años luz, esculpida por radiación ultravioleta.
+            </p>
+          </div>
+        </section>
+
+        <!-- Real-Time ISS Matrix Grid (2x2 with 1px Dividers) -->
+        <section aria-label="Telemetría en tiempo real de la Estación Espacial Internacional">
+          <div class="bg-surface px-gutter-lg py-gutter-sm border-b border-primary/[0.14] flex items-center justify-between">
+            <h2 class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">ISS · ZARYA (NORAD 25544)</h2>
+            <span class="font-mono text-mono-sm tabular-nums text-status-info" data-design-text-token="mono-sm">● ÓRBITA ASC.</span>
+          </div>
+
+          <div class="grid grid-cols-2 bg-surface-band-b border-b border-primary/[0.14]">
+            <div class="px-gutter-lg py-gutter-md border-b border-r border-primary/[0.14]">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">LATITUD</span>
+              <span class="font-mono text-mono-lg tabular-nums text-on-surface block mt-gutter-xs" data-design-text-token="mono-lg">24.82° N</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md border-b border-primary/[0.14]">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">LONGITUD</span>
+              <span class="font-mono text-mono-lg tabular-nums text-on-surface block mt-gutter-xs" data-design-text-token="mono-lg">101.14° W</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md border-r border-primary/[0.14]">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">ALTITUD</span>
+              <span class="font-mono text-mono-lg tabular-nums text-primary block mt-gutter-xs" data-design-text-token="mono-lg">418.6 km</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">VELOCIDAD</span>
+              <span class="font-mono text-mono-lg tabular-nums text-on-surface block mt-gutter-xs" data-design-text-token="mono-lg">27,594 km/h</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Near-Earth Objects (NEO) List -->
+        <section aria-label="Objetos Cercanos a la Tierra (NEO)">
+          <div class="bg-surface px-gutter-lg py-gutter-sm border-b border-primary/[0.14] flex items-center justify-between">
+            <h2 class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">OBJETOS CERCANOS (NEO)</h2>
+            <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">DIST. LUNAR (LD)</span>
+          </div>
+
+          <ul class="divide-y divide-primary/[0.14] border-b border-primary/[0.14]">
+            <li class="bg-surface-band-a px-gutter-lg py-gutter-md flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">2026 XB4</span>
+                  <span class="font-label text-label-sm uppercase text-status-warn" data-design-text-token="label-sm">PRÓXIMO</span>
+                </div>
+                <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted block mt-gutter-xs" data-design-text-token="mono-sm">Ø 14 m · Vel 18.4 km/s</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-mono text-mono-md tabular-nums text-primary block" data-design-text-token="mono-md">1.84 LD</span>
+                <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted block mt-gutter-xs" data-design-text-token="mono-sm">+19.4 mag</span>
+              </div>
+            </li>
+
+            <li class="bg-surface px-gutter-lg py-gutter-md flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">2024 YR12</span>
+                  <span class="font-label text-label-sm uppercase text-status-info" data-design-text-token="label-sm">NOMINAL</span>
+                </div>
+                <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted block mt-gutter-xs" data-design-text-token="mono-sm">Ø 32 m · Vel 12.1 km/s</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-mono text-mono-md tabular-nums text-on-surface block" data-design-text-token="mono-md">4.12 LD</span>
+                <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted block mt-gutter-xs" data-design-text-token="mono-sm">+18.1 mag</span>
+              </div>
+            </li>
+
+            <li class="bg-surface px-gutter-lg py-gutter-md flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">(433) Eros</span>
+                  <span class="font-label text-label-sm uppercase text-status-info" data-design-text-token="label-sm">NOMINAL</span>
+                </div>
+                <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted block mt-gutter-xs" data-design-text-token="mono-sm">Ø 16.8 km · Vel 24.3 km/s</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-mono text-mono-md tabular-nums text-on-surface block" data-design-text-token="mono-md">18.60 LD</span>
+                <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted block mt-gutter-xs" data-design-text-token="mono-sm">+11.2 mag</span>
+              </div>
+            </li>
+
+            <li class="bg-surface px-gutter-lg py-gutter-md flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">2025 PT9</span>
+                  <span class="font-label text-label-sm uppercase text-status-info" data-design-text-token="label-sm">NOMINAL</span>
+                </div>
+                <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted block mt-gutter-xs" data-design-text-token="mono-sm">Ø 9 m · Vel 9.8 km/s</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-mono text-mono-md tabular-nums text-on-surface block" data-design-text-token="mono-md">7.45 LD</span>
+                <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted block mt-gutter-xs" data-design-text-token="mono-sm">+20.8 mag</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- Flat 1px Top-Border Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="sticky bottom-0 z-20 bg-surface border-t border-primary/[0.14]">
+      <div class="grid grid-cols-5">
+        <a href="../observatorio/Observatorio.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+        </a>
+        <a href="../mapa-estelar/MapaEstelar.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Mapa</span>
+        </a>
+        <a href="../bortle/ContaminacionLuminica.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bortle</span>
+        </a>
+        <a href="../telemetria-nasa/TelemetriaNasa.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-primary text-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">satellite_alt</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">NASA</span>
+        </a>
+        <a href="../calendario-celeste/CalendarioCeleste.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Agenda</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

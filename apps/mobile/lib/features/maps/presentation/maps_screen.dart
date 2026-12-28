@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:maplibre/maplibre.dart' hide MapController;
 
 import '../../../design_system/app_theme.dart';
+import '../../../design_system/instrument_components.dart';
 import '../../location/domain/observer_location.dart';
 import '../../weather/domain/weather_models.dart';
 import '../application/map_controller.dart';
@@ -24,41 +25,46 @@ class MapsScreen extends ConsumerWidget {
     final state = ref.watch(mapControllerProvider);
     final controller = ref.read(mapControllerProvider.notifier);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mapas de cielo oscuro'),
-        actions: [
-          IconButton(
-            tooltip: 'Buscar localidad',
-            onPressed: () => _search(context, controller),
-            icon: const Icon(Icons.search),
+      body: Column(
+        children: [
+          InstrumentHeader(
+            label: 'CARTOGRAFÍA DE LUZ NOCTURNA',
+            title: 'Radiancia nocturna',
+            trailing: IconButton(
+              tooltip: 'Buscar localidad',
+              onPressed: () => _search(context, controller),
+              icon: const Icon(Icons.search),
+            ),
+          ),
+          Expanded(
+            child: switch (state.status) {
+              MapLoadStatus.loading => const Center(
+                child: CircularProgressIndicator(
+                  semanticsLabel: 'Cargando mapa local',
+                ),
+              ),
+              MapLoadStatus.error => _ErrorState(
+                message: state.message ?? 'No fue posible abrir el mapa.',
+                retry: controller.load,
+              ),
+              MapLoadStatus.ready => _ReadyMap(
+                state: state,
+                onTap: controller.selectPoint,
+                onSave: () => _save(context, controller, state),
+                onCompare: controller.toggleComparison,
+                onRemove: controller.removePlace,
+                onLayerVisible: controller.setLightLayerVisible,
+                onLayerOpacity: controller.setLightLayerOpacity,
+                onInspect: controller.inspectSelected,
+                onInspectSaved: controller.inspectSaved,
+                onSelectSaved: controller.selectSavedPlace,
+                onSetPrimary: controller.setPrimary,
+                onSelectPoint: controller.selectPoint,
+              ),
+            },
           ),
         ],
       ),
-      body: switch (state.status) {
-        MapLoadStatus.loading => const Center(
-          child: CircularProgressIndicator(
-            semanticsLabel: 'Cargando mapa local',
-          ),
-        ),
-        MapLoadStatus.error => _ErrorState(
-          message: state.message ?? 'No fue posible abrir el mapa.',
-          retry: controller.load,
-        ),
-        MapLoadStatus.ready => _ReadyMap(
-          state: state,
-          onTap: controller.selectPoint,
-          onSave: () => _save(context, controller, state),
-          onCompare: controller.toggleComparison,
-          onRemove: controller.removePlace,
-          onLayerVisible: controller.setLightLayerVisible,
-          onLayerOpacity: controller.setLightLayerOpacity,
-          onInspect: controller.inspectSelected,
-          onInspectSaved: controller.inspectSaved,
-          onSelectSaved: controller.selectSavedPlace,
-          onSetPrimary: controller.setPrimary,
-          onSelectPoint: controller.selectPoint,
-        ),
-      },
     );
   }
 
@@ -409,7 +415,7 @@ class _AttributionBadge extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
     decoration: BoxDecoration(
       color: AstroColors.space.withValues(alpha: .88),
-      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: AstroColors.outline),
     ),
     child: const Text(
       'EOG VIIRS VNL V2.2 (CC BY 4.0) · Natural Earth · MapLibre',
@@ -471,7 +477,7 @@ class _LightLegend extends StatelessWidget {
     padding: const EdgeInsets.all(8),
     decoration: BoxDecoration(
       color: AstroColors.space.withValues(alpha: .9),
-      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: AstroColors.outline),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -496,7 +502,10 @@ class _LightLegend extends StatelessWidget {
               ),
             ],
           ),
-        const Text('No son clases Bortle', style: TextStyle(fontSize: 9)),
+        const Text(
+          'Categorías relativas de radiancia',
+          style: TextStyle(fontSize: 9),
+        ),
       ],
     ),
   );
@@ -566,7 +575,7 @@ class _DetailsPanel extends StatelessWidget {
                           style: Theme.of(context).textTheme.headlineSmall,
                         ),
                         Text(
-                          'EOG VNL 2024 · celda de análisis 1° (~111 km). Fuente subyacente 15″; no es una clase Bortle ni una medición del cielo en este punto.',
+                          'EOG VNL 2024 · celda de análisis 1° (~111 km). Fuente subyacente 15″; no es una medición directa del cielo en este punto.',
                         ),
                       ],
                     ),

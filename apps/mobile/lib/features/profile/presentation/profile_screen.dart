@@ -75,7 +75,7 @@ class _DemoNotice extends StatelessWidget {
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
       color: Theme.of(context).colorScheme.primary.withValues(alpha: .1),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.zero,
       border: Border.all(
         color: Theme.of(context).colorScheme.primary.withValues(alpha: .35),
       ),

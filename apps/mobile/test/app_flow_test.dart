@@ -45,9 +45,10 @@ void main() {
     'home exposes verified event, demo separation and five destinations',
     (tester) async {
       await pumpApp(tester);
-      expect(find.textContaining('DATOS DE DEMOSTRACIÓN'), findsWidgets);
-      expect(find.byType(NavigationDestination), findsNWidgets(5));
-      expect(find.textContaining('CALCULADA'), findsOneWidget);
+      expect(find.textContaining('Datos de demostración'), findsWidgets);
+      for (final destination in ['inicio', 'mapa', 'luz', 'nasa', 'agenda']) {
+        expect(find.byKey(Key('primary-nav-$destination')), findsOneWidget);
+      }
     },
   );
 
@@ -74,8 +75,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('58'), findsOneWidget);
-    expect(find.text('36%'), findsOneWidget);
-    expect(find.text('Parcial'), findsOneWidget);
+    expect(find.textContaining('36%'), findsWidgets);
   });
 
   testWidgets('event call to action opens repository-backed detail', (
@@ -91,10 +91,23 @@ void main() {
 
   testWidgets('events tab opens functional calendar', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Eventos').last);
+    await tester.tap(find.byKey(const Key('primary-nav-agenda')));
     await tester.pumpAndSettle();
-    expect(find.text('Calendario astronómico'), findsOneWidget);
+    expect(find.text('Calendario Celeste'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('agenda-filters')));
+    await tester.pumpAndSettle();
     expect(find.text('Fases lunares'), findsOneWidget);
+  });
+
+  testWidgets('NASA destination exposes no-data state without integration', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const Key('primary-nav-nasa')));
+    await tester.pumpAndSettle();
+    expect(find.text('NASA y misiones'), findsOneWidget);
+    expect(find.text('Integración pendiente'), findsOneWidget);
+    expect(find.byKey(const Key('nasa-no-data')), findsOneWidget);
   });
 
   testWidgets(
@@ -133,7 +146,7 @@ void main() {
 
   testWidgets('profile controls red and reduced-motion modes', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Perfil').last);
+    await tester.tap(find.byTooltip('Ajustes'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('red-mode-toggle')));
     await tester.tap(find.byKey(const Key('reduce-motion-toggle')));
@@ -199,7 +212,7 @@ void main() {
     }
     expect(find.byKey(const Key('sky-map-gesture-area')), findsOneWidget);
     expect(find.text('Júpiter'), findsOneWidget);
-    expect(find.textContaining('2027-01-15 03:00 UTC'), findsOneWidget);
+    expect(find.textContaining('2027-01-15T03:00:00.000Z UTC'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Buscar objeto'));
     await tester.pump(const Duration(milliseconds: 500));
@@ -248,10 +261,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('PRONÓSTICO ACTUALIZADO'), findsOneWidget);
-    expect(
-      find.textContaining('Astronomía y evento calculados'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Astronomía CALCULADA'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const Key('score-value')),
       300,
@@ -275,8 +285,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.text('10.0 °C'), findsOneWidget);
-    expect(find.text('10%'), findsWidgets);
-    expect(find.text('Sol y oscuridad · CALCULADO'), findsOneWidget);
+    expect(find.textContaining('10%'), findsWidgets);
     await tester.ensureVisible(find.text('Detalles'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Detalles'));

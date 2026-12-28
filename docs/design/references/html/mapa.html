@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astraea — Mapa Estelar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4B475',
+        'on-primary': '#07080C',
+        'stellar-brass': '#D4B475',
+        'surface': '#07080C',
+        'surface-band-a': '#0B0D13',
+        'surface-band-b': '#0E1118',
+        'on-surface': '#F2EFE9',
+        'on-surface-muted': '#9A968E',
+        'outline': '#25231F',
+        'status-info': '#7AA2C7',
+        'on-status-info': '#07080C',
+        'status-warn': '#C98A5B',
+        'on-status-warn': '#07080C',
+        'bortle-1': '#0B1021',
+        'bortle-2': '#162038',
+        'bortle-3': '#1F3A52',
+        'bortle-4': '#2E5948',
+        'bortle-5': '#6E6A2C',
+        'bortle-6': '#82561F',
+        'bortle-7': '#9A401D',
+        'bortle-8': '#A63A3A',
+        'bortle-9': '#C9C5BD',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'xl': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '90ms',
+        'band-switch': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'band-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'band-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface border-x border-primary/[0.14] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div>
+      <!-- iPhone 16 Pro Titanium Instrument Status Strip -->
+      <div class="bg-surface px-gutter-lg pt-gutter-sm pb-gutter-xs flex items-center justify-between border-b border-primary/[0.14]">
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">22:52</span>
+        <span class="font-label text-label-sm uppercase text-on-surface-muted tracking-widest" data-design-text-token="label-sm">ASTRAEA · 16 PRO</span>
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">5G · 94%</span>
+      </div>
+
+      <!-- Edge-to-Edge Top Control Bar (Azimuth & Rotation) -->
+      <header class="bg-surface-band-a border-b border-primary/[0.14] flex items-center justify-between">
+        <div class="px-gutter-lg py-gutter-sm">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">BÓVEDA CELESTE</span>
+          <span id="az-readout" class="font-mono text-mono-md tabular-nums text-primary" data-design-text-token="mono-md">AZ 180° S · ALT 45°</span>
+        </div>
+        <div class="flex items-stretch border-l border-primary/[0.14]">
+          <button type="button" id="rot-left" aria-label="Rotar 15 grados oeste" class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-on-surface hover:bg-surface-band-b hover:text-primary border-r border-primary/[0.14] transition-colors duration-state-change">−15°</button>
+          <button type="button" id="rot-reset" aria-label="Centrar al Sur" class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary hover:bg-surface-band-b border-r border-primary/[0.14] transition-colors duration-state-change">S</button>
+          <button type="button" id="rot-right" aria-label="Rotar 15 grados este" class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-on-surface hover:bg-surface-band-b hover:text-primary transition-colors duration-state-change">+15°</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- Full-Width SVG Celestial Dome Canvas -->
+        <section aria-label="Mapa de bóveda celeste" class="bg-surface border-b border-primary/[0.14] relative">
+          <svg id="sky-dome" viewBox="0 0 390 360" class="w-full block bg-surface" role="img" aria-label="Carta celeste azimutal interactiva">
+            <defs>
+              <radialGradient id="star-halo-brass" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D4B475" stop-opacity="0.75"></stop>
+                <stop offset="45%" stop-color="#D4B475" stop-opacity="0.18"></stop>
+                <stop offset="100%" stop-color="#D4B475" stop-opacity="0"></stop>
+              </radialGradient>
+              <radialGradient id="star-halo-ivory" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F2EFE9" stop-opacity="0.85"></stop>
+                <stop offset="40%" stop-color="#7AA2C7" stop-opacity="0.22"></stop>
+                <stop offset="100%" stop-color="#7AA2C7" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+
+            <!-- Azimuthal Grid -->
+            <g stroke="#D4B475" stroke-opacity="0.14" stroke-width="1" fill="none">
+              <circle cx="195" cy="180" r="160"></circle>
+              <circle cx="195" cy="180" r="108" stroke-dasharray="2 3"></circle>
+              <circle cx="195" cy="180" r="54" stroke-dasharray="2 3"></circle>
+              <line x1="35" y1="180" x2="355" y2="180"></line>
+              <line x1="195" y1="20" x2="195" y2="340"></line>
+              <line x1="82" y1="67" x2="308" y2="293" stroke-opacity="0.08"></line>
+              <line x1="308" y1="67" x2="82" y2="293" stroke-opacity="0.08"></line>
+            </g>
+
+            <!-- Cardinal Labels -->
+            <g fill="#9A968E" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+              <text x="195" y="14">N · 000°</text>
+              <text x="195" y="354">S · 180°</text>
+              <text x="18" y="183">E</text>
+              <text x="372" y="183">O</text>
+            </g>
+
+            <!-- Rotatable Star Field & Constellations -->
+            <g id="celestial-layer" style="transform-box: fill-box; transform-origin: 195px 180px; transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);">
+              <!-- Background field stars -->
+              <circle cx="110" cy="92" r="1" fill="#9A968E" opacity="0.6"></circle>
+              <circle cx="275" cy="105" r="1.2" fill="#F2EFE9" opacity="0.5"></circle>
+              <circle cx="148" cy="285" r="1" fill="#9A968E" opacity="0.5"></circle>
+              <circle cx="290" cy="260" r="1.1" fill="#F2EFE9" opacity="0.6"></circle>
+              <circle cx="88" cy="220" r="1" fill="#9A968E" opacity="0.45"></circle>
+              <circle cx="238" cy="72" r="1" fill="#9A968E" opacity="0.55"></circle>
+
+              <!-- Constellation: Orion (Selected by default) -->
+              <g id="const-orion" class="cursor-pointer" data-constellation="orion">
+                <polyline points="168,140 218,146 206,184 182,188 168,140" stroke="#D4B475" stroke-opacity="0.65" stroke-width="1" fill="none"></polyline>
+                <polyline points="182,188 194,186 206,184" stroke="#D4B475" stroke-opacity="0.9" stroke-width="1.2" fill="none"></polyline>
+                <polyline points="182,188 170,234 224,228 206,184" stroke="#D4B475" stroke-opacity="0.65" stroke-width="1" fill="none"></polyline>
+                <!-- Betelgeuse -->
+                <circle cx="168" cy="140" r="9" fill="url(#star-halo-brass)"></circle>
+                <circle cx="168" cy="140" r="2.6" fill="#C98A5B"></circle>
+                <!-- Bellatrix -->
+                <circle cx="218" cy="146" r="7" fill="url(#star-halo-ivory)"></circle>
+                <circle cx="218" cy="146" r="2" fill="#F2EFE9"></circle>
+                <!-- Belt: Alnitak, Alnilam, Mintaka -->
+                <circle cx="182" cy="188" r="5" fill="url(#star-halo-ivory)"></circle>
+                <circle cx="182" cy="188" r="1.8" fill="#F2EFE9"></circle>
+                <circle cx="194" cy="186" r="6" fill="url(#star-halo-ivory)"></circle>
+                <circle cx="194" cy="186" r="2" fill="#F2EFE9"></circle>
+                <circle cx="206" cy="184" r="5" fill="url(#star-halo-ivory)"></circle>
+                <circle cx="206" cy="184" r="1.8" fill="#F2EFE9"></circle>
+                <!-- Rigel -->
+                <circle cx="224" cy="228" r="10" fill="url(#star-halo-ivory)"></circle>
+                <circle cx="224" cy="228" r="2.8" fill="#7AA2C7"></circle>
+                <!-- Saiph -->
+                <circle cx="170" cy="234" r="6" fill="url(#star-halo-ivory)"></circle>
+                <circle cx="170" cy="234" r="1.9" fill="#F2EFE9"></circle>
+                <text x="195" y="128" fill="#D4B475" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">ORIÓN</text>
+              </g>
+
+              <!-- Constellation: Taurus -->
+              <g id="const-tauro" class="cursor-pointer" data-constellation="tauro">
+                <polyline points="248,118 268,134 282,126 298,112" stroke="#D4B475" stroke-opacity="0.32" stroke-width="1" fill="none"></polyline>
+                <polyline points="268,134 284,152 308,148" stroke="#D4B475" stroke-opacity="0.32" stroke-width="1" fill="none"></polyline>
+                <circle cx="268" cy="134" r="8" fill="url(#star-halo-brass)"></circle>
+                <circle cx="268" cy="134" r="2.4" fill="#C98A5B"></circle>
+                <circle cx="248" cy="118" r="1.6" fill="#F2EFE9"></circle>
+                <circle cx="298" cy="112" r="1.8" fill="#F2EFE9"></circle>
+                <circle cx="308" cy="148" r="1.6" fill="#F2EFE9"></circle>
+                <text x="284" y="102" fill="#9A968E" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">TAURO</text>
+              </g>
+
+              <!-- Constellation: Gemini -->
+              <g id="const-geminis" class="cursor-pointer" data-constellation="geminis">
+                <polyline points="104,114 114,138 124,162" stroke="#D4B475" stroke-opacity="0.32" stroke-width="1" fill="none"></polyline>
+                <polyline points="122,108 134,134 144,158" stroke="#D4B475" stroke-opacity="0.32" stroke-width="1" fill="none"></polyline>
+                <line x1="104" y1="114" x2="122" y2="108" stroke="#D4B475" stroke-opacity="0.32" stroke-width="1"></line>
+                <circle cx="104" cy="114" r="6" fill="url(#star-halo-ivory)"></circle>
+                <circle cx="104" cy="114" r="2" fill="#F2EFE9"></circle>
+                <circle cx="122" cy="108" r="7" fill="url(#star-halo-brass)"></circle>
+                <circle cx="122" cy="108" r="2.2" fill="#D4B475"></circle>
+                <text x="112" y="96" fill="#9A968E" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">GÉMINIS</text>
+              </g>
+
+              <!-- Constellation: Cassiopeia -->
+              <g id="const-casiopea" class="cursor-pointer" data-constellation="casiopea">
+                <polyline points="142,58 158,72 174,60 190,74 206,56" stroke="#D4B475" stroke-opacity="0.32" stroke-width="1" fill="none"></polyline>
+                <circle cx="142" cy="58" r="1.7" fill="#F2EFE9"></circle>
+                <circle cx="158" cy="72" r="1.7" fill="#F2EFE9"></circle>
+                <circle cx="174" cy="60" r="1.9" fill="#F2EFE9"></circle>
+                <circle cx="190" cy="74" r="1.7" fill="#F2EFE9"></circle>
+                <circle cx="206" cy="56" r="1.7" fill="#F2EFE9"></circle>
+                <text x="174" y="46" fill="#9A968E" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">CASIOPEA</text>
+              </g>
+            </g>
+          </svg>
+        </section>
+
+        <!-- Edge-to-Edge Bottom Map Control Strip -->
+        <section aria-label="Selector de constelación" class="bg-surface-band-b border-b border-primary/[0.14] grid grid-cols-4 divide-x divide-primary/[0.14]">
+          <button type="button" data-select-const="orion" class="py-gutter-sm px-gutter-xs font-mono text-mono-sm text-primary border-b-2 border-primary bg-surface-band-a">ORIÓN</button>
+          <button type="button" data-select-const="tauro" class="py-gutter-sm px-gutter-xs font-mono text-mono-sm text-on-surface-muted hover:text-on-surface border-b-2 border-transparent">TAURO</button>
+          <button type="button" data-select-const="geminis" class="py-gutter-sm px-gutter-xs font-mono text-mono-sm text-on-surface-muted hover:text-on-surface border-b-2 border-transparent">GÉMINIS</button>
+          <button type="button" data-select-const="casiopea" class="py-gutter-sm px-gutter-xs font-mono text-mono-sm text-on-surface-muted hover:text-on-surface border-b-2 border-transparent">CASIOPEA</button>
+        </section>
+
+        <!-- Integrated Full-Width Inspector (Non-Modal, Flat Band) -->
+        <section aria-label="Inspector de constelación" class="bg-surface-band-a border-b border-primary/[0.14]">
+          <div class="px-gutter-lg py-gutter-md border-b border-primary/[0.14] flex items-baseline justify-between">
+            <div>
+              <span class="font-label text-label-sm uppercase text-primary block" data-design-text-token="label-sm">INSPECTOR DE OBJETO</span>
+              <h1 id="insp-title" class="font-headline text-headline-lg-mobile text-on-surface mt-gutter-xs" data-design-text-token="headline-lg-mobile">Orión · El Cazador</h1>
+            </div>
+            <span id="insp-abbr" class="font-mono text-mono-md tabular-nums text-on-surface-muted" data-design-text-token="mono-md">ORI · 594°²</span>
+          </div>
+
+          <div class="grid grid-cols-2 divide-x divide-primary/[0.14] border-b border-primary/[0.14] bg-surface-band-b">
+            <div class="px-gutter-lg py-gutter-md">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">RA / DEC (J2000)</span>
+              <span id="insp-coords" class="font-mono text-mono-md tabular-nums text-on-surface block mt-gutter-xs" data-design-text-token="mono-md">05h 35m · -05° 23′</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">MAGNITUD MÁX.</span>
+              <span id="insp-mag" class="font-mono text-mono-md tabular-nums text-primary block mt-gutter-xs" data-design-text-token="mono-md">+0.12 (Rigel)</span>
+            </div>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md bg-surface">
+            <p id="insp-desc" class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Constelación ecuatorial dominante en el cielo invernal de Montemorelos. Alberga la Nebulosa de Orión (M42), el cinturón de tres supergigantes azules y la variable roja Betelgeuse.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Flat 1px Top-Border Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="sticky bottom-0 z-20 bg-surface border-t border-primary/[0.14]">
+      <div class="grid grid-cols-5">
+        <a href="../observatorio/Observatorio.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+        </a>
+        <a href="../mapa-estelar/MapaEstelar.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-primary text-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Mapa</span>
+        </a>
+        <a href="../bortle/ContaminacionLuminica.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bortle</span>
+        </a>
+        <a href="../telemetria-nasa/TelemetriaNasa.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">NASA</span>
+        </a>
+        <a href="../calendario-celeste/CalendarioCeleste.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Agenda</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const constellationData = {
+      orion: {
+        title: 'Orión · El Cazador',
+        abbr: 'ORI · 594°²',
+        coords: '05h 35m · -05° 23′',
+        mag: '+0.12 (Rigel)',
+        desc: 'Constelación ecuatorial dominante en el cielo invernal de Montemorelos. Alberga la Nebulosa de Orión (M42), el cinturón de tres supergigantes azules y la variable roja Betelgeuse.'
+      },
+      tauro: {
+        title: 'Tauro · El Toro',
+        abbr: 'TAU · 797°²',
+        coords: '04h 42m · +15° 52′',
+        mag: '+0.85 (Aldebarán)',
+        desc: 'Región zodiacal rica en cúmulos abiertos: las Híades en forma de V y las Pléyades (M45), además del remanente de supernova M1 (Nebulosa del Cangrejo).'
+      },
+      geminis: {
+        title: 'Géminis · Los Gemelos',
+        abbr: 'GEM · 514°²',
+        coords: '07h 04m · +22° 36′',
+        mag: '+1.14 (Pólux)',
+        desc: 'Trazada por las estrellas brillantes Cástor y Pólux al noreste de Orión. Contiene el cúmulo abierto M35 y la nebulosa planetaria Esquimal (NGC 2392).'
+      },
+      casiopea: {
+        title: 'Casiopea · La Reina',
+        abbr: 'CAS · 598°²',
+        coords: '01h 19m · +62° 11′',
+        mag: '+2.15 (Schedar)',
+        desc: 'Asterismo en W sobre el horizonte norte, inmerso en un campo denso de la Vía Láctea con los cúmulos abiertos M52 y NGC 457 visibles con binoculares.'
+      }
+    };
+
+    let azimuth = 180;
+    let rotation = 0;
+    const domeLayer = document.getElementById('celestial-layer');
+    const azReadout = document.getElementById('az-readout');
+
+    function updateAzimuth() {
+      const normalized = ((azimuth % 360) + 360) % 360;
+      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+      const dir = dirs[Math.round(normalized / 45) % 8];
+      azReadout.textContent = `AZ ${String(normalized).padStart(3, '0')}° ${dir} · ALT 45°`;
+      domeLayer.style.transform = `rotate(${rotation}deg)`;
+    }
+
+    document.getElementById('rot-left').addEventListener('click', () => {
+      azimuth -= 15;
+      rotation -= 15;
+      updateAzimuth();
+    });
+    document.getElementById('rot-right').addEventListener('click', () => {
+      azimuth += 15;
+      rotation += 15;
+      updateAzimuth();
+    });
+    document.getElementById('rot-reset').addEventListener('click', () => {
+      azimuth = 180;
+      rotation = 0;
+      updateAzimuth();
+    });
+
+    function selectConstellation(key) {
+      const data = constellationData[key];
+      if (!data) return;
+      document.getElementById('insp-title').textContent = data.title;
+      document.getElementById('insp-abbr').textContent = data.abbr;
+      document.getElementById('insp-coords').textContent = data.coords;
+      document.getElementById('insp-mag').textContent = data.mag;
+      document.getElementById('insp-desc').textContent = data.desc;
+
+      document.querySelectorAll('[data-select-const]').forEach((btn) => {
+        const active = btn.getAttribute('data-select-const') === key;
+        btn.classList.toggle('text-primary', active);
+        btn.classList.toggle('border-primary', active);
+        btn.classList.toggle('bg-surface-band-a', active);
+        btn.classList.toggle('text-on-surface-muted', !active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+    }
+
+    document.querySelectorAll('[data-select-const]').forEach((btn) => {
+      btn.addEventListener('click', () => selectConstellation(btn.getAttribute('data-select-const')));
+    });
+    document.querySelectorAll('[data-constellation]').forEach((g) => {
+      g.addEventListener('click', () => selectConstellation(g.getAttribute('data-constellation')));
+    });
+  </script>
+
+
+</body></html>

@@ -5,6 +5,7 @@ import '../features/compass/presentation/compass_screen.dart';
 import '../features/events/presentation/events_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/maps/presentation/maps_screen.dart';
+import '../features/nasa/presentation/nasa_screen.dart';
 import '../features/notifications/presentation/notifications_screen.dart';
 import '../features/location/domain/observer_location.dart';
 import '../features/profile/presentation/profile_screen.dart';
@@ -41,6 +42,7 @@ final appRouter = GoRouter(
           path: '/mapas',
           builder: (context, state) => const MapsScreen(),
         ),
+        GoRoute(path: '/nasa', builder: (context, state) => const NasaScreen()),
         GoRoute(
           path: '/perfil',
           builder: (context, state) => const ProfileScreen(),

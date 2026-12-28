@@ -159,17 +159,17 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen>
               ),
             ),
           ),
-          Positioned(left: 12, right: 12, top: 8, child: _header(state)),
+          Positioned(left: 0, right: 0, top: 0, child: _header(state)),
           if (_physicalTracking)
             Positioned(
               left: 12,
               right: 82,
-              top: 82,
+              top: 78,
               child: _TrackingStatus(state: sensor),
             ),
           Positioned(
             right: 12,
-            top: 82,
+            top: 78,
             child: Column(
               children: [
                 _tool(Icons.layers_outlined, 'Capas', () => _layers(state)),
@@ -225,11 +225,13 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen>
   );
 
   Widget _header(SkyMapState state) => Container(
-    padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
+    constraints: const BoxConstraints(minHeight: 78),
+    padding: const EdgeInsets.fromLTRB(16, 8, 0, 8),
     decoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.surface.withValues(alpha: .92),
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: AstroColors.technical),
+      color: AstravelaTokens.of(context).bandA,
+      border: Border(
+        bottom: BorderSide(color: AstravelaTokens.of(context).divider),
+      ),
     ),
     child: Row(
       children: [
@@ -238,21 +240,51 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                state.location!.label,
+                widget.initialObserver == null
+                    ? 'BÓVEDA CELESTE'
+                    : 'BÓVEDA CELESTE · PLANIFICACIÓN VIRTUAL',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelSmall,
               ),
               Text(
-                '${state.atUtc.toIso8601String().substring(0, 16).replaceFirst('T', ' ')} UTC · ${widget.initialObserver == null ? '' : 'PLANIFICACIÓN VIRTUAL · '}${state.isPlaying ? 'SIMULACIÓN' : 'PAUSA'} · FOV ${state.camera.fieldOfViewDegrees.round()}°',
+                'AZ ${state.camera.azimuthDegrees.round().toString().padLeft(3, '0')}° · ALT ${state.camera.elevationDegrees.round()}° · FOV ${state.camera.fieldOfViewDegrees.round()}°',
+                style: monoStyle(
+                  context,
+                  color: AstravelaTokens.of(context).brass,
+                ),
+              ),
+              Text(
+                '${state.atUtc.toIso8601String()} UTC',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
           ),
         ),
+        _HeaderControl(
+          label: '−15°',
+          tooltip: 'Girar quince grados al oeste',
+          onPressed: () =>
+              ref.read(skyMapControllerProvider.notifier).pan(-15, 0),
+        ),
+        _HeaderControl(
+          label: 'S',
+          tooltip: 'Centrar al sur',
+          onPressed: () =>
+              ref.read(skyMapControllerProvider.notifier).orientTo(180),
+        ),
+        _HeaderControl(
+          label: '+15°',
+          tooltip: 'Girar quince grados al este',
+          onPressed: () =>
+              ref.read(skyMapControllerProvider.notifier).pan(15, 0),
+        ),
         IconButton(
           tooltip: 'Buscar objeto',
           onPressed: () => _search(state),
-          icon: const Icon(Icons.search),
+          icon: const Icon(Icons.search, size: 20),
         ),
       ],
     ),
@@ -261,8 +293,11 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen>
   Widget _tool(IconData icon, String tooltip, VoidCallback action) => Padding(
     padding: const EdgeInsets.only(bottom: 6),
     child: Material(
-      color: Theme.of(context).colorScheme.surface.withValues(alpha: .92),
-      shape: const CircleBorder(side: BorderSide(color: AstroColors.technical)),
+      color: AstravelaTokens.of(context).bandA,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.zero,
+        side: BorderSide(color: AstravelaTokens.of(context).divider),
+      ),
       child: IconButton(tooltip: tooltip, onPressed: action, icon: Icon(icon)),
     ),
   );
@@ -409,6 +444,36 @@ Iterable<SkyObjectSnapshot> visibleSkyObjects(SkyMapState state) =>
               object.visualMagnitude! <= state.magnitudeLimit),
     );
 
+class _HeaderControl extends StatelessWidget {
+  const _HeaderControl({
+    required this.label,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final String label;
+  final String tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: tooltip,
+    child: InkWell(
+      onTap: onPressed,
+      child: Container(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 52),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          border: Border(
+            left: BorderSide(color: AstravelaTokens.of(context).divider),
+          ),
+        ),
+        child: Text(label, style: monoStyle(context, size: 12)),
+      ),
+    ),
+  );
+}
+
 class _TrackingStatus extends StatelessWidget {
   const _TrackingStatus({required this.state});
   final OrientationState state;
@@ -428,7 +493,7 @@ class _TrackingStatus extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface.withValues(alpha: .94),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.zero,
           border: Border.all(color: AstroColors.warning),
         ),
         child: Text(text, style: Theme.of(context).textTheme.bodySmall),
@@ -707,22 +772,31 @@ class _ObjectPanel extends ConsumerWidget {
   final SkyObjectSnapshot object;
   @override
   Widget build(BuildContext context, WidgetRef ref) => Container(
-    height: 166,
-    margin: const EdgeInsets.all(12),
+    margin: EdgeInsets.zero,
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.surface.withValues(alpha: .97),
-      borderRadius: BorderRadius.circular(20),
-      border: Border.all(color: AstroColors.technical),
+      color: AstravelaTokens.of(context).bandA,
+      border: Border(
+        top: BorderSide(color: AstravelaTokens.of(context).divider),
+      ),
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(object.name, style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                'INSPECTOR DE OBJETO',
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: AstravelaTokens.of(context).brass),
+              ),
+              Text(
+                object.name,
+                style: Theme.of(context).textTheme.headlineLarge,
+              ),
               Text(object.id, style: Theme.of(context).textTheme.bodySmall),
               Text(
                 '${object.kind.name} · ${object.isAboveHorizon ? 'sobre' : 'bajo'} el horizonte geométrico',
@@ -749,6 +823,7 @@ class _ObjectPanel extends ConsumerWidget {
           ),
         ),
         Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
               tooltip: 'Cerrar',

@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astraea — Contaminación Lumínica</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4B475',
+        'on-primary': '#07080C',
+        'stellar-brass': '#D4B475',
+        'surface': '#07080C',
+        'surface-band-a': '#0B0D13',
+        'surface-band-b': '#0E1118',
+        'on-surface': '#F2EFE9',
+        'on-surface-muted': '#9A968E',
+        'outline': '#25231F',
+        'status-info': '#7AA2C7',
+        'on-status-info': '#07080C',
+        'status-warn': '#C98A5B',
+        'on-status-warn': '#07080C',
+        'bortle-1': '#0B1021',
+        'bortle-2': '#162038',
+        'bortle-3': '#1F3A52',
+        'bortle-4': '#2E5948',
+        'bortle-5': '#6E6A2C',
+        'bortle-6': '#82561F',
+        'bortle-7': '#9A401D',
+        'bortle-8': '#A63A3A',
+        'bortle-9': '#C9C5BD',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'xl': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '90ms',
+        'band-switch': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'band-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'band-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface border-x border-primary/[0.14] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div>
+      <!-- iPhone 16 Pro Titanium Instrument Status Strip -->
+      <div class="bg-surface px-gutter-lg pt-gutter-sm pb-gutter-xs flex items-center justify-between border-b border-primary/[0.14]">
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">22:52</span>
+        <span class="font-label text-label-sm uppercase text-on-surface-muted tracking-widest" data-design-text-token="label-sm">ASTRAEA · 16 PRO</span>
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">5G · 94%</span>
+      </div>
+
+      <!-- Header -->
+      <header class="bg-surface-band-a px-gutter-lg py-gutter-md border-b border-primary/[0.14] flex items-baseline justify-between">
+        <div>
+          <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">CARTOGRAFÍA DE LUMINANCIA</span>
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface mt-gutter-xs" data-design-text-token="headline-lg-mobile">Escala Bortle</h1>
+        </div>
+        <div class="text-right">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">SECTOR LOCAL</span>
+          <span class="font-mono text-mono-md tabular-nums text-primary mt-gutter-xs block" data-design-text-token="mono-md">CLASE 3 · 21.62</span>
+        </div>
+      </header>
+
+      <main>
+        <!-- Schematic Contour / Sector SVG Map -->
+        <section aria-label="Mapa esquemático de contaminación lumínica" class="bg-surface border-b border-primary/[0.14]">
+          <svg viewBox="0 0 390 230" class="w-full block bg-surface" role="img" aria-label="Mapa de contornos de contaminación lumínica alrededor de Montemorelos">
+            <!-- Base Bortle Sectors -->
+            <rect x="0" y="0" width="390" height="230" fill="#0B1021"></rect>
+            <!-- Sierra Madre / Rayones Dark Sector (Clase 2) -->
+            <path d="M0,0 L165,0 C150,70 120,130 90,230 L0,230 Z" fill="#162038"></path>
+            <!-- Montemorelos Rural Transition (Clase 3) -->
+            <path d="M165,0 L270,0 C245,85 235,140 210,230 L90,230 C120,130 150,70 165,0 Z" fill="#1F3A52"></path>
+            <!-- Presa Cerro Prieto / Valle (Clase 4) -->
+            <path d="M270,0 L390,0 L390,230 L210,230 C235,140 245,85 270,0 Z" fill="#2E5948" fill-opacity="0.72"></path>
+            <!-- Monterrey Urban Dome (NW, Clase 8) -->
+            <ellipse cx="195" cy="18" rx="75" ry="38" fill="#A63A3A" fill-opacity="0.45"></ellipse>
+            <ellipse cx="195" cy="14" rx="44" ry="22" fill="#B8532A" fill-opacity="0.55"></ellipse>
+            <!-- Montemorelos Town Core (Clase 6) -->
+            <circle cx="215" cy="128" r="26" fill="#9E6B2B" fill-opacity="0.48"></circle>
+
+            <!-- Topographic & Luminance Contour Lines -->
+            <g stroke="#D4B475" stroke-opacity="0.18" stroke-width="1" fill="none">
+              <path d="M0,45 Q110,60 185,120 T390,145"></path>
+              <path d="M0,105 Q120,115 215,128 T390,185" stroke-dasharray="3 3"></path>
+              <path d="M140,0 Q130,110 85,230"></path>
+              <line x1="0" y1="115" x2="390" y2="115" stroke-opacity="0.1"></line>
+              <line x1="195" y1="0" x2="195" y2="230" stroke-opacity="0.1"></line>
+            </g>
+
+            <!-- Site Markers -->
+            <!-- Sierra Madre / Rayones -->
+            <rect x="64" y="148" width="6" height="6" fill="#7AA2C7"></rect>
+            <text x="76" y="154" fill="#F2EFE9" font-family="JetBrains Mono, monospace" font-size="10">RAYONES (B2)</text>
+
+            <!-- Montemorelos Observatory (Active) -->
+            <rect x="172" y="122" width="8" height="8" fill="#D4B475"></rect>
+            <rect x="167" y="117" width="18" height="18" stroke="#D4B475" stroke-width="1" fill="none"></rect>
+            <text x="190" y="112" fill="#D4B475" font-family="JetBrains Mono, monospace" font-size="10">OBS. ASTRAEA (B3)</text>
+
+            <!-- Presa Cerro Prieto -->
+            <rect x="292" y="170" width="6" height="6" fill="#9A968E"></rect>
+            <text x="295" y="188" fill="#9A968E" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">CERRO PRIETO (B4)</text>
+
+            <!-- Monterrey -->
+            <text x="195" y="24" fill="#F2EFE9" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">MTY · B8</text>
+          </svg>
+        </section>
+
+        <!-- Segmented Chromatic Bortle Scale (Classes 1 to 9) -->
+        <section aria-label="Escala cromática Bortle 1 a 9" class="border-b border-primary/[0.14]">
+          <div class="bg-surface-band-a px-gutter-lg py-gutter-sm border-b border-primary/[0.14] flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">ESCALA CROMÁTICA (CLASES 1–9)</span>
+            <span class="font-mono text-mono-sm tabular-nums text-primary" data-design-text-token="mono-sm">ACTIVA: B3</span>
+          </div>
+          <div class="grid grid-cols-9 border-b border-primary/[0.14]">
+            <div class="bg-bortle-1 py-gutter-sm text-center border-r border-primary/[0.14]">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">1</span>
+            </div>
+            <div class="bg-bortle-2 py-gutter-sm text-center border-r border-primary/[0.14]">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">2</span>
+            </div>
+            <div class="bg-bortle-3 py-gutter-sm text-center border-r border-primary/[0.14] border-b-2 border-b-primary">
+              <span class="font-mono text-mono-sm tabular-nums text-primary" data-design-text-token="mono-sm">3</span>
+            </div>
+            <div class="bg-bortle-4 py-gutter-sm text-center border-r border-primary/[0.14]">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">4</span>
+            </div>
+            <div class="bg-bortle-5 py-gutter-sm text-center border-r border-primary/[0.14]">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">5</span>
+            </div>
+            <div class="bg-bortle-6 py-gutter-sm text-center border-r border-primary/[0.14]">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">6</span>
+            </div>
+            <div class="bg-bortle-7 py-gutter-sm text-center border-r border-primary/[0.14]">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">7</span>
+            </div>
+            <div class="bg-bortle-8 py-gutter-sm text-center border-r border-primary/[0.14]">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">8</span>
+            </div>
+            <div class="bg-bortle-9 py-gutter-sm text-center">
+              <span class="font-mono text-mono-sm tabular-nums text-on-primary" data-design-text-token="mono-sm">9</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Nearby Sites Table Separated by 1px Rules -->
+        <section aria-label="Sitios cercanos de observación">
+          <div class="bg-surface px-gutter-lg py-gutter-sm border-b border-primary/[0.14] flex items-center justify-between">
+            <h2 class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">SITIOS CERCANOS</h2>
+            <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">RADIO 80 KM</span>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full border-b border-primary/[0.14]">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-surface-band-a border-b border-primary/[0.14]">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm uppercase text-on-surface-muted">
+                    <span data-design-text-token="label-sm">Ubicación</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-on-surface-muted border-l border-primary/[0.14]">
+                    <span data-design-text-token="label-sm">Bortle</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-on-surface-muted border-l border-primary/[0.14] text-right">
+                    <span data-design-text-token="label-sm">SQM</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-primary/[0.14]">
+                <tr class="bg-surface">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">Sierra Madre / Rayones</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">38 km SO · 910 m</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-status-info border-l border-primary/[0.14]">
+                    <span data-design-text-token="mono-md">Clase 2</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-on-surface border-l border-primary/[0.14] text-right">
+                    <span data-design-text-token="mono-md">21.84</span>
+                  </td>
+                </tr>
+                <tr class="bg-surface-band-a border-l-2 border-l-primary">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="font-body text-body-md text-primary block" data-design-text-token="body-md">Montemorelos (Estación)</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">0 km · 432 m</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-primary border-l border-primary/[0.14]">
+                    <span data-design-text-token="mono-md">Clase 3</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-primary border-l border-primary/[0.14] text-right">
+                    <span data-design-text-token="mono-md">21.62</span>
+                  </td>
+                </tr>
+                <tr class="bg-surface">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">Presa Cerro Prieto</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">29 km SE · 285 m</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-on-surface border-l border-primary/[0.14]">
+                    <span data-design-text-token="mono-md">Clase 4</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-on-surface border-l border-primary/[0.14] text-right">
+                    <span data-design-text-token="mono-md">21.15</span>
+                  </td>
+                </tr>
+                <tr class="bg-surface">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">Montemorelos Centro</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">6 km E · 430 m</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-status-warn border-l border-primary/[0.14]">
+                    <span data-design-text-token="mono-md">Clase 6</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-on-surface border-l border-primary/[0.14] text-right">
+                    <span data-design-text-token="mono-md">19.12</span>
+                  </td>
+                </tr>
+                <tr class="bg-surface">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">Área Metro Monterrey</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">78 km NO · 540 m</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-status-warn border-l border-primary/[0.14]">
+                    <span data-design-text-token="mono-md">Clase 8</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-on-surface border-l border-primary/[0.14] text-right">
+                    <span data-design-text-token="mono-md">17.95</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Flat 1px Top-Border Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="sticky bottom-0 z-20 bg-surface border-t border-primary/[0.14]">
+      <div class="grid grid-cols-5">
+        <a href="../observatorio/Observatorio.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+        </a>
+        <a href="../mapa-estelar/MapaEstelar.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Mapa</span>
+        </a>
+        <a href="../bortle/ContaminacionLuminica.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-primary text-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">contrast</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bortle</span>
+        </a>
+        <a href="../telemetria-nasa/TelemetriaNasa.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">NASA</span>
+        </a>
+        <a href="../calendario-celeste/CalendarioCeleste.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Agenda</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

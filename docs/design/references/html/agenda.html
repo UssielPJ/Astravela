@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astraea — Calendario Celeste</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4B475',
+        'on-primary': '#07080C',
+        'stellar-brass': '#D4B475',
+        'surface': '#07080C',
+        'surface-band-a': '#0B0D13',
+        'surface-band-b': '#0E1118',
+        'on-surface': '#F2EFE9',
+        'on-surface-muted': '#9A968E',
+        'outline': '#25231F',
+        'status-info': '#7AA2C7',
+        'on-status-info': '#07080C',
+        'status-warn': '#C98A5B',
+        'on-status-warn': '#07080C',
+        'bortle-1': '#0B1021',
+        'bortle-2': '#162038',
+        'bortle-3': '#1F3A52',
+        'bortle-4': '#2E5948',
+        'bortle-5': '#6E6A2C',
+        'bortle-6': '#82561F',
+        'bortle-7': '#9A401D',
+        'bortle-8': '#A63A3A',
+        'bortle-9': '#C9C5BD',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'xl': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '90ms',
+        'band-switch': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'band-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'band-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface border-x border-primary/[0.14] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div>
+      <!-- iPhone 16 Pro Titanium Instrument Status Strip -->
+      <div class="bg-surface px-gutter-lg pt-gutter-sm pb-gutter-xs flex items-center justify-between border-b border-primary/[0.14]">
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">22:52</span>
+        <span class="font-label text-label-sm uppercase text-on-surface-muted tracking-widest" data-design-text-token="label-sm">ASTRAEA · 16 PRO</span>
+        <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">5G · 94%</span>
+      </div>
+
+      <!-- Header -->
+      <header class="bg-surface px-gutter-lg py-gutter-md border-b border-primary/[0.14] flex items-baseline justify-between">
+        <div>
+          <span class="font-label text-label-sm uppercase text-on-surface-muted block" data-design-text-token="label-sm">EFEMÉRIDES Y TRÁNSITOS</span>
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface mt-gutter-xs" data-design-text-token="headline-lg-mobile">Calendario Celeste</h1>
+        </div>
+        <span class="font-mono text-mono-sm tabular-nums text-primary" data-design-text-token="mono-sm">UTC-6</span>
+      </header>
+
+      <main>
+        <!-- Flat Band Month Selector -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Selector de mes" class="grid grid-cols-4 border-b border-primary/[0.14] bg-surface-band-a">
+            <button role="tab" id="tab-dic" aria-selected="true" aria-controls="panel-dic" tabindex="0" class="py-gutter-md px-gutter-sm text-center border-b-2 border-primary text-primary font-mono text-mono-sm uppercase">
+              <span data-design-text-token="mono-sm">DIC 26</span>
+            </button>
+            <button role="tab" id="tab-ene" aria-selected="false" aria-controls="panel-ene" tabindex="-1" class="py-gutter-md px-gutter-sm text-center border-l border-primary/[0.14] border-b-2 border-b-transparent text-on-surface-muted font-mono text-mono-sm uppercase hover:text-on-surface">
+              <span data-design-text-token="mono-sm">ENE 27</span>
+            </button>
+            <button role="tab" id="tab-feb" aria-selected="false" aria-controls="panel-feb" tabindex="-1" class="py-gutter-md px-gutter-sm text-center border-l border-primary/[0.14] border-b-2 border-b-transparent text-on-surface-muted font-mono text-mono-sm uppercase hover:text-on-surface">
+              <span data-design-text-token="mono-sm">FEB 27</span>
+            </button>
+            <button role="tab" id="tab-mar" aria-selected="false" aria-controls="panel-mar" tabindex="-1" class="py-gutter-md px-gutter-sm text-center border-l border-primary/[0.14] border-b-2 border-b-transparent text-on-surface-muted font-mono text-mono-sm uppercase hover:text-on-surface">
+              <span data-design-text-token="mono-sm">MAR 27</span>
+            </button>
+          </div>
+
+          <!-- DIC 26 Panel -->
+          <div role="tabpanel" id="panel-dic" aria-labelledby="tab-dic" tabindex="0">
+            <div class="bg-surface-band-b px-gutter-lg py-gutter-sm border-b border-primary/[0.14] flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">CRONOLOGÍA · DICIEMBRE 2026</span>
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">4 EVENTOS</span>
+            </div>
+
+            <div class="divide-y divide-primary/[0.14] border-b border-primary/[0.14]">
+              <!-- Event Row 1 -->
+              <div class="grid grid-cols-[76px_1fr_56px] items-stretch bg-surface-band-a">
+                <div class="px-gutter-md py-gutter-md border-r border-primary/[0.14] flex flex-col justify-center">
+                  <span class="font-mono text-mono-md tabular-nums text-primary" data-design-text-token="mono-md">27 DIC</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted mt-gutter-xs" data-design-text-token="mono-sm">23:18</span>
+                </div>
+                <div class="px-gutter-md py-gutter-md">
+                  <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ocultación de Régulo</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-design-text-token="body-sm">Limbo lunar oscuro · Alt 52° E</p>
+                </div>
+                <div class="flex items-center justify-center border-l border-primary/[0.14]">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Alerta para Ocultación de Régulo" data-alert-toggle class="w-8 h-6 flex items-center justify-center cursor-pointer">
+                    <span class="relative w-6 h-[1px] bg-primary block">
+                      <span class="absolute right-0 -top-1 w-2 h-2 bg-primary block"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Event Row 2 -->
+              <div class="grid grid-cols-[76px_1fr_56px] items-stretch bg-surface">
+                <div class="px-gutter-md py-gutter-md border-r border-primary/[0.14] flex flex-col justify-center">
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">29 DIC</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted mt-gutter-xs" data-design-text-token="mono-sm">04:50</span>
+                </div>
+                <div class="px-gutter-md py-gutter-md">
+                  <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Conjunción Venus–Marte</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-design-text-token="body-sm">Separación 1.4° · Horizonte SE</p>
+                </div>
+                <div class="flex items-center justify-center border-l border-primary/[0.14]">
+                  <button type="button" role="switch" aria-checked="false" aria-label="Alerta para Conjunción Venus-Marte" data-alert-toggle class="w-8 h-6 flex items-center justify-center cursor-pointer">
+                    <span class="relative w-6 h-[1px] bg-on-surface-muted block">
+                      <span class="absolute left-0 -top-1 w-2 h-2 bg-surface border border-on-surface-muted block"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Event Row 3 -->
+              <div class="grid grid-cols-[76px_1fr_56px] items-stretch bg-surface">
+                <div class="px-gutter-md py-gutter-md border-r border-primary/[0.14] flex flex-col justify-center">
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">30 DIC</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted mt-gutter-xs" data-design-text-token="mono-sm">21:04</span>
+                </div>
+                <div class="px-gutter-md py-gutter-md">
+                  <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tránsito Doble en Júpiter</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-design-text-token="body-sm">Sombras de Ío y Europa · Mag -2.7</p>
+                </div>
+                <div class="flex items-center justify-center border-l border-primary/[0.14]">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Alerta para Tránsito Doble en Júpiter" data-alert-toggle class="w-8 h-6 flex items-center justify-center cursor-pointer">
+                    <span class="relative w-6 h-[1px] bg-primary block">
+                      <span class="absolute right-0 -top-1 w-2 h-2 bg-primary block"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Event Row 4 -->
+              <div class="grid grid-cols-[76px_1fr_56px] items-stretch bg-surface">
+                <div class="px-gutter-md py-gutter-md border-r border-primary/[0.14] flex flex-col justify-center">
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">31 DIC</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted mt-gutter-xs" data-design-text-token="mono-sm">02:15</span>
+                </div>
+                <div class="px-gutter-md py-gutter-md">
+                  <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Paso ISS Cenital</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-design-text-token="body-sm">Elevación 84° · Duración 5m 40s</p>
+                </div>
+                <div class="flex items-center justify-center border-l border-primary/[0.14]">
+                  <button type="button" role="switch" aria-checked="false" aria-label="Alerta para Paso ISS Cenital" data-alert-toggle class="w-8 h-6 flex items-center justify-center cursor-pointer">
+                    <span class="relative w-6 h-[1px] bg-on-surface-muted block">
+                      <span class="absolute left-0 -top-1 w-2 h-2 bg-surface border border-on-surface-muted block"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ENE 27 Panel -->
+          <div role="tabpanel" id="panel-ene" aria-labelledby="tab-ene" tabindex="0" hidden>
+            <div class="bg-surface-band-b px-gutter-lg py-gutter-sm border-b border-primary/[0.14] flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">CRONOLOGÍA · ENERO 2027</span>
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">2 EVENTOS</span>
+            </div>
+            <div class="divide-y divide-primary/[0.14] border-b border-primary/[0.14]">
+              <div class="grid grid-cols-[76px_1fr_56px] items-stretch bg-surface-band-a">
+                <div class="px-gutter-md py-gutter-md border-r border-primary/[0.14] flex flex-col justify-center">
+                  <span class="font-mono text-mono-md tabular-nums text-primary" data-design-text-token="mono-md">03 ENE</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted mt-gutter-xs" data-design-text-token="mono-sm">03:30</span>
+                </div>
+                <div class="px-gutter-md py-gutter-md">
+                  <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Máximo Cuadrántidas</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-design-text-token="body-sm">THZ 110/h · Luna nueva favorable</p>
+                </div>
+                <div class="flex items-center justify-center border-l border-primary/[0.14]">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Alerta para Cuadrántidas" data-alert-toggle class="w-8 h-6 flex items-center justify-center cursor-pointer">
+                    <span class="relative w-6 h-[1px] bg-primary block">
+                      <span class="absolute right-0 -top-1 w-2 h-2 bg-primary block"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-[76px_1fr_56px] items-stretch bg-surface">
+                <div class="px-gutter-md py-gutter-md border-r border-primary/[0.14] flex flex-col justify-center">
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">18 ENE</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted mt-gutter-xs" data-design-text-token="mono-sm">20:15</span>
+                </div>
+                <div class="px-gutter-md py-gutter-md">
+                  <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Oposición de Vesta</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-design-text-token="body-sm">Asteroide #4 · Mag +6.2</p>
+                </div>
+                <div class="flex items-center justify-center border-l border-primary/[0.14]">
+                  <button type="button" role="switch" aria-checked="false" aria-label="Alerta para Oposición de Vesta" data-alert-toggle class="w-8 h-6 flex items-center justify-center cursor-pointer">
+                    <span class="relative w-6 h-[1px] bg-on-surface-muted block">
+                      <span class="absolute left-0 -top-1 w-2 h-2 bg-surface border border-on-surface-muted block"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FEB 27 Panel -->
+          <div role="tabpanel" id="panel-feb" aria-labelledby="tab-feb" tabindex="0" hidden>
+            <div class="bg-surface-band-b px-gutter-lg py-gutter-sm border-b border-primary/[0.14] flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">CRONOLOGÍA · FEBRERO 2027</span>
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">1 EVENTO</span>
+            </div>
+            <div class="divide-y divide-primary/[0.14] border-b border-primary/[0.14]">
+              <div class="grid grid-cols-[76px_1fr_56px] items-stretch bg-surface-band-a">
+                <div class="px-gutter-md py-gutter-md border-r border-primary/[0.14] flex flex-col justify-center">
+                  <span class="font-mono text-mono-md tabular-nums text-primary" data-design-text-token="mono-md">06 FEB</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted mt-gutter-xs" data-design-text-token="mono-sm">14:40</span>
+                </div>
+                <div class="px-gutter-md py-gutter-md">
+                  <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Eclipse Solar Anular</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-design-text-token="body-sm">Parcial 34% en Montemorelos</p>
+                </div>
+                <div class="flex items-center justify-center border-l border-primary/[0.14]">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Alerta para Eclipse Solar Anular" data-alert-toggle class="w-8 h-6 flex items-center justify-center cursor-pointer">
+                    <span class="relative w-6 h-[1px] bg-primary block">
+                      <span class="absolute right-0 -top-1 w-2 h-2 bg-primary block"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAR 27 Panel -->
+          <div role="tabpanel" id="panel-mar" aria-labelledby="tab-mar" tabindex="0" hidden>
+            <div class="bg-surface-band-b px-gutter-lg py-gutter-sm border-b border-primary/[0.14] flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">CRONOLOGÍA · MARZO 2027</span>
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">1 EVENTO</span>
+            </div>
+            <div class="divide-y divide-primary/[0.14] border-b border-primary/[0.14]">
+              <div class="grid grid-cols-[76px_1fr_56px] items-stretch bg-surface-band-a">
+                <div class="px-gutter-md py-gutter-md border-r border-primary/[0.14] flex flex-col justify-center">
+                  <span class="font-mono text-mono-md tabular-nums text-primary" data-design-text-token="mono-md">20 MAR</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted mt-gutter-xs" data-design-text-token="mono-sm">18:24</span>
+                </div>
+                <div class="px-gutter-md py-gutter-md">
+                  <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Equinoccio Vernal</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-design-text-token="body-sm">Inicio de temporada de galaxias</p>
+                </div>
+                <div class="flex items-center justify-center border-l border-primary/[0.14]">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Alerta para Equinoccio Vernal" data-alert-toggle class="w-8 h-6 flex items-center justify-center cursor-pointer">
+                    <span class="relative w-6 h-[1px] bg-primary block">
+                      <span class="absolute right-0 -top-1 w-2 h-2 bg-primary block"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Flat 1px Top-Border Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="sticky bottom-0 z-20 bg-surface border-t border-primary/[0.14]">
+      <div class="grid grid-cols-5">
+        <a href="../observatorio/Observatorio.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+        </a>
+        <a href="../mapa-estelar/MapaEstelar.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Mapa</span>
+        </a>
+        <a href="../bortle/ContaminacionLuminica.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bortle</span>
+        </a>
+        <a href="../telemetria-nasa/TelemetriaNasa.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">NASA</span>
+        </a>
+        <a href="../calendario-celeste/CalendarioCeleste.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm border-t-2 border-primary text-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Agenda</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    // Month tabs
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+          t.classList.remove('border-primary', 'text-primary');
+          t.classList.add('border-b-transparent', 'text-on-surface-muted');
+        });
+        panels.forEach((p) => p.setAttribute('hidden', ''));
+
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        tab.classList.remove('border-b-transparent', 'text-on-surface-muted');
+        tab.classList.add('border-primary', 'text-primary');
+        const target = document.getElementById(tab.getAttribute('aria-controls'));
+        if (target) target.removeAttribute('hidden');
+      });
+    });
+
+    // Minimalist line/dot alert toggle
+    document.querySelectorAll('[data-alert-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        const next = !isChecked;
+        btn.setAttribute('aria-checked', String(next));
+        const track = btn.firstElementChild;
+        const dot = track.firstElementChild;
+        if (next) {
+          track.className = 'relative w-6 h-[1px] bg-primary block';
+          dot.className = 'absolute right-0 -top-[3px] w-[7px] h-[7px] bg-primary block';
+        } else {
+          track.className = 'relative w-6 h-[1px] bg-on-surface-muted block';
+          dot.className = 'absolute left-0 -top-[3px] w-[7px] h-[7px] bg-surface border border-on-surface-muted block';
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

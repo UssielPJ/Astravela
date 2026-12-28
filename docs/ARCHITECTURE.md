@@ -83,3 +83,9 @@ The `notifications` feature keeps domain rules independent of Flutter, Android a
 `AssetMapDatasetRepository` decodes two bounded local assets: Natural Earth 1:110m regional context and a 300-cell EOG VNL grid. Domain types retain WGS84 bounds, numeric nW/cm²/sr values, source/effective resolution and explicit missing coverage; they do not depend on MapLibre. Presentation converts immutable country/cell shapes to declarative layers. No tile or map-provider request occurs at runtime.
 
 `MapController` owns virtual selection, layer visibility/opacity, local saved places and comparison. Map gestures only update state. Open-Meteo and the astronomy engine run after explicit actions, never per frame or pan. Forecast cache keys are per location. A virtual observer can open Cielo without changing the persisted principal observer, and physical sensor tracking is hidden in that context. Promoting a saved place requires a confirmed IANA timezone and a separate action.
+
+# Phase 9 presentation flow
+
+Phase 9 changes presentation boundaries only. `AstravelaTokens` maps the V2.2 semantic palette, local typography, spacing and red-mode equivalents into one `ThemeExtension`; reusable band and metric widgets consume those tokens. The five-destination shell maps Inicio, Mapa, Luz, NASA and Agenda onto existing routes, with `/nasa` added and all secondary/deep-link routes retained.
+
+Home, sky, maps and events continue to observe their existing Riverpod controllers. The redesign does not add provider calls or alter astronomy, VIIRS, location, orientation, weather or notification contracts. `NasaScreen` is deliberately presentation-only and renders unavailable states; it owns no repository, HTTP client, key or startup task. This preserves the dependency direction `presentation → controller → repository/domain` and prevents a visual fixture from becoming runtime data.
