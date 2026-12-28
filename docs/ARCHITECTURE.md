@@ -77,3 +77,9 @@ The `notifications` feature keeps domain rules independent of Flutter, Android a
 `FlutterLocalNotificationProvider` is the only platform adapter. It initializes channels without asking permission, schedules `inexactAllowWhileIdle`, restores scheduled receivers after reboot/app replacement and reports a typed tap through an allowlisted deep link. Opening `/alertas` never requests permission; an explicit test or supported reminder action may do so. Schedule acceptance, app-observed display/test and read state are separate concepts.
 
 `FirebaseRemoteNotificationProvider` is dormant unless Firebase was explicitly initialized elsewhere. The application performs no Firebase initialization, token request or registration at startup. The backend `NotificationJobProcessor` uses injected store/sender boundaries, deterministic idempotency keys and claim leases; tests use an in-memory store and mock sender. No scheduled function is exported and no production project is configured or deployed.
+
+# Phase 8 map flow
+
+`AssetMapDatasetRepository` decodes two bounded local assets: Natural Earth 1:110m regional context and a 300-cell EOG VNL grid. Domain types retain WGS84 bounds, numeric nW/cm²/sr values, source/effective resolution and explicit missing coverage; they do not depend on MapLibre. Presentation converts immutable country/cell shapes to declarative layers. No tile or map-provider request occurs at runtime.
+
+`MapController` owns virtual selection, layer visibility/opacity, local saved places and comparison. Map gestures only update state. Open-Meteo and the astronomy engine run after explicit actions, never per frame or pan. Forecast cache keys are per location. A virtual observer can open Cielo without changing the persisted principal observer, and physical sensor tracking is hidden in that context. Promoting a saved place requires a confirmed IANA timezone and a separate action.

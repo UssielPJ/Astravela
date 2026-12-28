@@ -1,14 +1,14 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/event_detail/presentation/event_detail_screen.dart';
 import '../features/compass/presentation/compass_screen.dart';
 import '../features/events/presentation/events_screen.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/maps/presentation/maps_screen.dart';
 import '../features/notifications/presentation/notifications_screen.dart';
+import '../features/location/domain/observer_location.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/sky_map/presentation/sky_map_screen.dart';
-import '../features/shared/presentation/preview_screen.dart';
 import '../features/weather/presentation/forecast_screen.dart';
 import 'app_shell.dart';
 
@@ -34,15 +34,12 @@ final appRouter = GoRouter(
             initialUtc: DateTime.tryParse(
               state.uri.queryParameters['at'] ?? '',
             ),
+            initialObserver: _virtualObserver(state),
           ),
         ),
         GoRoute(
           path: '/mapas',
-          builder: (context, state) => const PreviewScreen(
-            title: 'Mapas',
-            icon: Icons.map_outlined,
-            description: 'Contaminación lumínica y lugares de observación. No hay tiles ni datos de seguridad de acceso en esta demo.',
-          ),
+          builder: (context, state) => const MapsScreen(),
         ),
         GoRoute(
           path: '/perfil',
@@ -72,3 +69,29 @@ final appRouter = GoRouter(
     ),
   ],
 );
+
+ObserverLocation? _virtualObserver(GoRouterState state) {
+  final query = state.uri.queryParameters;
+  final latitude = double.tryParse(query['virtualLat'] ?? '');
+  final longitude = double.tryParse(query['virtualLon'] ?? '');
+  final label = query['virtualName'];
+  final timeZone = query['virtualTz'];
+  if (latitude == null ||
+      longitude == null ||
+      label == null ||
+      timeZone == null ||
+      latitude < -90 ||
+      latitude > 90 ||
+      longitude < -180 ||
+      longitude > 180) {
+    return null;
+  }
+  return ObserverLocation(
+    id: 'virtual-map-${latitude.toStringAsFixed(5)}:${longitude.toStringAsFixed(5)}',
+    label: label,
+    latitudeDegrees: latitude,
+    longitudeDegrees: longitude,
+    elevationMeters: double.tryParse(query['virtualElevation'] ?? ''),
+    ianaTimeZone: timeZone,
+  );
+}

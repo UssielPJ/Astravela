@@ -20,7 +20,7 @@ Principal lunar phases and seasons use normalized local generation, cache, favor
 
 ## P3 — Instruments and maps
 
-The offline scientific planetarium, opt-in foreground GPS, true-north compass and physical camera tracking are implemented with manual/unavailable-sensor fallbacks. Next: physical-device calibration/performance evidence, persisted sky-object favorites, broader accessibility QA, then authorized MapLibre tiles and dated VIIRS layers. Performance and safety gates precede AR or 3D.
+The offline scientific planetarium, opt-in foreground GPS, true-north compass and physical camera tracking are implemented with manual/unavailable-sensor fallbacks. Phase 8 adds a local Natural Earth/MapLibre base, a dated regional EOG VNL V2.2 radiance aggregate, virtual planning, explicit weather/astronomy, saved places and variable-by-variable comparison. Next: physical-device calibration/performance evidence, persisted sky-object favorites, broader accessibility QA, finer authorized COG/PMTiles regions and an approved production basemap. Performance, licensing and safety gates precede worldwide tiles, AR or 3D.
 
 ## Dependencies
 

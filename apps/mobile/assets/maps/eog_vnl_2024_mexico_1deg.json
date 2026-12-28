@@ -1,0 +1,2117 @@
+{
+  "schema_version": 1,
+  "dataset": "VIIRS Nighttime Lights annual VNL V2.2 average_masked",
+  "year": 2024,
+  "unit": "nW/cm2/sr",
+  "source_resolution_arc_seconds": 15,
+  "analysis_cell_degrees": 1,
+  "coverage": "Mexico and one-cell contextual margin",
+  "aggregation": "Area-weighted mean of valued 15 arc-second cell centres inside each 1 degree square",
+  "notice": "This product was made utilizing VIIRS Nighttime Lights (VNL V2.2) data produced by the Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines.",
+  "source": "Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines",
+  "license": "CC BY 4.0",
+  "distribution": "https://data-geo.baobabtech.app/vnl",
+  "api": "https://data-geo.baobabtech.app/v1/vnl/polygon?year=2024",
+  "cells": [
+    {
+      "west": -94,
+      "south": 14,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -93,
+      "south": 14,
+      "mean_radiance": 0.33129970019994137,
+      "lit_share": 0.1312965375726384,
+      "valued_cells": 57600
+    },
+    {
+      "west": -92,
+      "south": 14,
+      "mean_radiance": 0.7405973613032428,
+      "lit_share": 0.39733674041437106,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 15,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 15,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 15,
+      "mean_radiance": 0.05011597741860888,
+      "lit_share": 0.023597342975659377,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 15,
+      "mean_radiance": 0.10060554671542148,
+      "lit_share": 0.08187810813004384,
+      "valued_cells": 57600
+    },
+    {
+      "west": -96,
+      "south": 15,
+      "mean_radiance": 0.006693205456372965,
+      "lit_share": 0.007397266604404041,
+      "valued_cells": 57600
+    },
+    {
+      "west": -95,
+      "south": 15,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -94,
+      "south": 15,
+      "mean_radiance": 0.06859319950034298,
+      "lit_share": 0.061120100323252824,
+      "valued_cells": 57600
+    },
+    {
+      "west": -93,
+      "south": 15,
+      "mean_radiance": 0.3154095648033101,
+      "lit_share": 0.2792572301283103,
+      "valued_cells": 57600
+    },
+    {
+      "west": -92,
+      "south": 15,
+      "mean_radiance": 0.4062440276317462,
+      "lit_share": 0.33970355511455286,
+      "valued_cells": 57600
+    },
+    {
+      "west": -91,
+      "south": 15,
+      "mean_radiance": 0.16603522450648694,
+      "lit_share": 0.14210592039235648,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 16,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 16,
+      "mean_radiance": 0.016010294775484785,
+      "lit_share": 0.009490970660320692,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 16,
+      "mean_radiance": 0.48287278678428874,
+      "lit_share": 0.13843421549101712,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 16,
+      "mean_radiance": 0.1515490792549653,
+      "lit_share": 0.14479613557593604,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 16,
+      "mean_radiance": 0.11876912544173614,
+      "lit_share": 0.14509110692619193,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 16,
+      "mean_radiance": 0.37787357359518414,
+      "lit_share": 0.237193128721081,
+      "valued_cells": 57600
+    },
+    {
+      "west": -96,
+      "south": 16,
+      "mean_radiance": 1.2579924067528514,
+      "lit_share": 0.15355494845765374,
+      "valued_cells": 57600
+    },
+    {
+      "west": -95,
+      "south": 16,
+      "mean_radiance": 0.10185286846246042,
+      "lit_share": 0.0818236334838597,
+      "valued_cells": 57600
+    },
+    {
+      "west": -94,
+      "south": 16,
+      "mean_radiance": 0.9420022923459108,
+      "lit_share": 0.2836431197179125,
+      "valued_cells": 57600
+    },
+    {
+      "west": -93,
+      "south": 16,
+      "mean_radiance": 0.9246131032892199,
+      "lit_share": 0.43437158829572814,
+      "valued_cells": 57600
+    },
+    {
+      "west": -92,
+      "south": 16,
+      "mean_radiance": 0.1664057522486478,
+      "lit_share": 0.15623902631944137,
+      "valued_cells": 57600
+    },
+    {
+      "west": -91,
+      "south": 16,
+      "mean_radiance": 0.06457032970162822,
+      "lit_share": 0.07640518815437236,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 17,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 17,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 17,
+      "mean_radiance": 0.1966268213421967,
+      "lit_share": 0.02355235625979665,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 17,
+      "mean_radiance": 0.09584554319976149,
+      "lit_share": 0.049996588668155525,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 17,
+      "mean_radiance": 0.07578612845517964,
+      "lit_share": 0.06764122221238077,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 17,
+      "mean_radiance": 0.2868647033415966,
+      "lit_share": 0.20781907812780387,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 17,
+      "mean_radiance": 0.27223705598303344,
+      "lit_share": 0.29557231579993315,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 17,
+      "mean_radiance": 0.29298650547988414,
+      "lit_share": 0.2509457158604032,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 17,
+      "mean_radiance": 0.54634807787642,
+      "lit_share": 0.18663968388998858,
+      "valued_cells": 57600
+    },
+    {
+      "west": -96,
+      "south": 17,
+      "mean_radiance": 0.198461432820658,
+      "lit_share": 0.15409864962601325,
+      "valued_cells": 57600
+    },
+    {
+      "west": -95,
+      "south": 17,
+      "mean_radiance": 1.8406646020600166,
+      "lit_share": 0.15933554197828168,
+      "valued_cells": 57600
+    },
+    {
+      "west": -94,
+      "south": 17,
+      "mean_radiance": 7.002522385504514,
+      "lit_share": 0.320547254412421,
+      "valued_cells": 57600
+    },
+    {
+      "west": -93,
+      "south": 17,
+      "mean_radiance": 1.3375881962412717,
+      "lit_share": 0.46371051491099535,
+      "valued_cells": 57600
+    },
+    {
+      "west": -92,
+      "south": 17,
+      "mean_radiance": 0.23135618746155756,
+      "lit_share": 0.19966604922106504,
+      "valued_cells": 57600
+    },
+    {
+      "west": -91,
+      "south": 17,
+      "mean_radiance": 0.102915248857936,
+      "lit_share": 0.032256194315115144,
+      "valued_cells": 57600
+    },
+    {
+      "west": -90,
+      "south": 17,
+      "mean_radiance": 0.05083485987526,
+      "lit_share": 0.031116638513262764,
+      "valued_cells": 57600
+    },
+    {
+      "west": -89,
+      "south": 17,
+      "mean_radiance": 0.1922617801347245,
+      "lit_share": 0.09532658192073751,
+      "valued_cells": 57600
+    },
+    {
+      "west": -88,
+      "south": 17,
+      "mean_radiance": 0.01558727402972372,
+      "lit_share": 0.007381757190782321,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 18,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 18,
+      "mean_radiance": 0.02030954148279869,
+      "lit_share": 0.01069990627730827,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 18,
+      "mean_radiance": 0.12673445607401057,
+      "lit_share": 0.07018932380101726,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 18,
+      "mean_radiance": 0.07063968714989362,
+      "lit_share": 0.05431078658243293,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 18,
+      "mean_radiance": 0.03207214660637391,
+      "lit_share": 0.04223757018147902,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 18,
+      "mean_radiance": 0.1954658233555029,
+      "lit_share": 0.17356018313835625,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 18,
+      "mean_radiance": 1.4716002159602992,
+      "lit_share": 0.4082386379667261,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 18,
+      "mean_radiance": 1.3883141856981038,
+      "lit_share": 0.40423319928199547,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 18,
+      "mean_radiance": 1.4473943679570507,
+      "lit_share": 0.4864650481387529,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 18,
+      "mean_radiance": 1.3787721205722259,
+      "lit_share": 0.4088819967742366,
+      "valued_cells": 57600
+    },
+    {
+      "west": -96,
+      "south": 18,
+      "mean_radiance": 0.33213978771677544,
+      "lit_share": 0.22045758825722264,
+      "valued_cells": 57600
+    },
+    {
+      "west": -95,
+      "south": 18,
+      "mean_radiance": 2.210964564669061,
+      "lit_share": 0.19257267911619452,
+      "valued_cells": 57600
+    },
+    {
+      "west": -94,
+      "south": 18,
+      "mean_radiance": 4.090130450658255,
+      "lit_share": 0.3635039102992263,
+      "valued_cells": 57600
+    },
+    {
+      "west": -93,
+      "south": 18,
+      "mean_radiance": 1.643194666891365,
+      "lit_share": 0.18518471723322752,
+      "valued_cells": 57600
+    },
+    {
+      "west": -92,
+      "south": 18,
+      "mean_radiance": 0.28761133762065805,
+      "lit_share": 0.0761081505646357,
+      "valued_cells": 57600
+    },
+    {
+      "west": -91,
+      "south": 18,
+      "mean_radiance": 0.13696202849950445,
+      "lit_share": 0.0936738877384819,
+      "valued_cells": 57600
+    },
+    {
+      "west": -90,
+      "south": 18,
+      "mean_radiance": 0.05390503014665377,
+      "lit_share": 0.05514668665280957,
+      "valued_cells": 57600
+    },
+    {
+      "west": -89,
+      "south": 18,
+      "mean_radiance": 0.3535856033196007,
+      "lit_share": 0.1312594773124084,
+      "valued_cells": 57600
+    },
+    {
+      "west": -88,
+      "south": 18,
+      "mean_radiance": 0.009569198766495243,
+      "lit_share": 0.006873765716624169,
+      "valued_cells": 57600
+    },
+    {
+      "west": -87,
+      "south": 18,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 19,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 19,
+      "mean_radiance": 0.017096702134419692,
+      "lit_share": 0.016758787706894186,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 19,
+      "mean_radiance": 0.582485103525456,
+      "lit_share": 0.1597359748977561,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 19,
+      "mean_radiance": 0.6322697423537097,
+      "lit_share": 0.2695891032342307,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 19,
+      "mean_radiance": 0.6166285066403536,
+      "lit_share": 0.28344453865005664,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 19,
+      "mean_radiance": 0.9657749507591008,
+      "lit_share": 0.35952218962076177,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 19,
+      "mean_radiance": 0.6493628152835277,
+      "lit_share": 0.4097656860148449,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 19,
+      "mean_radiance": 12.283366234175304,
+      "lit_share": 0.8028068788121371,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 19,
+      "mean_radiance": 6.44473090163753,
+      "lit_share": 0.7016473030044147,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 19,
+      "mean_radiance": 1.0841780830621408,
+      "lit_share": 0.5823977933411817,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 19,
+      "mean_radiance": 1.3876956670317444,
+      "lit_share": 0.3605069876831545,
+      "valued_cells": 57600
+    },
+    {
+      "west": -96,
+      "south": 19,
+      "mean_radiance": 0.008977681479344508,
+      "lit_share": 0.004212894422125289,
+      "valued_cells": 57600
+    },
+    {
+      "west": -95,
+      "south": 19,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -94,
+      "south": 19,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -93,
+      "south": 19,
+      "mean_radiance": 5.504212758945651,
+      "lit_share": 0.15730460746672803,
+      "valued_cells": 57600
+    },
+    {
+      "west": -92,
+      "south": 19,
+      "mean_radiance": 0.21657487883278234,
+      "lit_share": 0.03238196239039869,
+      "valued_cells": 57600
+    },
+    {
+      "west": -91,
+      "south": 19,
+      "mean_radiance": 0.40810816202592476,
+      "lit_share": 0.11472441538226671,
+      "valued_cells": 57600
+    },
+    {
+      "west": -90,
+      "south": 19,
+      "mean_radiance": 0.042146070072611404,
+      "lit_share": 0.03922760972955803,
+      "valued_cells": 57600
+    },
+    {
+      "west": -89,
+      "south": 19,
+      "mean_radiance": 0.11954836237766799,
+      "lit_share": 0.09063570920847341,
+      "valued_cells": 57600
+    },
+    {
+      "west": -88,
+      "south": 19,
+      "mean_radiance": 0.005663629765858815,
+      "lit_share": 0.005407905568719117,
+      "valued_cells": 57600
+    },
+    {
+      "west": -87,
+      "south": 19,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 20,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 20,
+      "mean_radiance": 0.3901132526319657,
+      "lit_share": 0.09014007892326369,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 20,
+      "mean_radiance": 0.14246402806838196,
+      "lit_share": 0.12171077247228448,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 20,
+      "mean_radiance": 4.262033595757475,
+      "lit_share": 0.5075488806336476,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 20,
+      "mean_radiance": 1.0459126296534031,
+      "lit_share": 0.5041952670658336,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 20,
+      "mean_radiance": 2.5150167918745763,
+      "lit_share": 0.6725918883308465,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 20,
+      "mean_radiance": 4.008735307056695,
+      "lit_share": 0.7012281837426876,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 20,
+      "mean_radiance": 1.8671306832531538,
+      "lit_share": 0.574411058629985,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 20,
+      "mean_radiance": 1.3268320087905472,
+      "lit_share": 0.457389455024435,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 20,
+      "mean_radiance": 0.9148107634941127,
+      "lit_share": 0.39475953607084424,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 20,
+      "mean_radiance": 0.05134590432724874,
+      "lit_share": 0.042436483114357104,
+      "valued_cells": 57600
+    },
+    {
+      "west": -96,
+      "south": 20,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -92,
+      "south": 20,
+      "mean_radiance": 0.0003853607816369217,
+      "lit_share": 0.0005045748843709128,
+      "valued_cells": 57600
+    },
+    {
+      "west": -91,
+      "south": 20,
+      "mean_radiance": 0.138179579460195,
+      "lit_share": 0.06423093877472213,
+      "valued_cells": 57600
+    },
+    {
+      "west": -90,
+      "south": 20,
+      "mean_radiance": 1.1805446241186932,
+      "lit_share": 0.25910188421342395,
+      "valued_cells": 57600
+    },
+    {
+      "west": -89,
+      "south": 20,
+      "mean_radiance": 0.20073626668556158,
+      "lit_share": 0.1337311643101527,
+      "valued_cells": 57600
+    },
+    {
+      "west": -88,
+      "south": 20,
+      "mean_radiance": 0.6023897444038311,
+      "lit_share": 0.1401472555465634,
+      "valued_cells": 57600
+    },
+    {
+      "west": -87,
+      "south": 20,
+      "mean_radiance": 0.1920470200634571,
+      "lit_share": 0.0456773182668429,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 21,
+      "mean_radiance": 0.0037058866863685126,
+      "lit_share": 0.002428460477174178,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 21,
+      "mean_radiance": 0.14643711741493784,
+      "lit_share": 0.10597551659555655,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 21,
+      "mean_radiance": 0.3452118738803899,
+      "lit_share": 0.13353995629065962,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 21,
+      "mean_radiance": 0.13088854393964433,
+      "lit_share": 0.12457261231073175,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 21,
+      "mean_radiance": 1.8640567871062192,
+      "lit_share": 0.4422382883636697,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 21,
+      "mean_radiance": 2.287679066386494,
+      "lit_share": 0.39306871425811035,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 21,
+      "mean_radiance": 0.8551867262859145,
+      "lit_share": 0.39733278210225864,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 21,
+      "mean_radiance": 0.2626558219176671,
+      "lit_share": 0.20948652213500438,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 21,
+      "mean_radiance": 0.3723926561212427,
+      "lit_share": 0.30746525324909063,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 21,
+      "mean_radiance": 0.11750878156574099,
+      "lit_share": 0.09150428128107084,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 21,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -91,
+      "south": 21,
+      "mean_radiance": 0.003073654580172395,
+      "lit_share": 0.0015835304773085786,
+      "valued_cells": 57600
+    },
+    {
+      "west": -90,
+      "south": 21,
+      "mean_radiance": 0.7414729069378065,
+      "lit_share": 0.13906560282106706,
+      "valued_cells": 57600
+    },
+    {
+      "west": -89,
+      "south": 21,
+      "mean_radiance": 0.07933002691542437,
+      "lit_share": 0.043348000206947054,
+      "valued_cells": 57600
+    },
+    {
+      "west": -88,
+      "south": 21,
+      "mean_radiance": 0.039933682354228964,
+      "lit_share": 0.038769573231893006,
+      "valued_cells": 57600
+    },
+    {
+      "west": -87,
+      "south": 21,
+      "mean_radiance": 0.7738250951104035,
+      "lit_share": 0.06858700039722188,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 22,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 22,
+      "mean_radiance": 0.008987816199528612,
+      "lit_share": 0.006922865500955789,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 22,
+      "mean_radiance": 0.160014257788328,
+      "lit_share": 0.10697155480737583,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 22,
+      "mean_radiance": 0.02139839208202981,
+      "lit_share": 0.03234584377427981,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 22,
+      "mean_radiance": 0.1345759592955227,
+      "lit_share": 0.1375542538149434,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 22,
+      "mean_radiance": 1.0438069446406446,
+      "lit_share": 0.34768888779427737,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 22,
+      "mean_radiance": 0.6147361528720182,
+      "lit_share": 0.2892838262194206,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 22,
+      "mean_radiance": 1.4329475813153132,
+      "lit_share": 0.23936434516549512,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 22,
+      "mean_radiance": 0.13673670002313748,
+      "lit_share": 0.11427869440102884,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 22,
+      "mean_radiance": 0.2599645109530479,
+      "lit_share": 0.15341882076851762,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 22,
+      "mean_radiance": 1.5495034459585029,
+      "lit_share": 0.11005851475555903,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 22,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 23,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 23,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -111,
+      "south": 23,
+      "mean_radiance": 0.037438473113760466,
+      "lit_share": 0.029363989217925414,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 23,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 23,
+      "mean_radiance": 0.00045275340590140956,
+      "lit_share": 0.0004669819510540167,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 23,
+      "mean_radiance": 0.7268704109982296,
+      "lit_share": 0.15238642389374976,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 23,
+      "mean_radiance": 0.06403771389083807,
+      "lit_share": 0.05969504389257338,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 23,
+      "mean_radiance": 0.19553696398828466,
+      "lit_share": 0.07423334505792976,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 23,
+      "mean_radiance": 0.2950839275105993,
+      "lit_share": 0.1703578686636364,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 23,
+      "mean_radiance": 0.32985701797058287,
+      "lit_share": 0.14961823246094885,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 23,
+      "mean_radiance": 0.049078926115442977,
+      "lit_share": 0.047846687547008854,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 23,
+      "mean_radiance": 0.26687236346425064,
+      "lit_share": 0.17367878904535464,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 23,
+      "mean_radiance": 0.31288989505176606,
+      "lit_share": 0.10972397617534772,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 23,
+      "mean_radiance": 0.04348063406483939,
+      "lit_share": 0.04713452503474274,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 23,
+      "mean_radiance": 0.010245468773460477,
+      "lit_share": 0.011880970173819033,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 24,
+      "mean_radiance": 0.008260864104450599,
+      "lit_share": 0.004001019042223376,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 24,
+      "mean_radiance": 0.00520251970471296,
+      "lit_share": 0.006048040981201495,
+      "valued_cells": 57600
+    },
+    {
+      "west": -111,
+      "south": 24,
+      "mean_radiance": 0.4115456142351477,
+      "lit_share": 0.04669418683299172,
+      "valued_cells": 57600
+    },
+    {
+      "west": -110,
+      "south": 24,
+      "mean_radiance": 0.004814500671724392,
+      "lit_share": 0.003066121975724927,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 24,
+      "mean_radiance": 0.0015330968063295505,
+      "lit_share": 0.0018017720528370855,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 24,
+      "mean_radiance": 1.1143538114459428,
+      "lit_share": 0.2762871193968675,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 24,
+      "mean_radiance": 0.06295117527094843,
+      "lit_share": 0.06584324528891712,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 24,
+      "mean_radiance": 0.047564723259259895,
+      "lit_share": 0.04484106456311137,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 24,
+      "mean_radiance": 0.5686263552871912,
+      "lit_share": 0.14374844809388246,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 24,
+      "mean_radiance": 0.11317127735255257,
+      "lit_share": 0.08511043630982755,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 24,
+      "mean_radiance": 0.0424698287943138,
+      "lit_share": 0.048711699139893115,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 24,
+      "mean_radiance": 0.13260899283872743,
+      "lit_share": 0.07445311452243802,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 24,
+      "mean_radiance": 0.09100417749130461,
+      "lit_share": 0.10166182954792902,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 24,
+      "mean_radiance": 0.14843311377793675,
+      "lit_share": 0.10548069724363054,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 24,
+      "mean_radiance": 0.07588870606293115,
+      "lit_share": 0.05001402786781396,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 24,
+      "mean_radiance": 0.004331796503160626,
+      "lit_share": 0.0055740423020250235,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 24,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -114,
+      "south": 25,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 25,
+      "mean_radiance": 0.004439886827829732,
+      "lit_share": 0.0030224013881307537,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 25,
+      "mean_radiance": 0.0978315773977247,
+      "lit_share": 0.042792587519376715,
+      "valued_cells": 57600
+    },
+    {
+      "west": -111,
+      "south": 25,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -110,
+      "south": 25,
+      "mean_radiance": 0.20039945183087388,
+      "lit_share": 0.054430208888387836,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 25,
+      "mean_radiance": 0.7064122953810377,
+      "lit_share": 0.27373804547527747,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 25,
+      "mean_radiance": 0.13635346711003207,
+      "lit_share": 0.13727908728960772,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 25,
+      "mean_radiance": 0.024813735974961084,
+      "lit_share": 0.03116978881605323,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 25,
+      "mean_radiance": 0.09002999681411605,
+      "lit_share": 0.07555598119649441,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 25,
+      "mean_radiance": 0.04538910385133567,
+      "lit_share": 0.045041554041483835,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 25,
+      "mean_radiance": 2.2425112589873546,
+      "lit_share": 0.33697846734433295,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 25,
+      "mean_radiance": 0.1497964505677768,
+      "lit_share": 0.059985282861022574,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 25,
+      "mean_radiance": 0.3548456516010546,
+      "lit_share": 0.11137241777702746,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 25,
+      "mean_radiance": 6.218738243025828,
+      "lit_share": 0.4515132201539352,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 25,
+      "mean_radiance": 0.6093283853804707,
+      "lit_share": 0.19463963148547858,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 25,
+      "mean_radiance": 0.2416678107482972,
+      "lit_share": 0.08418436444293101,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 25,
+      "mean_radiance": 1.1813931181843196,
+      "lit_share": 0.15964016414496005,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 25,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -116,
+      "south": 26,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -115,
+      "south": 26,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -114,
+      "south": 26,
+      "mean_radiance": 0.0038218341965297943,
+      "lit_share": 0.0032208660503197767,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 26,
+      "mean_radiance": 0.0022685658657658737,
+      "lit_share": 0.003303109412866488,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 26,
+      "mean_radiance": 0.023672777759241984,
+      "lit_share": 0.008516168338318203,
+      "valued_cells": 57600
+    },
+    {
+      "west": -111,
+      "south": 26,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -110,
+      "south": 26,
+      "mean_radiance": 0.1577777719384677,
+      "lit_share": 0.11022168113618613,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 26,
+      "mean_radiance": 0.11030145448921776,
+      "lit_share": 0.10472237055802591,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 26,
+      "mean_radiance": 0.02930350480507187,
+      "lit_share": 0.02264933411776703,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 26,
+      "mean_radiance": 0.03271958879679352,
+      "lit_share": 0.03278580667168809,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 26,
+      "mean_radiance": 0.18082894282895376,
+      "lit_share": 0.07495552203733248,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 26,
+      "mean_radiance": 0.024011154156625303,
+      "lit_share": 0.021793385370480586,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 26,
+      "mean_radiance": 0.023656032895295463,
+      "lit_share": 0.01862170672686318,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 26,
+      "mean_radiance": 0.021263378001888978,
+      "lit_share": 0.010784500661469071,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 26,
+      "mean_radiance": 0.4375356803095939,
+      "lit_share": 0.06618762405441826,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 26,
+      "mean_radiance": 0.12158930913053491,
+      "lit_share": 0.06667292853522211,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 26,
+      "mean_radiance": 0.18458784778746434,
+      "lit_share": 0.08931339794390968,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 26,
+      "mean_radiance": 3.271249908658745,
+      "lit_share": 0.3324258941779602,
+      "valued_cells": 57600
+    },
+    {
+      "west": -98,
+      "south": 26,
+      "mean_radiance": 1.116580774727153,
+      "lit_share": 0.23175259718459743,
+      "valued_cells": 57600
+    },
+    {
+      "west": -97,
+      "south": 26,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -116,
+      "south": 27,
+      "mean_radiance": 0.00010098079230368173,
+      "lit_share": 0.0002076788418239723,
+      "valued_cells": 57600
+    },
+    {
+      "west": -115,
+      "south": 27,
+      "mean_radiance": 0.025308050548038495,
+      "lit_share": 0.010105387745348053,
+      "valued_cells": 57600
+    },
+    {
+      "west": -114,
+      "south": 27,
+      "mean_radiance": 0.022309377717665554,
+      "lit_share": 0.015623429072559945,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 27,
+      "mean_radiance": 0.03537492349221008,
+      "lit_share": 0.020469931204480176,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 27,
+      "mean_radiance": 0.026915837776098663,
+      "lit_share": 0.006535045420684333,
+      "valued_cells": 57600
+    },
+    {
+      "west": -111,
+      "south": 27,
+      "mean_radiance": 0.362987436990952,
+      "lit_share": 0.10873722425922697,
+      "valued_cells": 57600
+    },
+    {
+      "west": -110,
+      "south": 27,
+      "mean_radiance": 0.7114098636623355,
+      "lit_share": 0.1810296371278765,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 27,
+      "mean_radiance": 0.050326396035152036,
+      "lit_share": 0.044938059026298806,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 27,
+      "mean_radiance": 0.04112861183131006,
+      "lit_share": 0.03990429683417869,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 27,
+      "mean_radiance": 0.033618290977220855,
+      "lit_share": 0.035161790966575894,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 27,
+      "mean_radiance": 0.12369098377511112,
+      "lit_share": 0.06955395978725382,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 27,
+      "mean_radiance": 0.08067366749824233,
+      "lit_share": 0.038431730658389944,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 27,
+      "mean_radiance": 0.023638365264709565,
+      "lit_share": 0.00912562366900334,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 27,
+      "mean_radiance": 0.0071169175428534345,
+      "lit_share": 0.0063203785013328725,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 27,
+      "mean_radiance": 0.2964247471570823,
+      "lit_share": 0.10117637413281523,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 27,
+      "mean_radiance": 0.04292120880048434,
+      "lit_share": 0.02054277875117903,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 27,
+      "mean_radiance": 2.051451369683201,
+      "lit_share": 0.1995810520729598,
+      "valued_cells": 57600
+    },
+    {
+      "west": -99,
+      "south": 27,
+      "mean_radiance": 0.2578402926487526,
+      "lit_share": 0.13338841169671356,
+      "valued_cells": 57600
+    },
+    {
+      "west": -116,
+      "south": 28,
+      "mean_radiance": 0.0071484003824497785,
+      "lit_share": 0.003678352415633139,
+      "valued_cells": 57600
+    },
+    {
+      "west": -115,
+      "south": 28,
+      "mean_radiance": 0.0021463983516785785,
+      "lit_share": 0.0033165062971305917,
+      "valued_cells": 57600
+    },
+    {
+      "west": -114,
+      "south": 28,
+      "mean_radiance": 0.003840719201662353,
+      "lit_share": 0.003323896536935075,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 28,
+      "mean_radiance": 0.006512773761037566,
+      "lit_share": 0.0016608862837811822,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 28,
+      "mean_radiance": 0.1430139865697733,
+      "lit_share": 0.11516988601017306,
+      "valued_cells": 57600
+    },
+    {
+      "west": -111,
+      "south": 28,
+      "mean_radiance": 0.11086659019103125,
+      "lit_share": 0.06014769193335874,
+      "valued_cells": 57600
+    },
+    {
+      "west": -110,
+      "south": 28,
+      "mean_radiance": 0.01950973711980569,
+      "lit_share": 0.0240304738575186,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 28,
+      "mean_radiance": 0.06731322908997416,
+      "lit_share": 0.03942584413778184,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 28,
+      "mean_radiance": 0.12025747377844478,
+      "lit_share": 0.10927896767796472,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 28,
+      "mean_radiance": 1.8043344208878975,
+      "lit_share": 0.24812379821695238,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 28,
+      "mean_radiance": 0.6964326617795582,
+      "lit_share": 0.15709624318855128,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 28,
+      "mean_radiance": 0.012351374414390865,
+      "lit_share": 0.01628857549644901,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 28,
+      "mean_radiance": 0.004098641449753096,
+      "lit_share": 0.0031642785163828865,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 28,
+      "mean_radiance": 0.005883297350135015,
+      "lit_share": 0.0034065288783005476,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 28,
+      "mean_radiance": 0.00534685226291614,
+      "lit_share": 0.004941594182954067,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 28,
+      "mean_radiance": 0.8664892545809776,
+      "lit_share": 0.17646749193728553,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 28,
+      "mean_radiance": 1.1632190908362265,
+      "lit_share": 0.39619690978355676,
+      "valued_cells": 57600
+    },
+    {
+      "west": -117,
+      "south": 29,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -116,
+      "south": 29,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -115,
+      "south": 29,
+      "mean_radiance": 0.0009429622008223327,
+      "lit_share": 0.0013708038159295115,
+      "valued_cells": 57600
+    },
+    {
+      "west": -114,
+      "south": 29,
+      "mean_radiance": 0.00011739137896069165,
+      "lit_share": 0.00024423686384106004,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 29,
+      "mean_radiance": 0.017871987736501373,
+      "lit_share": 0.008437415894171553,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 29,
+      "mean_radiance": 0.3661787085659545,
+      "lit_share": 0.040104379068026615,
+      "valued_cells": 57600
+    },
+    {
+      "west": -111,
+      "south": 29,
+      "mean_radiance": 0.9578030943873301,
+      "lit_share": 0.11614679297536125,
+      "valued_cells": 57600
+    },
+    {
+      "west": -110,
+      "south": 29,
+      "mean_radiance": 0.03188031088518715,
+      "lit_share": 0.020974204486089536,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 29,
+      "mean_radiance": 0.026054615251666493,
+      "lit_share": 0.019135769186636564,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 29,
+      "mean_radiance": 0.09319061667496807,
+      "lit_share": 0.07495078092662963,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 29,
+      "mean_radiance": 0.04994062081652866,
+      "lit_share": 0.05450851078476557,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 29,
+      "mean_radiance": 0.00751248518646153,
+      "lit_share": 0.0081439562697469,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 29,
+      "mean_radiance": 0.08344683361390046,
+      "lit_share": 0.028934179187150022,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 29,
+      "mean_radiance": 0.006758131200553581,
+      "lit_share": 0.006182795974235647,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 29,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 29,
+      "mean_radiance": 0.044101030539065104,
+      "lit_share": 0.02157281494527757,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 29,
+      "mean_radiance": 0.39009670699053334,
+      "lit_share": 0.08564812378452555,
+      "valued_cells": 57600
+    },
+    {
+      "west": -100,
+      "south": 29,
+      "mean_radiance": 0.20207496942881872,
+      "lit_share": 0.11340704018846037,
+      "valued_cells": 57600
+    },
+    {
+      "west": -118,
+      "south": 30,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -117,
+      "south": 30,
+      "mean_radiance": 0.029802046280010774,
+      "lit_share": 0.015225554404884309,
+      "valued_cells": 57600
+    },
+    {
+      "west": -116,
+      "south": 30,
+      "mean_radiance": 0.09111557450265698,
+      "lit_share": 0.03459617436577077,
+      "valued_cells": 57600
+    },
+    {
+      "west": -115,
+      "south": 30,
+      "mean_radiance": 0.007750566112136586,
+      "lit_share": 0.006882620147382828,
+      "valued_cells": 57600
+    },
+    {
+      "west": -114,
+      "south": 30,
+      "mean_radiance": 0.0030459249774094873,
+      "lit_share": 0.003148520070798153,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 30,
+      "mean_radiance": 0.1862839979210336,
+      "lit_share": 0.07291226826060623,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 30,
+      "mean_radiance": 0.08715011636671827,
+      "lit_share": 0.0518471048537882,
+      "valued_cells": 57600
+    },
+    {
+      "west": -111,
+      "south": 30,
+      "mean_radiance": 0.20590738226201202,
+      "lit_share": 0.06535018480680685,
+      "valued_cells": 57600
+    },
+    {
+      "west": -110,
+      "south": 30,
+      "mean_radiance": 0.09116016597898018,
+      "lit_share": 0.038957823939389694,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 30,
+      "mean_radiance": 0.03184616384633327,
+      "lit_share": 0.030951161593899247,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 30,
+      "mean_radiance": 0.10251867514271079,
+      "lit_share": 0.04916656639247035,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 30,
+      "mean_radiance": 0.06005553453478719,
+      "lit_share": 0.04516371031898908,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 30,
+      "mean_radiance": 0.0015244831793921807,
+      "lit_share": 0.002480782729609353,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 30,
+      "mean_radiance": 0.006791256076243532,
+      "lit_share": 0.00608187642725593,
+      "valued_cells": 57600
+    },
+    {
+      "west": -104,
+      "south": 30,
+      "mean_radiance": 0.04026004083889515,
+      "lit_share": 0.027207627629402414,
+      "valued_cells": 57600
+    },
+    {
+      "west": -103,
+      "south": 30,
+      "mean_radiance": 0.10995974147868386,
+      "lit_share": 0.04374345306551548,
+      "valued_cells": 57600
+    },
+    {
+      "west": -102,
+      "south": 30,
+      "mean_radiance": 0.07032421743255712,
+      "lit_share": 0.039259910352177636,
+      "valued_cells": 57600
+    },
+    {
+      "west": -101,
+      "south": 30,
+      "mean_radiance": 0.03580204886671955,
+      "lit_share": 0.02465661165580584,
+      "valued_cells": 57600
+    },
+    {
+      "west": -118,
+      "south": 31,
+      "mean_radiance": 0,
+      "lit_share": 0,
+      "valued_cells": 57600
+    },
+    {
+      "west": -117,
+      "south": 31,
+      "mean_radiance": 0.4364408926534148,
+      "lit_share": 0.08477840239860528,
+      "valued_cells": 57600
+    },
+    {
+      "west": -116,
+      "south": 31,
+      "mean_radiance": 0.013453234500625853,
+      "lit_share": 0.011850872278245186,
+      "valued_cells": 57600
+    },
+    {
+      "west": -115,
+      "south": 31,
+      "mean_radiance": 0.06459530069049693,
+      "lit_share": 0.018290151608027445,
+      "valued_cells": 57600
+    },
+    {
+      "west": -114,
+      "south": 31,
+      "mean_radiance": 0.1663937237108025,
+      "lit_share": 0.03198160423112077,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 31,
+      "mean_radiance": 0.08500137583306439,
+      "lit_share": 0.03322762847341172,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 31,
+      "mean_radiance": 0.08267444996532454,
+      "lit_share": 0.05324241725528598,
+      "valued_cells": 57600
+    },
+    {
+      "west": -111,
+      "south": 31,
+      "mean_radiance": 0.6793163030347834,
+      "lit_share": 0.16071411421851312,
+      "valued_cells": 57600
+    },
+    {
+      "west": -110,
+      "south": 31,
+      "mean_radiance": 0.24180704995119276,
+      "lit_share": 0.0593093105949488,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 31,
+      "mean_radiance": 0.014244360052902357,
+      "lit_share": 0.014759851000037646,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 31,
+      "mean_radiance": 0.05410374228072386,
+      "lit_share": 0.02461500680543959,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 31,
+      "mean_radiance": 5.551769159396822,
+      "lit_share": 0.2813031697118969,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 31,
+      "mean_radiance": 0.045770237516590526,
+      "lit_share": 0.038297860380521326,
+      "valued_cells": 57600
+    },
+    {
+      "west": -105,
+      "south": 31,
+      "mean_radiance": 0.4908017692468806,
+      "lit_share": 0.11569065545435457,
+      "valued_cells": 57600
+    },
+    {
+      "west": -118,
+      "south": 32,
+      "mean_radiance": 2.4083332663416517,
+      "lit_share": 0.14476821021345873,
+      "valued_cells": 57600
+    },
+    {
+      "west": -117,
+      "south": 32,
+      "mean_radiance": 2.09849069589156,
+      "lit_share": 0.2770004802455432,
+      "valued_cells": 57600
+    },
+    {
+      "west": -116,
+      "south": 32,
+      "mean_radiance": 2.410718950544792,
+      "lit_share": 0.29562292273565005,
+      "valued_cells": 57600
+    },
+    {
+      "west": -115,
+      "south": 32,
+      "mean_radiance": 1.395491697065266,
+      "lit_share": 0.22871036994365557,
+      "valued_cells": 57600
+    },
+    {
+      "west": -114,
+      "south": 32,
+      "mean_radiance": 0.022917986842914236,
+      "lit_share": 0.023398808550475804,
+      "valued_cells": 57600
+    },
+    {
+      "west": -113,
+      "south": 32,
+      "mean_radiance": 0.09103853456899107,
+      "lit_share": 0.0548605083101551,
+      "valued_cells": 57600
+    },
+    {
+      "west": -112,
+      "south": 32,
+      "mean_radiance": 0.8048110166716987,
+      "lit_share": 0.2310064846882261,
+      "valued_cells": 57600
+    },
+    {
+      "west": -109,
+      "south": 32,
+      "mean_radiance": 0.10875187865187343,
+      "lit_share": 0.04837198475790427,
+      "valued_cells": 57600
+    },
+    {
+      "west": -108,
+      "south": 32,
+      "mean_radiance": 0.1138720056598808,
+      "lit_share": 0.05959791276973337,
+      "valued_cells": 57600
+    },
+    {
+      "west": -107,
+      "south": 32,
+      "mean_radiance": 0.6203409797290365,
+      "lit_share": 0.1505553940480689,
+      "valued_cells": 57600
+    },
+    {
+      "west": -106,
+      "south": 32,
+      "mean_radiance": 0.10710301820460806,
+      "lit_share": 0.03238510081814878,
+      "valued_cells": 57600
+    },
+    {
+      "west": -118,
+      "south": 33,
+      "mean_radiance": 8.578588224744465,
+      "lit_share": 0.6019322094047058,
+      "valued_cells": 57600
+    },
+    {
+      "west": -117,
+      "south": 33,
+      "mean_radiance": 2.103580642951261,
+      "lit_share": 0.2936638608936482,
+      "valued_cells": 57600
+    },
+    {
+      "west": -116,
+      "south": 33,
+      "mean_radiance": 0.15461130377039917,
+      "lit_share": 0.08384997400754673,
+      "valued_cells": 57600
+    },
+    {
+      "west": -115,
+      "south": 33,
+      "mean_radiance": 0.16692885004885288,
+      "lit_share": 0.06870920660178703,
+      "valued_cells": 57600
+    }
+  ]
+}

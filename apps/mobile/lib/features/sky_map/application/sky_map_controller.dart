@@ -223,6 +223,15 @@ class SkyMapController extends Notifier<SkyMapState> {
     }
   }
 
+  Future<void> setObserverLocation(ObserverLocation location) async {
+    state = state.copyWith(
+      status: SkyMapStatus.ready,
+      location: location,
+      message: null,
+    );
+    await _calculate();
+  }
+
   Future<void> _calculate() async {
     final catalog = state.catalog;
     final location = state.location;

@@ -16,7 +16,7 @@ class CachedWeatherRepository implements WeatherRepository {
   CachedWeatherRepository(this._remote, this._store, {DateTime Function()? now})
     : _now = now ?? DateTime.now;
 
-  static const _cacheKey = 'weather.forecast.v1';
+  static const _cachePrefix = 'weather.forecast.v2.';
   final WeatherDataSource _remote;
   final KeyValueStore _store;
   final DateTime Function() _now;
@@ -37,7 +37,10 @@ class CachedWeatherRepository implements WeatherRepository {
     }
     try {
       final forecast = await _remote.fetch(location);
-      await _store.writeString(_cacheKey, jsonEncode(forecast.toJson()));
+      await _store.writeString(
+        _cacheKey(location.id),
+        jsonEncode(forecast.toJson()),
+      );
       return WeatherLoadResult(
         forecast: forecast,
         freshness: WeatherFreshness.live,
@@ -53,7 +56,8 @@ class CachedWeatherRepository implements WeatherRepository {
   }
 
   Future<WeatherForecast?> _readCache(String locationId) async {
-    final encoded = await _store.readString(_cacheKey);
+    final key = _cacheKey(locationId);
+    final encoded = await _store.readString(key);
     if (encoded == null) return null;
     try {
       final decoded = jsonDecode(encoded);
@@ -61,8 +65,11 @@ class CachedWeatherRepository implements WeatherRepository {
       final forecast = WeatherForecast.fromJson(decoded);
       return forecast.locationId == locationId ? forecast : null;
     } on FormatException {
-      await _store.remove(_cacheKey);
+      await _store.remove(key);
       return null;
     }
   }
+
+  String _cacheKey(String locationId) =>
+      '$_cachePrefix${base64Url.encode(utf8.encode(locationId))}';
 }

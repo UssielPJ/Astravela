@@ -47,3 +47,9 @@ Home `ObservationHour` may contain calculated Sun/Moon azimuth/elevation, lunar 
 `NotificationRecord` preserves stable/platform IDs, category, priority, title/body, event/source revision, scheduled/event UTC instants, expiration, captured IANA presentation zone, advance, provenance, schedule/read state, local/remote origin and a typed deep link. The local store is bounded to 200 records. A platform-scheduled record is not evidence of display or human receipt.
 
 `AlertPreferences` stores enabled supported categories, sound/vibration, optional quiet hours and explicit remote opt-in. Quiet hours are evaluated in the record's IANA zone. Unsupported categories are retained as unavailable product choices rather than silently generating DEMO alerts. `RemoteNotificationPayload` validates schema version, known enum values, bounded timestamps/expiry and allowlisted routes before conversion.
+
+# Phase 8 map and place model
+
+`LightGrid` identifies dataset year, original unit, source resolution, analysis-cell size, notice and immutable `LightCell` values. Each cell keeps WGS84 west/south bounds, area-weighted mean radiance, lit share and valued source-cell count. Lookup is half-open at east/north boundaries; outside coverage returns null, never zero. `LightLevel` is a relative display category only and is not Bortle.
+
+`MapPoint` is a virtual WGS84 coordinate with pure great-circle distance. `SavedObservationPlace` has a stable coordinate-derived ID, user name/note, creation time, optional elevation and optional confirmed IANA timezone. Places remain in local preferences. `PlaceConditions` retains forecast/freshness, while `PlaceAstronomy` retains twilight, lunar rise/set/illumination and planet-above-horizon count. Historical radiance, forecast weather and calculated astronomy remain separate.

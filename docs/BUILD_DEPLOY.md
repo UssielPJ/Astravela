@@ -34,3 +34,7 @@ The mobile build includes optional Firebase Core/Messaging adapters but has no `
 ## Cost controls
 
 Current local demo cost is zero. Before production: model reads/writes/function invocations/egress/provider calls; cache reusable ingestion; set budget alerts (not a hard cap); approve commercial weather/map tiles; and load-test rules/queries in emulators.
+
+## Phase 8 map assets
+
+The build packages MapLibre native libraries and `assets/maps`. Regenerate the bounded assets intentionally from the repository root with `dart run tool/import_phase8_map_assets.dart`. The importer makes 300 paced polygon requests and must not become a runtime service or unbounded global scrape. Verify terms, source year, sizes and SHA-256 values in `docs/DATA_SOURCES.md`. Do not add public OSM tile downloads, a global VNL GeoTIFF, APKs or private saved-place storage to Git.

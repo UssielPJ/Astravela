@@ -4,15 +4,22 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/app_settings.dart';
 import '../../../design_system/app_theme.dart';
+import '../../location/domain/observer_location.dart';
 import '../../orientation/application/orientation_controller.dart';
 import '../../orientation/domain/orientation_models.dart';
 import '../application/sky_map_controller.dart';
 import '../domain/sky_projection.dart';
 
 class SkyMapScreen extends ConsumerStatefulWidget {
-  const SkyMapScreen({this.initialObjectId, this.initialUtc, super.key});
+  const SkyMapScreen({
+    this.initialObjectId,
+    this.initialUtc,
+    this.initialObserver,
+    super.key,
+  });
   final String? initialObjectId;
   final DateTime? initialUtc;
+  final ObserverLocation? initialObserver;
   @override
   ConsumerState<SkyMapScreen> createState() => _SkyMapScreenState();
 }
@@ -72,6 +79,9 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen>
     if (!_deepLinkApplied && state.status == SkyMapStatus.ready) {
       _deepLinkApplied = true;
       WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (widget.initialObserver case final observer?) {
+          await controller.setObserverLocation(observer);
+        }
         if (widget.initialUtc != null) {
           await controller.setTime(widget.initialUtc!);
         }
@@ -164,13 +174,14 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen>
               children: [
                 _tool(Icons.layers_outlined, 'Capas', () => _layers(state)),
                 _tool(Icons.schedule, 'Tiempo', () => _time(state)),
-                _tool(
-                  _physicalTracking ? Icons.sensors : Icons.sensors_off,
-                  _physicalTracking
-                      ? 'Desactivar orientación física'
-                      : 'Orientar con el dispositivo',
-                  () => _setPhysicalTracking(!_physicalTracking, state),
-                ),
+                if (widget.initialObserver == null)
+                  _tool(
+                    _physicalTracking ? Icons.sensors : Icons.sensors_off,
+                    _physicalTracking
+                        ? 'Desactivar orientación física'
+                        : 'Orientar con el dispositivo',
+                    () => _setPhysicalTracking(!_physicalTracking, state),
+                  ),
                 _tool(
                   Icons.center_focus_strong,
                   'Restablecer',
@@ -232,7 +243,7 @@ class _SkyMapScreenState extends ConsumerState<SkyMapScreen>
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
-                '${state.atUtc.toIso8601String().substring(0, 16).replaceFirst('T', ' ')} UTC · ${state.isPlaying ? 'SIMULACIÓN' : 'PAUSA'} · FOV ${state.camera.fieldOfViewDegrees.round()}°',
+                '${state.atUtc.toIso8601String().substring(0, 16).replaceFirst('T', ' ')} UTC · ${widget.initialObserver == null ? '' : 'PLANIFICACIÓN VIRTUAL · '}${state.isPlaying ? 'SIMULACIÓN' : 'PAUSA'} · FOV ${state.camera.fieldOfViewDegrees.round()}°',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],

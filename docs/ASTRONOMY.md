@@ -82,3 +82,9 @@ Astronomical azimuth remains clockwise from true north. Android rotation matrice
 Android `GeomagneticField` supplies declination for observer latitude, longitude, elevation and date. Its positive value means magnetic north lies east of true north, so Astravela applies `true azimuth = magnetic azimuth + declination` exactly once. If declination cannot be obtained, the UI labels the result magnetic and does not claim true north. The model bundled by an Android device can age or vary by OS release; this layer is recreational guidance, not a telescope-pointing solution.
 
 Unit-vector spherical interpolation avoids arithmetic averaging at `359°→0°`. Android sensor accuracy is mapped to available/limited/possible-interference states without inventing angular uncertainty; samples older than two seconds are stale. Alignment uses great-circle separation with a 5° display threshold only when Android reports available quality. Near elevation 80° the UI stops giving left/right as a stable instruction. A conservative 15° solar exclusion suppresses guidance to the Sun and nearby targets; it is an interface safety guard, not an eye-safety certification.
+
+# Phase 8 geographic planning boundary
+
+A map-selected locality with confirmed IANA timezone can explicitly request sunrise/sunset, twilight/darkness intervals, lunar rise/set and illumination, current planetary geometry and a virtual Cielo scene. These retain the existing Meeus/VSOP87 limitations. A coordinate without confirmed timezone does not receive civil-day astronomy. The virtual observer never changes the physical compass location; Cielo hides sensor orientation for virtual map planning.
+
+EOG VNL radiance is annual upward-looking satellite emission, not atmospheric sky brightness at the observer. It is not converted to Bortle, SQM or mag/arcsec² and does not enter the DEMO AstroScore. Weather forecast, lunar geometry and historical radiance are displayed independently.

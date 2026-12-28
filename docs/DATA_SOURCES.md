@@ -15,7 +15,8 @@ Open-Meteo is called only after the user explicitly selects a locality. Other pr
 | [Open-Meteo Forecast](https://open-meteo.com/en/docs) | 48 hourly temperature, humidity, total/low/mid/high clouds, wind, precipitation, visibility and dew point | 90-minute persistent cache; refresh on expiry/explicit action; stale offline fallback | Free endpoint is for non-commercial use with no uptime SLA. Open-Meteo and underlying datasets require attribution. Commercial plan/topology remains pending. Some fields are model-derived, not observations. |
 | [HEASARC BSC5P / V/50](https://heasarc.gsfc.nasa.gov/W3Browse/catalog/bsc5p.html) | Reproducible 518-star Johnson-V bright subset | Versioned offline asset; regenerate intentionally | Query `V <= 4.0`; credit Hoffleit & Warren (1991) and NASA/GSFC HEASARC. Nullable catalog data preserved. BSC5P age and preliminary status are explicit. |
 | [IAU Catalog of Star Names](https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt) | HR-to-common-name join when available | Bundled importer snapshot | 243 of 518 stars receive a name. IAU-produced list declares CC BY; the importer records the upstream snapshot, and Astravela does not claim current completeness. |
-| VIIRS/NASA/NOAA | Dated night-light layer | Historical tile/version cache | Resolution/licence/attribution and derived Bortle method pending; never call real-time. |
+| [EOG Annual VNL V2.2](https://eogdata.mines.edu/products/vnl/) | Historical upward nighttime radiance | Bundled 2024 regional aggregate; intentional refresh only | Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines; CC BY 4.0. `average_masked`, 15″ EPSG:4326 source, nW/cm²/sr. Astravela bundles 300 area-weighted 1° cells for Mexico plus margin through the independent [data-geo distribution](https://data-geo.baobabtech.app/vnl). Not sky brightness, SQM or Bortle. |
+| [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) | Low-resolution local map context | Bundled 1:110m regional extract | Public domain; no roads, parcels, terrain, routing or access/safety claims. |
 
 The implemented Open-Meteo adapter uses an eight-second timeout, at most two attempts, short bounded backoff, schema/series-length validation, TTL, provenance and explicit cached/stale/unavailable results. A production backend cache is still recommended before scale; the current client cache prevents requests on rebuild and within its validity window.
 # Phase 4 source decisions
@@ -34,3 +35,15 @@ The implemented Open-Meteo adapter uses an eight-second timeout, at most two att
 # Phase 7 delivery providers
 
 `flutter_local_notifications` is the implemented delivery adapter for local Android reminders; it is transport infrastructure, not a scientific source. Event truth continues to come from the validated local phase/season providers. Firebase Cloud Messaging and Cloud Functions are optional future delivery infrastructure only: no project configuration, device registration, remote send or scheduled function is active. Before activation, re-check current Firebase quotas/pricing, Cloud Scheduler billing, FCM platform requirements, authentication/App Check and data-retention terms.
+
+# Phase 8 geospatial source record
+
+Annual VIIRS Nighttime Lights V2.2 `average_masked`, year 2024, is the selected product. EOG describes a global 75°N–65°S 15-arc-second (~500 m at the equator) EPSG:4326 grid in nW/cm²/sr. It combines annual cloud-free observations and applies background/outlier masking; zero can mean below the mask/detection, not guaranteed absence of artificial light. The checked-in layer is an area-weighted mean of valued source-cell centres inside each 1° square. Its displayed analysis resolution is ~111 km, not 500 m and not a point measurement.
+
+`tool/import_phase8_map_assets.dart` downloads Natural Earth from its official maintainer repository and queries only 300 bounded EOG-derived cells from data-geo, respecting 2,000 calls/hour, per-minute pacing and `Retry-After`. The distributor states its COG values match EOG and is explicitly independent/not endorsed. Runtime has no dependency on it.
+
+- `eog_vnl_2024_mexico_1deg.json`: 48,677 bytes; SHA-256 `7A07DC4E98B58C6F3F4558397A1A253E560BABDA21B5DDF20D960C8AF0049CB0`.
+- `natural_earth_countries_110m_region.geojson`: 90,416 bytes; SHA-256 `9EBA8EE53FE14CD2074F9B3FEAE3C30D42E99A7F59116585BF459D280D89A4D6`.
+- Natural Earth upstream snapshot SHA-256: `6866C877D39CBA9C357620878839B336D569F8C662D3CFAB4CB1DBE2D39C977F`.
+
+NASA Black Marble was evaluated as an atmospherically/lunar/terrain-corrected alternative but requires Earthdata-authenticated processing. The 2016 World Atlas models zenith artificial sky brightness, but its 2.9 GB GeoTIFF is request-access and CC BY-NC 4.0. Neither is bundled or represented by a placeholder control. OpenStreetMap public tiles are not used; their policy forbids treating the public service as unlimited/offline app infrastructure.
