@@ -1,4 +1,38 @@
-# Project status
+# Project status — Phase 10
+
+Last updated: 2026-12-29 (America/Mexico_City)
+
+## Current implementation
+
+- NASA explicitly loads three independent scientific providers; opening the app or NASA tab initiates no provider request. Partial failures preserve successful sections. Existing Phase 1–9 functionality remains intact.
+- NASA Science APOD Basic: current publication, original English, credits/copyright, image/video/other distinction, paginated archive, zoomable image detail and source link. Metadata persists six hours; image bytes use a device cache.
+- CelesTrak NORAD 25544 CSV/OMM persists two hours, including manual-refresh reuse. Local `satellite_observer 1.0.1` SGP4 supplies timestamped estimated position, altitude, inertial speed, trajectory and selected-locality passes. MapLibre uses bundled Natural Earth world geometry. UTC calculations and IANA presentation remain separate; no observer coordinates reach CelesTrak.
+- ISS elements older than three days are refused; pass search is clipped to this boundary. Potential visibility distinguishes civil darkness/spacecraft illumination from geometric crossing. No ISS alerts were added.
+- JPL CAD v1.5: typed NEO list/detail, nominal/min/max distance, km/LD, relative speed, nullable diameter/uncertainty, TDB timestamps and source/update context. No impact-risk or apparent-visibility inference.
+- Eight-second timeouts, persistent caches, stale fallback, explicit errors and coordinator deduplication. JPL requests are serialized. ADR 0012 evaluates future shared backend caching without activating infrastructure.
+
+## Phase 10 validation evidence
+
+- Clean baseline Phase 9 local/remote commit: `f2a58e77a3b2b2596b29998108d2751b03f20077`; baseline 90 tests passed.
+- Full Flutter suite: 105 tests passed. Added adapter/cache/partial-failure/no-startup-request tests, independent ISS TEME/subpoint/pass fixtures, stale refusal, NEO schema/interval/unit checks and APOD navigation at 2x text.
+- `flutter analyze`: no issues. NASA analysis also passed after terrestrial-context changes.
+- `dart format --output=none --set-exit-if-changed lib test tool`: passed, 91 files unchanged. The `.` variant encounters an inaccessible generated Gradle path on Windows; source directories are verified explicitly.
+- Backend: five tests passed. Firestore Emulator: four tests passed using JDK 25 on PATH. No rules changed or services deployed.
+- Final `flutter build apk --debug`: passed in 50.9 seconds. APK: `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`, 260972273 bytes, SHA-256 `0FBE808F1994621086D05B1F38C5749F8D6C050DE2F1525C2F2A4428B736C7AB`. The final patch clips APOD red-mode filters to image bounds; its five visual/navigation regressions passed, followed by all 15 Phase 10 tests on resumption.
+- Actual APOD, CelesTrak and JPL requests succeeded on the 1080x2400 Medium_Phone AVD. Inspected APOD/archive/detail, ISS estimates and local pass times, NEO list/detail and missing diameter. After process restart with Wi-Fi/data disabled, APOD metadata/image restored from persistent cache with `CACHÉ VIGENTE`.
+- Final APK installed on 2026-12-29; red-mode clipping correction verified with actual APOD content. Process logcat contained zero fatal/Flutter/unhandled-exception/RenderFlex-overflow markers. Pre-commit secret-pattern and prohibited-artifact scans found no matching credentials or APK/signing files staged.
+- Evidence under `apps/mobile/artifacts/screenshots/`: `phase10-idle.png`, `phase10-apod.png`, `phase10-apod-detail.png`, `phase10-iss.png`, `phase10-iss-detail.png`, `phase10-world.png`, `phase10-passes.png`, `phase10-neo.png`, `phase10-neo-detail.png`, `phase10-offline.png`, `phase10-red.png`. The world capture supersedes the initial grid-only ISS detail. Observer context is public Monterrey. ISS coordinates describe the spacecraft. APOD imagery retains third-party rights; captures are QA evidence, not reusable image assets.
+
+## Phase 10 boundaries and delivery
+
+- Orbital reference coverage is one frozen epoch/site. Gates: 30 m/component TEME, 0.03 m/s/component velocity, 0.02-degree subpoint, 100 m altitude, eight-second pass timing, 0.3-degree peak. Agreement does not establish actual spacecraft accuracy. Broader dates, maneuvers, polar/grazing passes and physical-device checks remain release work.
+- Visibility excludes weather, terrain, extinction and brightness. APOD remains original English until a reliable translation mechanism is reviewed. Offline media depend on prior download and OS eviction. TDB is not relabelled UTC.
+- Full TalkBack, tablet/landscape across details, low-end profiling and fleet-wide provider caching remain release gates. Name/namespace/code licence are provisional; AstroScore remains DEMO.
+- Remote: `https://github.com/UssielPJ/Astravela.git`. Phase 10 implementation, tests, APK, AVD and pre-commit audit passed. Commit/push verification pending. No Phase 11 work, production deployment, billing or Play publication.
+
+---
+
+# Archived Phase 9 status (superseded above)
 
 Last updated: 2026-12-28 (America/Mexico_City)
 

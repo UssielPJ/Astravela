@@ -32,10 +32,10 @@ Shared components are `InstrumentHeader`, `EditorialBand`, `InstrumentMetric`, `
 | Inicio | `/inicio` | active station, conditions and observation context |
 | Mapa | `/cielo` | offline celestial dome and object inspector |
 | Luz | `/mapas` | VIIRS radiance and saved places |
-| NASA | `/nasa` | honest provider-unavailable editorial surface |
+| NASA | `/nasa` | explicit APOD, estimated ISS and NEO scientific-provider surface |
 | Agenda | `/eventos` | verified astronomical calendar and reminders |
 
-Profile/settings and alerts remain visible from Inicio; forecast, compass, event detail, location, notification and other prior routes remain compatible. NASA does not call a provider in Phase 9. Luz never converts radiance to sky brightness or a categorical observing class.
+Profile/settings and alerts remain visible from Inicio; forecast, compass, event detail, location, notification and other prior routes remain compatible. NASA loads providers only on an explicit action in Phase 10. Luz never converts radiance to sky brightness or a categorical observing class.
 
 ## Responsive and accessible behavior
 

@@ -28,3 +28,6 @@ Provider legal review → normalized adapters → caches → user-facing live da
 # Phase 4 delivery note
 
 The first local-first event slice is complete: principal lunar phases, equinoxes/solstices, repository/cache/favorites and functional list/month/detail/Home surfaces. External eclipse, meteor, satellite, aurora, occultation and planetary-event providers remain future gated work. Notification execution remains disabled until permission UX, timezone rescheduling, cancellation and device tests exist.
+# Phase 10 — Scientific space sources
+
+Implemented explicit NASA Science APOD loading/archive/viewer, CelesTrak ISS OMM caching/local SGP4 estimates and pass geometry, and JPL CAD NEO list/detail with provenance and uncertainty. Verification and delivery evidence live in PROJECT_STATUS. Release gates remain broader orbital fixtures, physical-device/accessibility QA, reliable reviewed translation, and provider approval for fleet-wide shared caching. No Phase 11 work is included.

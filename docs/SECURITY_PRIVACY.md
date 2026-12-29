@@ -39,3 +39,6 @@ Remote registration is opt-in and disabled without an authorized Firebase config
 The Natural Earth base and EOG layer are packaged assets; opening, moving or zooming the map contacts no map/tile provider and sends no coordinate. The map does not request GPS, record navigation history or change the principal observer. Saved places, names and notes remain in SharedPreferences and are never synchronized with Firebase.
 
 An explicit locality search sends the typed query to Open-Meteo Geocoding. An explicit conditions action sends the selected coordinate to Open-Meteo Forecast; it sends no account/device identifier or map history. The per-place 90-minute cache prevents repeat requests. Virtual astronomy stays on-device. Evidence must not contain private precise coordinates.
+# Phase 10 outbound data
+
+Explicit NASA loading contacts NASA Science, CelesTrak and NASA/JPL over HTTPS with public query parameters and an application User-Agent. These providers can see the device's public network address; no selected locality, private coordinates, account identifier or notification token is included. APOD images can contact the item's HTTPS media host. External source links open only after user interaction. Normalized metadata and cached images remain device-local. No credentials, additional permissions, backend deployment or Firestore-rule change are introduced.

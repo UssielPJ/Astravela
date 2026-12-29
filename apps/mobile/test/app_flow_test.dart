@@ -99,15 +99,15 @@ void main() {
     expect(find.text('Fases lunares'), findsOneWidget);
   });
 
-  testWidgets('NASA destination exposes no-data state without integration', (
+  testWidgets('NASA destination waits for explicit provider loading', (
     tester,
   ) async {
     await pumpApp(tester);
     await tester.tap(find.byKey(const Key('primary-nav-nasa')));
     await tester.pumpAndSettle();
-    expect(find.text('NASA y misiones'), findsOneWidget);
-    expect(find.text('Integración pendiente'), findsOneWidget);
-    expect(find.byKey(const Key('nasa-no-data')), findsOneWidget);
+    expect(find.text('NASA y órbita terrestre'), findsOneWidget);
+    expect(find.text('Datos científicos bajo demanda'), findsOneWidget);
+    expect(find.byKey(const Key('nasa-load')), findsOneWidget);
   });
 
   testWidgets(

@@ -25,12 +25,15 @@ class ResilientHttpClient {
   final int maxAttempts;
   final Future<void> Function(Duration) _delay;
 
-  Future<http.Response> get(Uri uri) async {
+  Future<http.Response> get(
+    Uri uri, {
+    Map<String, String> headers = const {},
+  }) async {
     Object? lastError;
     for (var attempt = 0; attempt < maxAttempts; attempt++) {
       try {
         final response = await _client
-            .get(uri, headers: const {'Accept': 'application/json'})
+            .get(uri, headers: {'Accept': 'application/json', ...headers})
             .timeout(timeout);
         if (!_isRetryable(response.statusCode) || attempt == maxAttempts - 1) {
           if (response.statusCode < 200 || response.statusCode >= 300) {

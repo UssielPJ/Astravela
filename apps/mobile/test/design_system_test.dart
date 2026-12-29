@@ -1,6 +1,7 @@
 import 'package:astravela/design_system/app_theme.dart';
 import 'package:astravela/features/nasa/presentation/nasa_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -46,26 +47,27 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      MaterialApp(
-        theme: buildAstravelaTheme(redMode: false),
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: const TextScaler.linear(2)),
-          child: child!,
+      ProviderScope(
+        child: MaterialApp(
+          theme: buildAstravelaTheme(redMode: false),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: const NasaScreen(),
         ),
-        home: const NasaScreen(),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Integración pendiente'), findsOneWidget);
+    expect(find.text('Datos científicos bajo demanda'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.byKey(const Key('nasa-no-data')),
+      find.byKey(const Key('nasa-load')),
       250,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.byKey(const Key('nasa-no-data')), findsOneWidget);
-    expect(find.textContaining('No disponible'), findsWidgets);
+    expect(find.byKey(const Key('nasa-load')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

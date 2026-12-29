@@ -6,6 +6,7 @@ import '../features/events/presentation/events_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/maps/presentation/maps_screen.dart';
 import '../features/nasa/presentation/nasa_screen.dart';
+import '../features/nasa/presentation/space_detail_screens.dart';
 import '../features/notifications/presentation/notifications_screen.dart';
 import '../features/location/domain/observer_location.dart';
 import '../features/profile/presentation/profile_screen.dart';
@@ -68,6 +69,20 @@ final appRouter = GoRouter(
         initialObjectId: state.uri.queryParameters['object'],
         initialUtc: DateTime.tryParse(state.uri.queryParameters['at'] ?? ''),
       ),
+    ),
+    GoRoute(
+      path: '/nasa/apod/:date',
+      builder: (context, state) =>
+          ApodDetailScreen(dateId: state.pathParameters['date']!),
+    ),
+    GoRoute(
+      path: '/nasa/iss',
+      builder: (context, state) => const IssDetailScreen(),
+    ),
+    GoRoute(
+      path: '/nasa/neo/:designation',
+      builder: (context, state) =>
+          NeoDetailScreen(designation: state.pathParameters['designation']!),
     ),
   ],
 );
