@@ -28,7 +28,7 @@ Last updated: 2026-12-29 (America/Mexico_City)
 - Orbital reference coverage is one frozen epoch/site. Gates: 30 m/component TEME, 0.03 m/s/component velocity, 0.02-degree subpoint, 100 m altitude, eight-second pass timing, 0.3-degree peak. Agreement does not establish actual spacecraft accuracy. Broader dates, maneuvers, polar/grazing passes and physical-device checks remain release work.
 - Visibility excludes weather, terrain, extinction and brightness. APOD remains original English until a reliable translation mechanism is reviewed. Offline media depend on prior download and OS eviction. TDB is not relabelled UTC.
 - Full TalkBack, tablet/landscape across details, low-end profiling and fleet-wide provider caching remain release gates. Name/namespace/code licence are provisional; AstroScore remains DEMO.
-- Remote: `https://github.com/UssielPJ/Astravela.git`. Phase 10 implementation, tests, APK, AVD and pre-commit audit passed. Commit/push verification pending. No Phase 11 work, production deployment, billing or Play publication.
+- Remote: `https://github.com/UssielPJ/Astravela.git`. Phase 10 implementation, tests, APK, AVD and pre-commit audit passed. Functional delivery was committed and pushed as `8d28be5179818b6bb499aa1767ea06be5063c149`; local `HEAD` and `origin/main` matched after push. This documentation follow-up records that verification. No Phase 11 work, production deployment, billing or Play publication.
 
 ---
 
