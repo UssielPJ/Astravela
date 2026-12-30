@@ -23,7 +23,7 @@ Last updated: 2026-12-29 (America/Mexico_City)
 - Final APK installed on 2026-12-29; red-mode clipping correction verified with actual APOD content. Process logcat contained zero fatal/Flutter/unhandled-exception/RenderFlex-overflow markers. Pre-commit secret-pattern and prohibited-artifact scans found no matching credentials or APK/signing files staged.
 - Evidence under `apps/mobile/artifacts/screenshots/`: `phase10-idle.png`, `phase10-apod.png`, `phase10-apod-detail.png`, `phase10-iss.png`, `phase10-iss-detail.png`, `phase10-world.png`, `phase10-passes.png`, `phase10-neo.png`, `phase10-neo-detail.png`, `phase10-offline.png`, `phase10-red.png`. The world capture supersedes the initial grid-only ISS detail. Observer context is public Monterrey. ISS coordinates describe the spacecraft. APOD imagery retains third-party rights; captures are QA evidence, not reusable image assets.
 
-## Phase 11 current slice
+## Phase 11 delivered slice
 
 - Added a separate geocentric ephemeris contract and bounded planetary event
   search for longitude conjunctions/oppositions, apparent minimum separation and
@@ -45,14 +45,17 @@ Last updated: 2026-12-29 (America/Mexico_City)
 - Final debug APK build passes: 260,996,549 bytes, SHA-256
   `B578C5AA499C6D4C3B58C2ADEDD4AEAD8AB4DA1F0382A87D757E1FBF88CD1BAE`.
 - No AVD was connected during this continuation, so no new visual/device claim
-  is recorded. Publication remains pending final review.
+  is recorded. Physical-device and compact/tablet visual QA remain release gates.
 
 ## Phase 10 boundaries and delivery
 
 - Orbital reference coverage is one frozen epoch/site. Gates: 30 m/component TEME, 0.03 m/s/component velocity, 0.02-degree subpoint, 100 m altitude, eight-second pass timing, 0.3-degree peak. Agreement does not establish actual spacecraft accuracy. Broader dates, maneuvers, polar/grazing passes and physical-device checks remain release work.
 - Visibility excludes weather, terrain, extinction and brightness. APOD remains original English until a reliable translation mechanism is reviewed. Offline media depend on prior download and OS eviction. TDB is not relabelled UTC.
 - Full TalkBack, tablet/landscape across details, low-end profiling and fleet-wide provider caching remain release gates. Name/namespace/code licence are provisional; AstroScore remains DEMO.
-- Remote: `https://github.com/UssielPJ/Astravela.git`. Phase 10 implementation, tests, APK, AVD and pre-commit audit passed. Functional delivery was committed and pushed as `8d28be5179818b6bb499aa1767ea06be5063c149`; local `HEAD` and `origin/main` matched after push. This documentation follow-up records that verification. No Phase 11 work, production deployment, billing or Play publication.
+- Remote: `https://github.com/UssielPJ/Astravela.git`. Phase 11 implementation,
+  tests, APK and secret/artifact audit passed and was pushed as
+  `d6ef061a50ebd30022c0271cf49551f805e3e7fa`; local `HEAD` and `origin/main`
+  matched after push. No Firebase deployment, billing or Play publication.
 
 ---
 
