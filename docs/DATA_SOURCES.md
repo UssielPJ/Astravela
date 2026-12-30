@@ -1,5 +1,14 @@
 # Data sources register
 
+## Phase 11 additions
+
+NASA GSFC's global eclipse list is used for 2026–2027 catalogue references;
+local contacts and visibility are not copied or inferred. Planetary validation
+uses developer-only JPL Horizons captures in
+`apps/mobile/test/fixtures/phase11_horizons.json`; runtime code never queries
+Horizons. The IMO meteor extract remains attributed calendar data; radiant drift
+and personal rates remain unavailable unless documented by an authorized edition.
+
 Open-Meteo is called only after the user explicitly selects a locality. Other providers remain research/validation candidates. Terms and limits were reviewed on 2026-12-23; re-check before commercial release.
 
 | Provider | Intended use | Cadence/cache | Terms, cost and fallback |

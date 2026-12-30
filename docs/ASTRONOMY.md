@@ -1,5 +1,15 @@
 # Astronomy and validation
 
+## Phase 11 event-search boundary
+
+`PlanetaryEventSearch` uses a separate geocentric contract with six-hour
+brackets, one-second numerical refinement and a bounded 2025–2027 scope.
+Longitude conjunction/opposition roots are distinct from apparent minimum
+separation and elongation extrema. Frozen JPL Horizons gates are 0.12° angular,
+30 minutes for longitude roots and 60 minutes for extrema. These are planning
+gates, not eclipse contacts or telescope pointing. NASA's 2026–2027 eclipse
+list remains global catalogue data; local contacts and visibility are unknown.
+
 ## Runtime contract
 
 `AstronomyEngine` is independent of Flutter, HTTP, Firebase and widgets. Inputs are a UTC instant, WGS84 geodetic latitude/longitude, optional ellipsoidal observer elevation, IANA timezone for civil-day boundaries, and a body identifier. The local implementation is `meeus-vsop87b-local-2`, built on `astronomia` 1.1.1 (MIT). It performs no runtime network request.

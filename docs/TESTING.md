@@ -1,5 +1,14 @@
 # Testing
 
+## Phase 11 validation
+
+`planetary_event_search_test.dart` validates wrapped roots, geocentric versus
+topocentric separation, stable IDs, half-open windows, extrema and fixed JPL
+Horizons gates. `phase11_event_provider_test.dart` validates the global-only
+NASA eclipse boundary and phenomenon-specific profile semantics. Horizons is
+fixture-only; do not claim local eclipse contacts, meteor drift, Bortle/SQM or
+physical-device timing from this phase's test/emulator evidence.
+
 ## Current pyramid
 
 - Pure Dart tests assert deterministic fixture provenance, locality JSON persistence, geocoding parsing, IANA midnight/DST transitions, all weather fields, malformed series, fresh/stale cache behavior, network failure, AstroScore missing-factor behavior and nine-body Horizons tolerances/events.

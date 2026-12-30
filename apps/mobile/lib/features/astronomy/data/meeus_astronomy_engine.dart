@@ -19,8 +19,9 @@ import '../../../core/domain/data_provenance.dart';
 import '../../../core/time/local_time_service.dart';
 import '../../location/domain/observer_location.dart';
 import '../domain/astronomy_engine.dart';
+import '../domain/geocentric_ephemeris.dart';
 
-class MeeusAstronomyEngine implements AstronomyEngine {
+class MeeusAstronomyEngine implements AstronomyEngine, GeocentricEphemeris {
   MeeusAstronomyEngine()
     : _earth = astro_planet.Planet(astro_planet.planetEarth),
       _planets = {
@@ -49,6 +50,39 @@ class MeeusAstronomyEngine implements AstronomyEngine {
 
   @override
   String get engineVersion => 'meeus-vsop87b-local-2';
+
+  @override
+  GeocentricDirection geocentricDirection(
+    SolarSystemBody body,
+    DateTime atUtc,
+  ) {
+    final utc = atUtc.toUtc();
+    final jde = _julianDay(utc) + _approximateDeltaTSeconds(utc) / 86400;
+    final eq = _geocentricEquatorial(body, jde);
+    final eps =
+        astro_nutation.meanObliquity(jde) + astro_nutation.nutation(jde).dEps;
+    // Inverse rotation of true equator-of-date to ecliptic-of-date.
+    final x = math.cos(eq.dec) * math.cos(eq.ra);
+    final y = math.cos(eq.dec) * math.sin(eq.ra);
+    final z = math.sin(eq.dec);
+    final eclipticY = y * math.cos(eps) + z * math.sin(eps);
+    final eclipticZ = z * math.cos(eps) - y * math.sin(eps);
+    return GeocentricDirection(
+      equatorial: EquatorialCoordinates(
+        rightAscensionDegrees: _normalizeDegrees(astro_base.toDeg(eq.ra)),
+        declinationDegrees: astro_base.toDeg(eq.dec),
+        frame: 'geocentric apparent equator and equinox of date, airless',
+        epoch: 'date',
+        isTopocentric: false,
+      ),
+      eclipticLongitudeDegrees: _normalizeDegrees(
+        astro_base.toDeg(math.atan2(eclipticY, x)),
+      ),
+      eclipticLatitudeDegrees: astro_base.toDeg(
+        math.asin(eclipticZ.clamp(-1.0, 1.0)),
+      ),
+    );
+  }
 
   @override
   Future<BodyPosition> position({

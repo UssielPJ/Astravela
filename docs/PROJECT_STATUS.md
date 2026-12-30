@@ -23,6 +23,30 @@ Last updated: 2026-12-29 (America/Mexico_City)
 - Final APK installed on 2026-12-29; red-mode clipping correction verified with actual APOD content. Process logcat contained zero fatal/Flutter/unhandled-exception/RenderFlex-overflow markers. Pre-commit secret-pattern and prohibited-artifact scans found no matching credentials or APK/signing files staged.
 - Evidence under `apps/mobile/artifacts/screenshots/`: `phase10-idle.png`, `phase10-apod.png`, `phase10-apod-detail.png`, `phase10-iss.png`, `phase10-iss-detail.png`, `phase10-world.png`, `phase10-passes.png`, `phase10-neo.png`, `phase10-neo-detail.png`, `phase10-offline.png`, `phase10-red.png`. The world capture supersedes the initial grid-only ISS detail. Observer context is public Monterrey. ISS coordinates describe the spacecraft. APOD imagery retains third-party rights; captures are QA evidence, not reusable image assets.
 
+## Phase 11 current slice
+
+- Added a separate geocentric ephemeris contract and bounded planetary event
+  search for longitude conjunctions/oppositions, apparent minimum separation and
+  Mercury/Venus greatest elongation. Longitude conjunction and apparent minimum
+  remain distinct phenomena.
+- Frozen NASA/JPL Horizons fixtures cover eight representative 2025–2027 cases;
+  fixed gates are 0.12° angular, 30 minutes for roots and 60 minutes for
+  extrema. Runtime code performs no Horizons requests.
+- Added NASA GSFC global eclipse catalogue events for 2026–2027. Local contacts
+  and visibility are explicitly unavailable; solar safety warning is preserved.
+  Added phenomenon-specific observation profiles and a 48-hour weather boundary
+  without enabling AstroScore.
+
+## Phase 11 validation so far
+
+- Existing 105 Phase 10 tests plus 10 Phase 11 tests pass (115 total).
+- Format and analyzer pass with no issues. Backend five tests and Firestore
+  Emulator four rules tests pass with Android Studio JDK 25.
+- Final debug APK build passes: 260,996,549 bytes, SHA-256
+  `B578C5AA499C6D4C3B58C2ADEDD4AEAD8AB4DA1F0382A87D757E1FBF88CD1BAE`.
+- No AVD was connected during this continuation, so no new visual/device claim
+  is recorded. Publication remains pending final review.
+
 ## Phase 10 boundaries and delivery
 
 - Orbital reference coverage is one frozen epoch/site. Gates: 30 m/component TEME, 0.03 m/s/component velocity, 0.02-degree subpoint, 100 m altitude, eight-second pass timing, 0.3-degree peak. Agreement does not establish actual spacecraft accuracy. Broader dates, maneuvers, polar/grazing passes and physical-device checks remain release work.

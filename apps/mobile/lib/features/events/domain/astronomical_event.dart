@@ -92,6 +92,62 @@ class MeteorShowerEventDetails extends AstronomicalEventDetails {
   };
 }
 
+enum EclipseKind { solar, lunar }
+
+/// NASA catalogue reference. Local contacts are intentionally nullable: this
+/// model never implies local visibility from a global eclipse maximum.
+class EclipseEventDetails extends AstronomicalEventDetails {
+  const EclipseEventDetails({
+    required this.kind,
+    required this.catalogYear,
+    this.globalDuration,
+    this.localCircumstancesAvailable = false,
+  });
+
+  final EclipseKind kind;
+  final int catalogYear;
+  final Duration? globalDuration;
+  final bool localCircumstancesAvailable;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'kind': 'eclipse',
+    'eclipseKind': kind.name,
+    'catalogYear': catalogYear,
+    'globalDurationSeconds': globalDuration?.inSeconds,
+    'localCircumstancesAvailable': localCircumstancesAvailable,
+  };
+}
+
+class PlanetaryEventDetails extends AstronomicalEventDetails {
+  const PlanetaryEventDetails({
+    required this.phenomenon,
+    required this.firstBody,
+    required this.secondBody,
+    required this.separationDegrees,
+    required this.signedLongitudeDifferenceDegrees,
+    required this.calculationVersion,
+  });
+
+  final String phenomenon;
+  final String firstBody;
+  final String secondBody;
+  final double separationDegrees;
+  final double signedLongitudeDifferenceDegrees;
+  final String calculationVersion;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'kind': 'planetary',
+    'phenomenon': phenomenon,
+    'firstBody': firstBody,
+    'secondBody': secondBody,
+    'separationDegrees': separationDegrees,
+    'signedLongitudeDifferenceDegrees': signedLongitudeDifferenceDegrees,
+    'calculationVersion': calculationVersion,
+  };
+}
+
 class AstronomicalEvent {
   const AstronomicalEvent({
     required this.id,
@@ -240,6 +296,30 @@ class AstronomicalEvent {
         referenceZhr: detailsJson['referenceZhr']! as int,
         zhrQualifier: detailsJson['zhrQualifier'] as String?,
         catalogEdition: detailsJson['catalogEdition']! as String,
+      );
+    } else if (detailsJson?['kind'] == 'eclipse') {
+      details = EclipseEventDetails(
+        kind: EclipseKind.values.byName(detailsJson!['eclipseKind']! as String),
+        catalogYear: detailsJson['catalogYear']! as int,
+        globalDuration: (detailsJson['globalDurationSeconds'] as num?) == null
+            ? null
+            : Duration(
+                seconds: (detailsJson['globalDurationSeconds']! as num).toInt(),
+              ),
+        localCircumstancesAvailable:
+            detailsJson['localCircumstancesAvailable'] as bool? ?? false,
+      );
+    } else if (detailsJson?['kind'] == 'planetary') {
+      details = PlanetaryEventDetails(
+        phenomenon: detailsJson!['phenomenon']! as String,
+        firstBody: detailsJson['firstBody']! as String,
+        secondBody: detailsJson['secondBody']! as String,
+        separationDegrees: (detailsJson['separationDegrees']! as num)
+            .toDouble(),
+        signedLongitudeDifferenceDegrees:
+            (detailsJson['signedLongitudeDifferenceDegrees']! as num)
+                .toDouble(),
+        calculationVersion: detailsJson['calculationVersion']! as String,
       );
     }
     return AstronomicalEvent(

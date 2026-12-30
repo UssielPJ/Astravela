@@ -3,6 +3,72 @@ import 'dart:math' as math;
 import '../../weather/domain/weather_models.dart';
 import 'astronomy_engine.dart';
 
+enum ObservationPhenomenon {
+  planet,
+  conjunction,
+  meteorShower,
+  eclipse,
+  issPass,
+}
+
+/// Factors are deliberately phenomenon-specific. This is a planning filter,
+/// not AstroScore and not a claim about seeing, transparency or sky class.
+class PhenomenonObservationProfile {
+  const PhenomenonObservationProfile({
+    required this.phenomenon,
+    this.minimumElevationDegrees = 20,
+    this.minimumMoonSeparationDegrees,
+    this.maximumCloudCoverPercent,
+    this.maximumPrecipitationMillimeters,
+    this.requireAstronomicalDarkness = true,
+  });
+
+  final ObservationPhenomenon phenomenon;
+  final double minimumElevationDegrees;
+  final double? minimumMoonSeparationDegrees;
+  final double? maximumCloudCoverPercent;
+  final double? maximumPrecipitationMillimeters;
+  final bool requireAstronomicalDarkness;
+
+  static const planet = PhenomenonObservationProfile(
+    phenomenon: ObservationPhenomenon.planet,
+    minimumMoonSeparationDegrees: 30,
+    maximumCloudCoverPercent: 60,
+    maximumPrecipitationMillimeters: 0.2,
+  );
+  static const conjunction = PhenomenonObservationProfile(
+    phenomenon: ObservationPhenomenon.conjunction,
+    minimumElevationDegrees: 10,
+    maximumCloudCoverPercent: 70,
+    maximumPrecipitationMillimeters: 0.2,
+  );
+  static const meteorShower = PhenomenonObservationProfile(
+    phenomenon: ObservationPhenomenon.meteorShower,
+    minimumElevationDegrees: 15,
+    maximumCloudCoverPercent: 50,
+    maximumPrecipitationMillimeters: 0.1,
+  );
+  static const eclipse = PhenomenonObservationProfile(
+    phenomenon: ObservationPhenomenon.eclipse,
+    minimumElevationDegrees: 0,
+    requireAstronomicalDarkness: false,
+  );
+  static const issPass = PhenomenonObservationProfile(
+    phenomenon: ObservationPhenomenon.issPass,
+    minimumElevationDegrees: 10,
+    requireAstronomicalDarkness: false,
+  );
+
+  TargetObservationProfile toTargetProfile() => TargetObservationProfile(
+    minimumElevationDegrees: minimumElevationDegrees,
+    minimumMoonSeparationDegrees: minimumMoonSeparationDegrees ?? 0,
+    maximumCloudCoverPercent: maximumCloudCoverPercent ?? 100,
+    maximumPrecipitationMillimeters:
+        maximumPrecipitationMillimeters ?? double.infinity,
+    requireAstronomicalDarkness: requireAstronomicalDarkness,
+  );
+}
+
 enum ObservationAssessmentKind { geometric, weatherEstimated }
 
 class TargetObservationProfile {
@@ -29,6 +95,7 @@ class ObservationSample {
     required this.lunarIlluminationFraction,
     required this.isAstronomicallyDark,
     this.weather,
+    this.weatherValidUntilUtc,
   });
 
   final DateTime atUtc;
@@ -37,6 +104,9 @@ class ObservationSample {
   final double lunarIlluminationFraction;
   final bool isAstronomicallyDark;
   final WeatherHour? weather;
+
+  /// Provider horizon. A weather estimate is never extended beyond it.
+  final DateTime? weatherValidUntilUtc;
 }
 
 class CalculatedObservationWindow {
@@ -86,6 +156,10 @@ class ObservationWindowCalculator {
       geometric.add(sample);
       final weather = sample.weather;
       if (weather == null || weather.cloudCoverPercent == null) continue;
+      if (sample.weatherValidUntilUtc != null &&
+          sample.atUtc.isAfter(sample.weatherValidUntilUtc!)) {
+        continue;
+      }
       weatherAvailable++;
       final separation = angularSeparationDegrees(
         sample.target.equatorial,

@@ -1,5 +1,12 @@
 # Architecture
 
+## Phase 11 event flow
+
+`GeocentricEphemeris` is separate from the topocentric astronomy contract.
+`PlanetaryEventSearch` runs bounded batches outside Flutter paint. NASA global
+eclipse references and the existing IMO extract use the normalized event
+provider/cache path; neither creates local circumstances or per-frame traffic.
+
 ## Current shape
 
 ```mermaid

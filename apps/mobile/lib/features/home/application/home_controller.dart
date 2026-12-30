@@ -10,6 +10,7 @@ import '../../astronomy/data/meeus_astronomy_engine.dart';
 import '../../astronomy/domain/astronomy_engine.dart';
 import '../../astronomy/domain/observation_window_calculator.dart';
 import '../../events/data/event_repository.dart';
+import '../../events/data/eclipse_event_provider.dart';
 import '../../events/domain/astronomical_event.dart';
 import '../../location/data/location_repository.dart';
 import '../../location/data/geolocator_location_source.dart';
@@ -106,9 +107,11 @@ final astronomyEngineProvider = Provider<AstronomyEngine>(
 );
 
 final eventRepositoryProvider = Provider<EventRepository>(
-  (ref) => CachedEventRepository(const [
-    LocalCalculatedEventProvider(),
+  (ref) => CachedEventRepository([
+    const LocalCalculatedEventProvider(),
     ImoMeteorShowerProvider(),
+    NasaGlobalEclipseProvider(),
+    PlanetaryCalculatedEventProvider(ref.watch(astronomyEngineProvider)),
   ], ref.watch(keyValueStoreProvider)),
 );
 

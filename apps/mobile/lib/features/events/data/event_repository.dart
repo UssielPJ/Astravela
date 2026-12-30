@@ -5,9 +5,11 @@ import 'package:astronomia/solstice.dart' as solstice;
 import '../../../core/domain/data_provenance.dart';
 import '../../../core/storage/key_value_store.dart';
 import '../../astronomy/domain/astronomy_engine.dart';
+import '../../astronomy/domain/geocentric_ephemeris.dart';
 import '../../location/domain/observer_location.dart';
 import '../domain/astronomical_event.dart';
 import '../domain/lunar_phase_calculator.dart';
+import '../domain/planetary_event_search.dart';
 
 class EventProviderResult {
   const EventProviderResult({
@@ -175,6 +177,146 @@ class LocalCalculatedEventProvider implements AstronomicalEventProvider {
     final t = year - 2000;
     final deltaT = 62.92 + 0.32217 * t + 0.005589 * t * t;
     return utc.subtract(Duration(milliseconds: (deltaT * 1000).round()));
+  }
+}
+
+class PlanetaryCalculatedEventProvider implements AstronomicalEventProvider {
+  PlanetaryCalculatedEventProvider(this.engine, {this.now});
+
+  final AstronomyEngine engine;
+  final DateTime Function()? now;
+
+  @override
+  String get providerId => 'meeus-geocentric-planetary-events-v1';
+
+  @override
+  Future<EventProviderResult> eventsBetween(
+    DateTime startUtc,
+    DateTime endUtc,
+  ) async {
+    final retrieved = (now?.call() ?? DateTime.now()).toUtc();
+    if (engine is! GeocentricEphemeris) {
+      return EventProviderResult(
+        events: const [],
+        providerId: providerId,
+        retrievedAt: retrieved,
+      );
+    }
+    final search = PlanetaryEventSearch(engine as GeocentricEphemeris);
+    final candidates = <PlanetaryEventInstant>[];
+    final definitions =
+        <(PlanetaryPhenomenon, SolarSystemBody, SolarSystemBody)>[
+          (
+            PlanetaryPhenomenon.longitudeConjunction,
+            SolarSystemBody.venus,
+            SolarSystemBody.jupiter,
+          ),
+          (
+            PlanetaryPhenomenon.longitudeConjunction,
+            SolarSystemBody.moon,
+            SolarSystemBody.jupiter,
+          ),
+          (
+            PlanetaryPhenomenon.longitudeOpposition,
+            SolarSystemBody.sun,
+            SolarSystemBody.mars,
+          ),
+          (
+            PlanetaryPhenomenon.longitudeOpposition,
+            SolarSystemBody.sun,
+            SolarSystemBody.jupiter,
+          ),
+          (
+            PlanetaryPhenomenon.greatestElongation,
+            SolarSystemBody.sun,
+            SolarSystemBody.mercury,
+          ),
+          (
+            PlanetaryPhenomenon.greatestElongation,
+            SolarSystemBody.sun,
+            SolarSystemBody.venus,
+          ),
+        ];
+    for (final (kind, first, second) in definitions) {
+      try {
+        candidates.addAll(
+          search.search(
+            kind: kind,
+            first: first,
+            second: second,
+            startUtc: startUtc,
+            endUtc: endUtc,
+          ),
+        );
+      } on ArgumentError {
+        // A bounded query outside the validated engine scope remains unavailable.
+      }
+    }
+    final events =
+        candidates
+            .map((item) => _event(item, retrieved))
+            .toList(growable: false)
+          ..sort((a, b) => a.sortInstantUtc.compareTo(b.sortInstantUtc));
+    return EventProviderResult(
+      events: List.unmodifiable(events),
+      providerId: providerId,
+      retrievedAt: retrieved,
+    );
+  }
+
+  AstronomicalEvent _event(PlanetaryEventInstant item, DateTime retrieved) {
+    final title = switch (item.kind) {
+      PlanetaryPhenomenon.longitudeConjunction => 'Conjunción en longitud',
+      PlanetaryPhenomenon.longitudeOpposition => 'Oposición en longitud',
+      PlanetaryPhenomenon.closestApproach => 'Mínima separación aparente',
+      PlanetaryPhenomenon.greatestElongation => 'Máxima elongación',
+    };
+    return AstronomicalEvent(
+      id: item.id,
+      type: item.kind == PlanetaryPhenomenon.closestApproach
+          ? AstronomicalEventType.angularApproach
+          : item.kind == PlanetaryPhenomenon.longitudeConjunction
+          ? AstronomicalEventType.conjunction
+          : AstronomicalEventType.planetaryOpportunity,
+      subtype: item.kind.name,
+      title: '$title · ${item.first.name} / ${item.second.name}',
+      description:
+          'Candidato geocéntrico calculado. La conjunción en longitud '
+          'no equivale necesariamente al mínimo de separación aparente.',
+      celestialBodies: [item.first.name, item.second.name],
+      maximumUtc: item.atUtc,
+      presentationTimeZone: 'Etc/UTC',
+      temporalPrecision: item.kind == PlanetaryPhenomenon.greatestElongation
+          ? EventTemporalPrecision.hour
+          : EventTemporalPrecision.minute,
+      geographicScope: EventGeographicScope.global,
+      localVisibility: EventLocalVisibility.unknown,
+      importance: EventImportance.notable,
+      status: item.atUtc.isBefore(retrieved)
+          ? AstronomicalEventStatus.completed
+          : AstronomicalEventStatus.scheduled,
+      provenance: DataProvenance(
+        sourceName: 'Astronomia / Meeus / VSOP87B',
+        sourceUrl: Uri.parse('https://pub.dev/packages/astronomia'),
+        retrievedAt: retrieved,
+        validUntil: DateTime.utc(item.atUtc.year + 1),
+        kind: DataKind.calculated,
+        quality: DataQuality.estimated,
+        methodVersion: item.engineVersion,
+      ),
+      sourceUpdatedAt: retrieved,
+      validUntil: DateTime.utc(item.atUtc.year + 1),
+      catalogVersion: PlanetaryEventSearch.methodVersion,
+      uncertainty: EventUncertainty.medium,
+      details: PlanetaryEventDetails(
+        phenomenon: item.kind.name,
+        firstBody: item.first.name,
+        secondBody: item.second.name,
+        separationDegrees: item.separationDegrees,
+        signedLongitudeDifferenceDegrees: item.signedLongitudeDifferenceDegrees,
+        calculationVersion: item.engineVersion,
+      ),
+    );
   }
 }
 
